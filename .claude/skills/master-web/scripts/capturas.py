@@ -66,7 +66,7 @@ def capturar(objetivo, salida, alto):
                    f"--screenshot={archivo}", destino]
         else:
             npx = shutil.which("npx") or shutil.which("npx.cmd")
-            if not npx or not re.match(r"^https?://[\w.:/%?=&#~+-]+$", url):
+            if not npx or not re.fullmatch(r"https?://[A-Za-z0-9.\-:/_~?=#+]+", url):  # sin & % ^ | < > " ! (npx.cmd pasa por cmd.exe)
                 return
             cmd = [npx, "--yes", "playwright", "screenshot", f"--viewport-size={ancho},{alto_ventana}", url, str(archivo)]
         subprocess.run(cmd, capture_output=True, timeout=90)
