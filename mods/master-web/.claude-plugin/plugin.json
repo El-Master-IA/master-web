@@ -1,0 +1,7 @@
+{
+  "name": "master-web",
+  "version": "2.0.0",
+  "description": "Master Web: inyecta las reglas de la skill, muestra la fase de la web en una banda y bloquea el deploy a producción si la última auditoría no está en 0 graves.",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}

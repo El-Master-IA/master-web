@@ -1,0 +1,8 @@
+:root{--fondo:#F6EFE3;--texto:#2B1B12;--acento:#B4501E;--apoyo:#E9D8BC}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+h1,h2{font-family:'Fraunces',Georgia,serif;line-height:1.1}
+.hero{padding:12vh 8vw}
+.bolsa{background:var(--apoyo);padding:2rem;border-radius:4px;transform-origin:top;animation:llenar 1.2s ease-out both}
+.wa{display:inline-block;background:var(--acento);color:#fff;padding:.9rem 1.4rem;text-decoration:none;font-weight:700}
+@keyframes llenar{from{transform:scaleY(.2);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.bolsa{animation:none}}

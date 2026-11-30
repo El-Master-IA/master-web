@@ -1,0 +1,116 @@
+# Master Web
+
+**Pide la web de tu negocio en una línea, con o sin referente, y recibe una página con concepto propio, piezas gráficas hechas a medida con IA, movimiento con oficio, auditoría y crítica aprobadas, y una URL de Vercel verificada.**
+
+Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas y respondes unas preguntas.
+
+---
+
+## Qué obtienes
+
+- **Concepto propio:** 3 ideas de territorios distintos, puntuadas, y una elegida con su momento firma. Nada de "plantilla de IA".
+- **Con o sin referente:** con referente, un agente lo mide (paleta, tipografía, retícula, ritmo, curvas) y toma parámetros, no piezas. Sin referente, otro investiga a tu competencia y encuentra el espacio libre.
+- **Solo los agentes que hacen falta:** el script `arma_equipo.py` elige entre 8 agentes y crea únicamente los que tu web necesita, en olas que corren en paralelo.
+- **Piezas gráficas con IA:** hero, imágenes de sección, og:image y favicon con **Magnific** o **Higgsfield** (conectores de Claude), revisadas y optimizadas a WebP.
+- **Movimiento con oficio:** el sistema de Master Motion traducido a CSS: curvas con nombre, duraciones por tamaño, stagger, un solo momento firma y `prefers-reduced-motion` bien hecho.
+- **Auditoría de 30+ comprobaciones:** SEO, Open Graph, JSON-LD, imágenes, archivos rotos, frases de plantilla, tells de IA y reglas de movimiento. No entrega con fallos graves.
+- **Crítico independiente:** otro agente mira capturas a 375, 768 y 1280 px y puntúa una rúbrica con umbral fijo. Si no pasa, el constructor corrige (máximo 3 vueltas).
+- **Publicación en Vercel:** preview automático y verificado; producción solo con tu "sí". Estática o Next.js exportado.
+- **Loops, goal y mod:** `/goal` para no parar hasta que pase, `/loop` para el bucle de crítica y un mod con banda de progreso y freno de producción.
+
+## Empieza aquí · 1 prompt
+
+1. Abre **Claude Code** (app de escritorio o terminal) y empieza una conversación nueva.
+2. Copia y pega el prompt de [`PROMPT.md`](PROMPT.md).
+3. Responde las preguntas de Claude en un solo mensaje. Te vuelve a preguntar solo para aprobar el concepto y antes de publicar en producción.
+
+## Qué necesitas
+
+| Necesitas | Para qué | Costo |
+|---|---|---|
+| **Claude Code** | Corre el proyecto | Tu plan de Claude |
+| **Python 3.9+** y Pillow | Scripts, auditoría y optimización de imágenes | Gratis |
+| Chrome o Edge | Capturas para el crítico | Gratis |
+| Magnific o Higgsfield (opcional) | Piezas gráficas con IA | Créditos de tu plan en esa herramienta |
+| Vercel (opcional) | Publicar | Plan Hobby gratis |
+
+## Cómo funciona
+
+| Fase | Qué pasa | Quién |
+|---|---|---|
+| 1. Brief | DESIGN.md y el equipo justo para esta web | Hilo principal + `arma_equipo.py` |
+| 2. Referente o mercado | Ficha medida del referente, o competencia y espacio libre | `mw-referentes` o `mw-investigador` |
+| 3. Concepto | 3 territorios, puntuados; gana uno con su momento firma | Hilo principal |
+| 4. Dirección de arte | Tokens (color con contraste calculado, fuentes, espacios), secciones, plan de piezas | Hilo principal → **tu OK** |
+| 5. Piezas y textos | Imágenes con Magnific/Higgsfield y textos sin frases de plantilla, en paralelo | `mw-piezas`, `mw-copy` |
+| 6. Construcción | Estática (por defecto) o Next.js exportado, con el sistema de motion | `mw-constructor`, `mw-motion` |
+| 7. Auditoría y crítica | 30 comprobaciones + rúbrica con umbral; bucle de máximo 3 vueltas | `audita_web.py`, `mw-critico` |
+| 8. Publicación | Preview en Vercel verificado; producción con **tu sí** | `despliega.py`, `mw-desplegador` |
+
+## Probado de verdad
+
+- `tests/`: 13 pruebas de los scripts (`python -m unittest discover tests`) y 5 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
+- `ejemplo/malo`: 7 graves; `ejemplo/bueno`: 0 graves.
+- Recorrido completo con un negocio ficticio (taller de bicicletas en Medellín), con preview real en Vercel verificado: ver [`docs/prueba-taller-la-cadena.md`](docs/prueba-taller-la-cadena.md).
+- Comparación medida con claude-webkit: [`docs/comparativa.md`](docs/comparativa.md).
+
+## Loops, goal y mod
+
+```
+/goal la web de <negocio> pasa audita_web.py con 0 graves, el crítico da promedio ≥ 4 y hay URL de preview verificada
+```
+```
+/loop corre mw-critico sobre mi-web; si no pasa, pásale sus 5 peores momentos a mw-constructor y repite. Para al pasar o a la 3.ª vuelta.
+```
+El mod (`mods/master-web`) agrega una banda con la fase, la auditoría y la URL, y bloquea el deploy a producción si la auditoría tiene graves. Instálalo una vez y queda en todas tus sesiones:
+
+```
+/plugin marketplace add El-Master-IA/master-web
+/plugin install master-web@master-web
+```
+
+Para probarlo sin instalar: `claude --plugin-dir mods/master-web`. Detalles en [`references/loops-goal-mods.md`](.claude/skills/master-web/references/loops-goal-mods.md).
+
+## Preguntas frecuentes
+
+**¿Garantiza premios o posición en Google?**
+No. Sube el piso de calidad y lo mide; no promete resultados.
+
+**¿Copia la web de mi referente?**
+No. Mide sus parámetros (proporciones, ritmo, curvas) y los aplica a un concepto propio. Textos, fotos, logos y código del referente no se usan.
+
+**¿Las fotos generadas se hacen pasar por mi local?**
+No. Las piezas con IA muestran el oficio (manos, herramientas, material), nunca a tus clientes, tu equipo o tu local. Para eso pide tus fotos reales.
+
+**¿Y si necesito tienda o login?**
+Usa el modo Next.js (`--stack next`). Para pagos y cuentas hace falta otro proyecto; la skill te lo dice.
+
+## Si algo sale mal
+
+| Ves esto | Pídele a Claude |
+|---|---|
+| La auditoría sale con fallos graves | `Corrige los fallos graves de la auditoría y vuelve a correrla hasta que no queden` |
+| El crítico no la aprueba 3 veces | `Vuelve a la fase 3 con otro territorio de concepto` |
+| No hay Magnific ni Higgsfield | `Sigue sin piezas generadas y márcalas como [POR CONFIRMAR]` |
+| Vercel pide iniciar sesión | Corre tú `vercel login` y dile "listo" |
+
+## Qué trae
+
+```
+PROMPT.md                          el prompt de instalación y los prompts cortos
+.claude/skills/master-web/
+  SKILL.md                         las 8 fases, las 3 pausas y las reglas
+  agentes/                         8 agentes; arma_equipo.py copia solo los necesarios
+  references/                      conceptos, anti-genérico, motion, referentes, loops-goal-mods
+  plantillas/base/                 motion.css y revela.js (sistema de movimiento)
+  scripts/                         nuevo_brief, arma_equipo, estado, piezas, audita_web, capturas, despliega
+  ejemplo/bueno y ejemplo/malo     para ver la auditoría en acción
+mods/master-web/                   mod: banda de progreso, reglas y freno de producción
+tests/                             pruebas de los scripts
+```
+
+## Créditos
+
+Inspirado en buenas prácticas de [claude-webkit](https://github.com/Hainrixz/claude-webkit) (MIT, Tododeia), sin copiar su código, y en el kit de motion de Master Motion. Licencia MIT.
+
+Hecho con Claude Code por **El Máster IA · Alexander Cast**. Parte del [laboratorio de El Máster IA](https://www.elmasteria.com/lab). Licencia MIT: úsalo, modifícalo y compártelo.

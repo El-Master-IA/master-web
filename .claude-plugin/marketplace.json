@@ -1,0 +1,14 @@
+{
+  "name": "master-web",
+  "owner": { "name": "El Máster IA" },
+  "metadata": { "description": "Master Web: skill para webs profesionales con agentes bajo demanda, piezas con IA, motion, crítico y deploy a Vercel, y su mod compañero." },
+  "plugins": [
+    {
+      "name": "master-web",
+      "source": "./mods/master-web",
+      "description": "Banda con la fase de la web, reglas de Master Web en el prompt y freno del deploy a producción si la auditoría no está en 0 graves.",
+      "version": "2.0.0",
+      "license": "MIT"
+    }
+  ]
+}
