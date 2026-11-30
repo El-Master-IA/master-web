@@ -14,7 +14,9 @@ Recibes: DESIGN.md (concepto, momento firma, tokens), textos, piezas en `img/`, 
 - Tokens de DESIGN.md como variables CSS (`--color-fondo`, `--font-titular`, escala de espacios). Dos fuentes de Google Fonts con `display=swap` y `preconnect`.
 - Imágenes con `alt` real, `width` y `height`, `loading="lazy"` desde la tercera, `<picture>` con WebP/AVIF.
 - Botón de WhatsApp arriba y al final: `https://wa.me/<número>?text=<mensaje codificado>`.
-- Movimiento: usa los presets de `motion.css` (`data-revela`, `.mw-mascara`, `.mw-press`) y deja el momento firma en `firma.css`/`firma.js` según DESIGN.md. Sin JS y con movimiento reducido la página se ve completa.
+- Movimiento: usa los presets de `motion.css` (`data-revela`, `.mw-mascara`, `.mw-press`) y deja el momento firma en `firma.css`/`firma.js` según DESIGN.md.
+  Efectos listos en `plantillas/base/`: `giro360.js/css` (producto girable o secuencia al scroll con `data-scroll`) y `antes-despues.js/css`. Para los demás, sigue la receta de `references/estilos.md`.
+- Usa el tono, las palabras prohibidas, la marca y los datos de la sección "Contexto del negocio" de DESIGN.md. Sin JS y con movimiento reducido la página se ve completa.
 - Jerarquía de llamados: un solo botón sólido por pantalla; los secundarios van en línea o como enlace.
 - Skip link, `:focus-visible` visible, objetivos táctiles de 44 px o más, contraste ≥ 4.5:1.
 

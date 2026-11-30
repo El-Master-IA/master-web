@@ -77,6 +77,7 @@ def main():
     ap.add_argument("--out", default=".")
     ap.add_argument("--referente", nargs="*", default=[])
     ap.add_argument("--accion", default="escribir por WhatsApp")
+    ap.add_argument("--ficha", default="", help="ficha-negocio.md: su contenido va a DESIGN.md como contexto")
     a = ap.parse_args()
     num = re.sub(r"\D", "", a.whatsapp)
     if len(num) < 10: raise SystemExit("WhatsApp inválido: usa código de país + número, solo dígitos (ej. 573000000000)")
@@ -86,8 +87,19 @@ def main():
     if f.exists():
         raise SystemExit(f"{f} ya existe: no lo piso. Bórralo tú si quieres empezar de cero.")
     modo = "con referente" if a.referente else "sin referente"
-    f.write_text(PLANTILLA.format(negocio=a.negocio, ciudad=a.ciudad, oficio=a.oficio, whatsapp=num, mensaje=msg,
-                                  accion=a.accion, modo=modo, referentes=", ".join(a.referente) or "ninguno"), encoding="utf-8")
+    contexto = ""
+    if a.ficha:
+        fp = Path(a.ficha)
+        if not fp.exists():
+            raise SystemExit(f"No encontré la ficha {fp}")
+        cuerpo = fp.read_text(encoding="utf-8")
+        cuerpo = cuerpo.split("\n## ", 1)[1] if "\n## " in cuerpo else cuerpo
+        contexto = "\n## Contexto del negocio (de la ficha)\n### " + cuerpo.strip().replace("\n## ", "\n### ") + "\n"
+    texto = PLANTILLA.format(negocio=a.negocio, ciudad=a.ciudad, oficio=a.oficio, whatsapp=num, mensaje=msg,
+                             accion=a.accion, modo=modo, referentes=", ".join(a.referente) or "ninguno")
+    if contexto:
+        texto = texto.replace("\n## Referentes / Mercado", contexto + "\n## Referentes / Mercado", 1)
+    f.write_text(texto, encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).parent))
     import estado
     estado.fase(1, out)

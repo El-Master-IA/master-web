@@ -23,8 +23,9 @@ El proyecto (donde corre Claude) guarda `DESIGN.md`, `.master-web/estado.json` y
 
 ## Autopiloto: solo 3 pausas
 Decide tú con supuestos escritos (si estás 80 % seguro, decide y avisa). Pregunta solo en:
-1. **Arranque**, en UN mensaje: negocio, ciudad, WhatsApp, datos reales, referente (URL o "sin referente"),
-   si trae textos y fotos, y si quiere publicar. Lo que no sepa → `[POR CONFIRMAR]`.
+1. **Onboarding** (fase 0), en UN mensaje y solo lo que falte después de leer `insumos/` y la ficha:
+   negocio y cliente, acción y WhatsApp, diferencial, tono, referentes y lo que NO quiere, estilo del catálogo,
+   efecto especial, si trae textos y fotos, y si quiere publicar. Lo que no sepa → `[POR CONFIRMAR]`.
 2. **Concepto** (fin de fase 4): muestras el ganador en 3 líneas + paleta y fuentes. "Sigue" = adelante.
 3. **Publicar en producción** (fase 8): el preview se publica solo; producción necesita un "sí" explícito.
 
@@ -32,8 +33,17 @@ Antes de arrancar, sugiere en una línea fijar `/goal` (ver `references/loops-go
 
 ## Fases (avanza con `python <skill>/scripts/estado.py fase N`)
 
+### 0 · Preparar el computador y el contexto
+- `python <skill>/scripts/preparar.py` revisa e **instala solo lo que falta** (Pillow, ffmpeg, Vercel CLI) con los
+  gestores oficiales. Si algo no se puede instalar o necesita a la persona (`vercel login`, Chrome, conectores de
+  Magnific o Higgsfield), díselo en una línea y sigue: nada de eso bloquea la web.
+- `python <skill>/scripts/onboarding.py iniciar` crea `insumos/` y `ficha-negocio.md`. Lee todo lo que haya en
+  `insumos/` (documentos, logo, fotos, capturas, enlaces) y sigue `references/onboarding.md`: una sola ronda de
+  preguntas, solo lo que falte. Escribe la ficha completa y comprueba con `onboarding.py resumen`.
+- Si la persona pide un estilo o un efecto, búscalo en `references/estilos.md`; si no, ofrécele 4 estilos en una línea cada uno.
+
 ### 1 · Brief
-`python <skill>/scripts/nuevo_brief.py --negocio "..." --ciudad "..." --oficio "..." --whatsapp 57... [--referente URL]`
+`python <skill>/scripts/nuevo_brief.py --negocio "..." --ciudad "..." --oficio "..." --whatsapp 57... --ficha ficha-negocio.md [--referente URL]`
 Luego arma el equipo, **solo con lo que esta web necesita**:
 `python <skill>/scripts/arma_equipo.py --web <carpeta> [--referente URL ...] [--sin-textos] [--piezas] [--stack next] [--publicar]`
 - `--stack next` solo si hay varias páginas, blog, catálogo grande o lógica; si no, estática (más rápida y liviana).
@@ -59,6 +69,8 @@ Plan de piezas: `python <skill>/scripts/piezas.py plan <web> --negocio "..." [--
 `python <skill>/scripts/piezas.py optimiza <web>` y `python <skill>/scripts/piezas.py verifica <web>`.
 Nunca imágenes que se hagan pasar por clientes, el equipo o el local real.
 Producto protagonista girable: foto → video de órbita (Higgsfield) → `piezas.py giro` → `plantillas/base/giro360.js`.
+Secuencia al hacer scroll: el mismo flujo con `data-scroll="true"`. Antes/después: `plantillas/base/antes-despues.js`.
+Otros efectos (galería horizontal, parallax, video de fondo, contador, vista explotada…): recetas en `references/estilos.md`.
 
 ### 6 · Construcción
 `mw-constructor` y, si hay momento firma, `mw-motion` después. Base de movimiento:

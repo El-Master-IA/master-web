@@ -7,7 +7,7 @@ SKILL = RAIZ / ".claude" / "skills" / "master-web"
 S = SKILL / "scripts"
 sys.path.insert(0, str(S))
 
-import audita_web, estado, arma_equipo, piezas  # noqa: E402
+import audita_web, estado, arma_equipo, piezas, onboarding  # noqa: E402
 
 
 def correr(*args, cwd=None):
@@ -105,6 +105,46 @@ class Despliegue(unittest.TestCase):
             r = correr(S / "despliega.py", web, "--raiz", d, "--seco")
             self.assertNotEqual(r.returncode, 0)
             self.assertIn("cambió", r.stderr + r.stdout)
+
+
+class Onboarding(unittest.TestCase):
+    def test_iniciar_resumen_y_brief_con_ficha(self):
+        import onboarding
+        with tempfile.TemporaryDirectory() as d:
+            ins, ficha, creada = onboarding.iniciar(d)
+            self.assertTrue(creada and ficha.exists() and (ins / "LEEME.txt").exists())
+            (ins / "menu.pdf").write_bytes(b"%PDF-1.4")
+            (ins / "logo.png").write_bytes(b"x")
+            (ins / "enlaces.txt").write_text("https://ejemplo.com\nnota sin url\n", encoding="utf-8")
+            t = ficha.read_text(encoding="utf-8").replace("- **Nombre:**", "- **Nombre:** Café Prueba", 1)
+            ficha.write_text(t, encoding="utf-8")
+            r = onboarding.resumen(d)
+            self.assertEqual(len(r["insumos"]["documentos"]), 1)
+            self.assertEqual(len(r["insumos"]["imagenes"]), 1)
+            self.assertEqual(r["enlaces"], ["https://ejemplo.com"])
+            self.assertEqual(r["campos_llenos"], 1)
+            self.assertIn("Colores de marca (hex si los tienes)", r["campos_vacios"])
+            # iniciar otra vez no pisa la ficha
+            _, _, creada2 = onboarding.iniciar(d)
+            self.assertFalse(creada2)
+            out = correr(S / "nuevo_brief.py", "--negocio", "Café Prueba", "--ciudad", "X", "--oficio", "café",
+                         "--whatsapp", "573000000000", "--out", d, "--ficha", ficha)
+            self.assertEqual(out.returncode, 0, out.stderr)
+            design = (Path(d) / "DESIGN.md").read_text(encoding="utf-8")
+            self.assertIn("## Contexto del negocio (de la ficha)", design)
+            self.assertIn("Café Prueba", design)
+            self.assertLess(design.index("Contexto del negocio"), design.index("## Referentes / Mercado"))
+
+
+class Preparar(unittest.TestCase):
+    def test_revisar_no_instala_y_da_json(self):
+        r = correr(S / "preparar.py", "--revisar", "--json")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        d = json.loads(r.stdout)
+        self.assertEqual(d["instalado"], [])
+        for k in ("python", "pillow", "git", "navegador", "ffmpeg", "vercel"):
+            self.assertIn(k, d["estado"])
+        self.assertTrue(any("Magnific" in f for f in d["falta_persona"]))
 
 
 class NextExportado(unittest.TestCase):

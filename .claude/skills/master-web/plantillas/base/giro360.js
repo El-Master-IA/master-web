@@ -11,6 +11,7 @@
    - prefers-reduced-motion: sin giro en reposo ni inercia; arrastrar y flechas siguen funcionando.
    - Los puntos [data-en="a-b,c-d"] solo se ven en esos cuadros (vistas donde la pieza está de frente).
    - Puntos con data-ix / data-iy (0-1, posición en el cuadro original) siguen el encuadre; sin ellos, --x/--y en CSS.
+   - data-scroll="true": la secuencia avanza con el scroll dentro de un .mw-secuencia alto (300vh por defecto).
    - Encuadre: data-zoom="1.4" agranda el objeto, data-x="0.18" lo corre a la derecha (fracción del ancho),
      data-y="0.05" hacia abajo. El póster sin JS usa object-position con los mismos valores en CSS.
    - Emite el evento "mw-giro" con { cuadro } en el contenedor. */
@@ -133,6 +134,21 @@
         e.preventDefault();
       }
     });
+
+    // data-scroll="true": la secuencia avanza con el scroll (estilo página de producto). El contenedor
+    // .mw-secuencia (alto, p. ej. 300vh) lleva dentro la caja con position: sticky; top: 0 (ver giro360.css).
+    if (caja.dataset.scroll === 'true') {
+      intro = false; tocado = true; reposo = false;
+      var tramo = caja.closest('.mw-secuencia') || caja.parentElement;
+      var alScroll = function () {
+        var r = tramo.getBoundingClientRect(), recorrido = Math.max(1, r.height - window.innerHeight);
+        var p = Math.min(1, Math.max(0, -r.top / recorrido));
+        objetivo = p * (total - 1);
+        if (reducido) { actual = objetivo; dibujar(); }
+      };
+      window.addEventListener('scroll', alScroll, { passive: true });
+      alScroll();
+    }
 
     if ('ResizeObserver' in window) new ResizeObserver(ajustar).observe(caja); else window.addEventListener('resize', ajustar);
     ajustar();

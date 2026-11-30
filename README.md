@@ -8,6 +8,9 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 ## Qué obtienes
 
+- **Instalación automática:** `preparar.py` revisa tu computador e instala solo lo que falta (Pillow, ffmpeg, la CLI de Vercel).
+- **Onboarding con contexto:** una ficha de negocio y una carpeta `insumos/` (logo, fotos, menú, PDF, capturas); Claude lee todo y pregunta solo lo que falta, en una ronda.
+- **Catálogo de estilos y efectos:** 10 direcciones de estilo y 12 efectos con su prompt listo (producto que se gira, secuencia al hacer scroll, antes y después, vista explotada, galería horizontal y más).
 - **Concepto propio:** 3 ideas de territorios distintos, puntuadas, y una elegida con su momento firma. Nada de "plantilla de IA".
 - **Con o sin referente:** con referente, un agente lo mide (paleta, tipografía, retícula, ritmo, curvas) y toma parámetros, no piezas. Sin referente, otro investiga a tu competencia y encuentra el espacio libre.
 - **Solo los agentes que hacen falta:** el script `arma_equipo.py` elige entre 8 agentes y crea únicamente los que tu web necesita, en olas que corren en paralelo.
@@ -53,7 +56,7 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 ## Probado de verdad
 
-- `tests/`: 13 pruebas de los scripts (`python -m unittest discover tests`) y 5 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
+- `tests/`: 15 pruebas de los scripts (`python -m unittest discover tests`) y 5 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
 - `ejemplo/malo`: 7 graves; `ejemplo/bueno`: 0 graves.
 - Recorrido completo con un negocio ficticio (taller de bicicletas en Medellín), con preview real en Vercel verificado: ver [`docs/prueba-taller-la-cadena.md`](docs/prueba-taller-la-cadena.md).
 - Comparación medida con claude-webkit: [`docs/comparativa.md`](docs/comparativa.md).
@@ -105,9 +108,10 @@ PROMPT.md                          el prompt de instalación y los prompts corto
 .claude/skills/master-web/
   SKILL.md                         las 8 fases, las 3 pausas y las reglas
   agentes/                         8 agentes; arma_equipo.py copia solo los necesarios
-  references/                      conceptos, anti-genérico, motion, referentes, loops-goal-mods
-  plantillas/base/                 motion.css y revela.js (sistema de movimiento)
-  scripts/                         nuevo_brief, arma_equipo, estado, piezas, audita_web, capturas, despliega
+  references/                      onboarding, estilos, conceptos, anti-genérico, motion, referentes, loops-goal-mods
+  plantillas/base/                 motion.css, revela.js, giro360 (giro y secuencia al scroll), antes-despues
+  plantillas/ficha-negocio.md      la ficha de negocio del onboarding
+  scripts/                         preparar, onboarding, nuevo_brief, arma_equipo, estado, piezas, audita_web, capturas, despliega
   ejemplo/bueno y ejemplo/malo     para ver la auditoría en acción
 mods/master-web/                   mod: banda de progreso, reglas y freno de producción
 tests/                             pruebas de los scripts

@@ -21,3 +21,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mw-giro__lienzo, .mw-giro__punto { transition: none; }
 }
+
+/* Secuencia al hacer scroll (data-scroll="true"): el tramo alto da el recorrido; la caja se queda fija */
+.mw-secuencia { position: relative; height: var(--mw-secuencia-alto, 300vh); }
+.mw-secuencia > .mw-giro { position: sticky; top: 0; height: 100vh; height: 100svh; cursor: default; }
