@@ -56,7 +56,7 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 ## Probado de verdad
 
-- `tests/`: 15 pruebas de los scripts (`python -m unittest discover tests`) y 5 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
+- `tests/`: 15 pruebas de los scripts (`python -m unittest discover tests`) y 8 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
 - `ejemplo/malo`: 7 graves; `ejemplo/bueno`: 0 graves.
 - Recorrido completo con un negocio ficticio (taller de bicicletas en Medellín), con preview real en Vercel verificado: ver [`docs/prueba-taller-la-cadena.md`](docs/prueba-taller-la-cadena.md).
 - Comparación medida con claude-webkit: [`docs/comparativa.md`](docs/comparativa.md).
