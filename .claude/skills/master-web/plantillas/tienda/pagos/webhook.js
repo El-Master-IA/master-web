@@ -9,7 +9,8 @@
 const crypto = require('crypto')
 const { crudo } = require('./_tienda')
 
-const iguales = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y) }
+const SECRETOS = { wompi: ['WOMPI_EVENTS_SECRET'], mercadopago: ['MP_WEBHOOK_SECRET', 'MP_ACCESS_TOKEN'], stripe: ['STRIPE_WEBHOOK_SECRET'] }
+const iguales =(a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y) }
 const sha256 = t => crypto.createHash('sha256').update(t).digest('hex')
 const hmac = (k, t) => crypto.createHmac('sha256', k).update(t).digest('hex')
 const valor = (obj, ruta) => ruta.split('.').reduce((o, k) => (o == null ? o : o[k]), obj)
@@ -49,6 +50,9 @@ module.exports = async (req, res) => {
     const texto = await crudo(req)
     const fn = { wompi, mercadopago, stripe }[process.env.PASARELA]
     if (!fn) return res.status(500).json({ error: 'Falta PASARELA' })
+    // Falla cerrado: sin el secreto de la pasarela no se verifica nada (una firma con "undefined" se podría falsificar).
+    const faltan = SECRETOS[process.env.PASARELA].filter(v => !process.env[v])
+    if (faltan.length) return res.status(500).json({ error: `Faltan variables: ${faltan.join(', ')}` })
     const pedido = await fn(texto, req)
     if (!pedido) return res.status(401).json({ error: 'Firma inválida' })
     if (pedido.referencia && process.env.AVISO_URL) {

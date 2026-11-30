@@ -3,11 +3,12 @@
 //   MP_ACCESS_TOKEN  Access Token (TEST-... en pruebas, APP_USR-... en producción). Nunca en el navegador.
 //   SITIO_URL        https://tudominio.com
 // Antes de producción: verifica campos con la documentación vigente de Mercado Pago y prueba con usuarios de prueba.
-const { cotizar, referencia, sitio, cuerpo, soloPost } = require('./_tienda')
+const { cotizar, referencia, sitio, cuerpo, soloPost, exigir } = require('./_tienda')
 
 module.exports = async (req, res) => {
   if (!soloPost(req, res)) return
   try {
+    exigir(['MP_ACCESS_TOKEN'])
     const { lineas, moneda } = cotizar(await cuerpo(req))
     const base = sitio(req), ref = referencia()
     const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
@@ -25,6 +26,6 @@ module.exports = async (req, res) => {
     if (!r.ok || !j.init_point) throw new Error('Mercado Pago no creó el pago')
     res.status(200).json({ url: j.init_point, referencia: ref })
   } catch (e) {
-    res.status(400).json({ error: e.message })
+    res.status(e.faltan ? 500 : 400).json({ error: e.message })
   }
 }

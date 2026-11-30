@@ -4,7 +4,7 @@
 //   STRIPE_SECRET_KEY  sk_test_... en pruebas, sk_live_... en producción. Nunca en el navegador.
 //   SITIO_URL          https://tudominio.com
 //   TIENDA_MONEDA      p. ej. USD, MXN, EUR (en minúsculas o mayúsculas)
-const { cotizar, referencia, sitio, cuerpo, soloPost } = require('./_tienda')
+const { cotizar, referencia, sitio, cuerpo, soloPost, exigir } = require('./_tienda')
 
 // Monedas sin decimales en Stripe (lista parcial): el monto va en unidades, no en centavos.
 const SIN_DECIMALES = new Set(['clp', 'jpy', 'krw', 'pyg', 'vnd', 'xaf', 'xof'])
@@ -12,6 +12,7 @@ const SIN_DECIMALES = new Set(['clp', 'jpy', 'krw', 'pyg', 'vnd', 'xaf', 'xof'])
 module.exports = async (req, res) => {
   if (!soloPost(req, res)) return
   try {
+    exigir(['STRIPE_SECRET_KEY'])
     const { lineas, moneda } = cotizar(await cuerpo(req))
     const mon = moneda.toLowerCase(), base = sitio(req), ref = referencia()
     const f = new URLSearchParams({ mode: 'payment', success_url: `${base}/tienda/gracias/`, cancel_url: `${base}/tienda/carrito/`, client_reference_id: ref })
@@ -30,6 +31,6 @@ module.exports = async (req, res) => {
     if (!r.ok || !j.url) throw new Error('Stripe no creó el pago')
     res.status(200).json({ url: j.url, referencia: ref })
   } catch (e) {
-    res.status(400).json({ error: e.message })
+    res.status(e.faltan ? 500 : 400).json({ error: e.message })
   }
 }

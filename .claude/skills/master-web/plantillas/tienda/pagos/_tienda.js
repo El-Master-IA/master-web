@@ -52,9 +52,15 @@ async function crudo(req) {
   return Buffer.concat(trozos).toString('utf8')
 }
 
+/** Falla cerrado: si falta una llave, no se crea ningún pago (nada de firmas con "undefined"). */
+function exigir(nombres) {
+  const faltan = nombres.filter(n => !process.env[n])
+  if (faltan.length) { const e = new Error('Pago no configurado: faltan variables en Vercel'); e.faltan = faltan; throw e }
+}
+
 function soloPost(req, res) {
   if (req.method !== 'POST') { res.status(405).json({ error: 'Usa POST' }); return false }
   return true
 }
 
-module.exports = { cotizar, referencia, sitio, cuerpo, crudo, soloPost }
+module.exports = { cotizar, referencia, sitio, cuerpo, crudo, soloPost, exigir }

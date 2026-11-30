@@ -141,6 +141,20 @@ global.fetch = async (url, op = {}) => {
   console.log = log
   c1 === 200 ? ok('webhook acepta un evento con firma válida') : mal('webhook rechazó la firma válida (' + c1 + ')')
   c2 === 401 ? ok('webhook rechaza un evento con firma falsa') : mal('webhook aceptó una firma falsa (' + c2 + ')')
+  // Falla cerrado: sin secretos, ni el webhook ni el checkout aceptan nada (una firma hecha con "undefined" no debe pasar)
+  const guardados = {}; for (const k of Object.keys(env)) { guardados[k] = process.env[k]; delete process.env[k] }
+  if (pasarela === 'wompi') {
+    const t = Math.floor(Date.now() / 1000), data = { transaction: { id: 't1', status: 'APPROVED', amount_in_cents: 100000, reference: 'mw-1' } }
+    const props = ['transaction.id', 'transaction.status', 'transaction.amount_in_cents']
+    mala = pedir(JSON.stringify({ event: 'transaction.updated', data, timestamp: t, signature: { properties: props, checksum: crypto.createHash('sha256').update('t1APPROVED100000' + t + 'undefined').digest('hex') } }))
+  } else mala = pedir('{}', {}, '/api/webhook?data.id=1')
+  console.log = () => {}
+  r = res(); await webhook(mala, r); const c3 = r.c
+  r = res(); await checkout({ method: 'POST', body: { items: [{ id: conPrecio.id, cantidad: 1, variante: (conPrecio.variantes || [])[0] || '' }] }, headers: {} }, r); const c4 = r.c
+  console.log = log
+  Object.assign(process.env, guardados)
+  c3 === 500 ? ok('sin secreto configurado, el webhook no acepta ningún aviso (ni uno firmado con "undefined")') : mal('webhook sin secreto respondió ' + c3)
+  c4 === 500 ? ok('sin llaves configuradas, el checkout no crea pagos') : mal('checkout sin llaves respondió ' + c4)
   console.log(fallas.length ? `\n${fallas.length} fallas` : '\nTodo en orden. Falta la prueba con llaves de prueba reales en el preview de Vercel (pagos.py guia ' + pasarela + ').')
   process.exit(fallas.length ? 1 : 0)
 })().catch(e => { console.log('FALLA ' + e.message); process.exit(1) })
@@ -187,7 +201,7 @@ def revisar(web: Path):
         try:
             out = subprocess.run([vercel, "env", "ls"], cwd=web, capture_output=True, text=True, encoding="utf-8", timeout=60).stdout
             faltan = [v for v in necesarias if v not in out]
-            res.append(("OK" if not faltan else "AVISO", "variables en Vercel: " + ("todas" if not faltan else f"faltan {faltan} (las pone el dueño)")))
+            res.append(("OK" if not faltan else "GRAVE", "variables en Vercel: " + ("todas" if not faltan else f"faltan {faltan} (las pone el dueño; sin ellas el checkout y el webhook rechazan todo)")))
         except Exception as e:  # sin sesión o sin red: no es grave
             res.append(("AVISO", f"no pude leer las variables de Vercel ({e.__class__.__name__}); revísalas a mano: {necesarias}"))
     else:
