@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarjetas apiladas · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0c0c0e;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif;--h:clamp(250px,60vh,420px)}
+body{background:var(--bg);color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}
+.intro{padding:clamp(28px,7vh,64px) 0 clamp(20px,4vh,40px)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,5vw,52px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:800;max-width:14ch}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+.hint{color:var(--mute);font-size:14px;margin:14px 0 0;display:flex;align-items:center;gap:8px}
+.hint svg{width:16px;height:16px;color:var(--acc)}
+.stack{list-style:none;margin:0;padding:0 0 12vh}
+.card{position:sticky;top:calc(16px + var(--i) * 16px);height:var(--h);margin-bottom:clamp(18px,4vh,36px);transform-origin:50% 0;will-change:transform}
+.face{height:100%;border-radius:26px;padding:clamp(20px,3.4vw,38px);display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-content:space-between;
+  background:var(--bg-c);color:var(--ink-c);box-shadow:0 -10px 30px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.14) inset;position:relative;overflow:hidden}
+.face::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;border-radius:inherit}
+.n{font-family:var(--serif);font-style:italic;font-size:clamp(54px,11vw,120px);line-height:.8;letter-spacing:-.04em;opacity:.9}
+.face h2{grid-column:1/-1;margin:0;font-size:clamp(24px,4vw,42px);line-height:1;letter-spacing:-.03em;align-self:end;max-width:14ch}
+.face p{grid-column:1/-1;margin:0;max-width:42ch;font-size:clamp(14px,1.6vw,17px);line-height:1.45;opacity:.82}
+.pic{width:clamp(70px,13vw,128px);height:clamp(70px,13vw,128px);align-self:start}
+.c1{--bg-c:#f3f1ec;--ink-c:#16161a}
+.c2{--bg-c:#ff6a2b;--ink-c:#1a0a02}
+.c3{--bg-c:#26262c;--ink-c:#f3f1ec}
+.c4{--bg-c:#e6dccb;--ink-c:#16161a}
+.fin{padding:6vh 0 120px;text-align:center;color:var(--mute);font-size:15px}
+.fin b{color:var(--ink);display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,4vw,36px);margin-bottom:6px}
+@media (max-width:520px){.face{grid-template-columns:1fr auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <p class="eyebrow">Taller La Cadena · demo</p>
+    <h1>Así trabajamos, <em>paso a paso</em></h1>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Desliza hacia abajo: cada paso cubre al anterior.</p>
+  </header>
+
+  <ol class="stack">
+    <li class="card" style="--i:0"><div class="face c1">
+      <span class="n">01</span>
+      <svg class="pic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="42" r="11"/><circle cx="48" cy="42" r="11"/><path d="M16 42l10-20h14l8 20M26 22l8 20M22 18h8M38 22l-3-6h7"/></svg>
+      <h2>Recibimos tu bici</h2><p>Nos cuentas qué sientes: ruidos, frenos blandos, cambios que saltan. Anotamos todo en tu ficha.</p></div></li>
+    <li class="card" style="--i:1"><div class="face c2">
+      <span class="n">02</span>
+      <svg class="pic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="27" cy="27" r="16"/><path d="M39 39l16 16M20 27h14M27 20v14"/></svg>
+      <h2>Diagnóstico a la vista</h2><p>Revisamos cada componente contigo al lado y te explicamos qué es urgente y qué puede esperar.</p></div></li>
+    <li class="card" style="--i:2"><div class="face c3">
+      <span class="n">03</span>
+      <svg class="pic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 8a14 14 0 0 0-12 20L8 48a6 6 0 0 0 9 9l20-20a14 14 0 0 0 19-13l-9 8-7-2-2-7z"/></svg>
+      <h2>Manos a la obra</h2><p>Con tu aprobación, reparamos y ajustamos. Las piezas cambiadas se te entregan para que las veas.</p></div></li>
+    <li class="card" style="--i:3"><div class="face c4">
+      <span class="n">04</span>
+      <svg class="pic" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="24"/><path d="M20 33l8 8 16-17"/></svg>
+      <h2>Prueba y entrega</h2><p>Damos una vuelta de prueba y te devolvemos la bici lista, con recomendaciones para cuidarla.</p></div></li>
+  </ol>
+  <p class="fin"><b>Y a rodar.</b>Reserva tu turno cuando quieras.</p>
+</div>
+<aside class="mw-rotulo"><b>Tarjetas apiladas</b>Cuándo contar un proceso o una secuencia de pasos que se van cubriendo al hacer scroll.<small>Layouts · /mw-tarjetas-apiladas</small></aside>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var cards=[].slice.call(document.querySelectorAll('.card')),faces=cards.map(function(c){return c.firstElementChild}),ticking=false;
+  function update(){
+    ticking=false;
+    var vals=cards.map(function(c,i){
+      var n=cards[i+1];if(!n)return 0;
+      var stick=parseFloat(getComputedStyle(n).top)||0,h=n.offsetHeight||1;
+      var d=n.getBoundingClientRect().top-stick;
+      return 1-Math.min(Math.max(d/h,0),1);
+    });
+    cards.forEach(function(c,i){
+      var cover=0;for(var k=i;k<cards.length-1;k++)cover+=vals[k];
+      c.style.transform='scale('+(1-0.045*cover).toFixed(4)+')';
+      faces[i].style.setProperty('--dim',Math.min(cover*0.22,0.6).toFixed(3));
+    });
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);update();
+})();
+</script>
+</body>
+</html>

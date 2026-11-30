@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantalla dividida · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0c0c0e;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--line:rgba(255,255,255,.1);--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+body{background:var(--bg);color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.visual{position:sticky;top:0;align-self:start;height:100vh;overflow:hidden;background:#000}
+.visual .ph{position:absolute;inset:0;opacity:0;clip-path:inset(0 0 100% 0);transition:opacity var(--mw-line) var(--mw-arrive-gentle),clip-path var(--mw-panel) var(--mw-move)}
+.visual .ph.on{opacity:1;clip-path:inset(0 0 0 0)}
+.visual img{width:100%;height:100%;object-fit:cover}
+.visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(12,12,14,.6)),linear-gradient(180deg,rgba(12,12,14,.7),transparent 40%);pointer-events:none}
+.count{position:absolute;left:clamp(18px,3vw,36px);top:clamp(16px,4vh,36px);z-index:2;font-family:var(--serif);font-style:italic;font-size:clamp(34px,min(5vw,9vh),68px);line-height:1;letter-spacing:-.03em}
+.count span{color:var(--acc)}.count small{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d8d6cf;display:block;margin:8px 0 0;font-style:normal}
+.content{padding:0 clamp(20px,5vw,72px)}
+.sec{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.8vh,14px);max-width:460px;padding:clamp(24px,6vh,56px) 0}
+.sec:first-child{padding-top:clamp(40px,8vh,72px)}
+.eyebrow{line-height:1.3;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0}
+h1,h2{margin:0;letter-spacing:-.035em;line-height:1.02;font-weight:800}
+h1{font-size:clamp(28px,min(4.2vw,8vh),54px)}h2{font-size:clamp(26px,min(3.4vw,7vh),42px)}
+h1 em,h2 em{font-family:var(--serif);font-weight:400;font-style:italic}
+.sec p{margin:0;color:var(--mute);font-size:clamp(15px,1.5vw,17px);line-height:1.55}
+ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:baseline;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-1px)}
+.m{display:none}
+.hint{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px;margin-top:6px}
+.hint svg{width:15px;height:15px;color:var(--acc)}
+@media (max-width:760px){
+  .split{display:block}
+  .visual{display:none}
+  .content{padding:0 18px}
+  .sec{min-height:0;padding:36px 0 28px;max-width:none}
+  .m{display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/3;margin-bottom:10px}
+  .m img{width:100%;height:100%;object-fit:cover}
+  .sec:last-child{padding-bottom:130px}
+}
+@media (prefers-reduced-motion:reduce){.visual .ph{transition:none}}
+</style>
+</head>
+<body>
+<main class="split">
+  <div class="visual" aria-hidden="true">
+    <div class="ph on" data-i="0"><img src="../_img/detalle-freno.webp" alt="" width="864" height="1152" style="object-position:50% 38%"></div>
+    <div class="ph" data-i="1"><img src="../_img/detalle-rueda.webp" alt="" width="1152" height="864"></div>
+    <div class="ph" data-i="2"><img src="../_img/detalle-transmision.webp" alt="" width="1280" height="720"></div>
+    <div class="count"><span id="cur">01</span> / 03<small>Taller La Cadena</small></div>
+  </div>
+
+  <div class="content">
+    <section class="sec" data-i="0">
+      <div class="m"><img src="../_img/detalle-freno.webp" alt="Freno de disco en detalle" width="864" height="1152" style="object-position:50% 38%"></div>
+      <p class="eyebrow">01 · Frenos</p>
+      <h1>Frena con <em>confianza</em>, en seco y en mojado</h1>
+      <p>Desarmamos, medimos y volvemos a armar. Si algo está al límite, te lo mostramos antes de cambiarlo.</p>
+      <ul><li>Pastillas y discos</li><li>Purgado del líquido</li><li>Ajuste de la maneta</li></ul>
+      <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>Sigue bajando: la imagen cambia contigo.</p>
+    </section>
+    <section class="sec" data-i="1">
+      <div class="m"><img src="../_img/detalle-rueda.webp" alt="Rueda de bicicleta en detalle" width="1152" height="864"></div>
+      <p class="eyebrow">02 · Ruedas</p>
+      <h2>Ruedas que giran <em>rectas</em></h2>
+      <p>Centramos, tensionamos los radios y revisamos rodamientos para que la bici no se ladee ni vibre.</p>
+      <ul><li>Alineado y tensión de radios</li><li>Rodamientos del buje</li><li>Presión según tu peso y terreno</li></ul>
+    </section>
+    <section class="sec" data-i="2">
+      <div class="m"><img src="../_img/detalle-transmision.webp" alt="Transmisión de bicicleta en detalle" width="1280" height="720"></div>
+      <p class="eyebrow">03 · Transmisión</p>
+      <h2>Cambios <em>silenciosos</em></h2>
+      <p>Limpiamos la cadena y los piñones, lubricamos con criterio y calibramos los cambios hasta que entren sin dudar.</p>
+      <ul><li>Cadena, piñones y platos</li><li>Calibración de cambios</li><li>Lubricación según clima</li></ul>
+    </section>
+  </div>
+</main>
+<aside class="mw-rotulo"><b>Pantalla dividida</b>Cuándo acompañar un texto largo con una imagen fija que cambia según lo que se lee.<small>Layouts · /mw-pantalla-dividida</small></aside>
+<script>
+(function(){
+  /* Scroll + rect en vez de IntersectionObserver con rootMargin: éste se ignora dentro de iframes de otro origen. */
+  var ph=[].slice.call(document.querySelectorAll('.ph')),secs=[].slice.call(document.querySelectorAll('.sec')),cur=document.getElementById('cur'),act=0,tick=false;
+  function upd(){
+    tick=false;var mid=innerHeight*0.5,i=0;
+    secs.forEach(function(s,k){if(s.getBoundingClientRect().top<=mid)i=k});
+    if(i===act)return;act=i;
+    ph.forEach(function(p,k){p.classList.toggle('on',k===i)});
+    cur.textContent='0'+(i+1);
+  }
+  function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+})();
+</script>
+</body>
+</html>

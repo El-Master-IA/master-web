@@ -10,7 +10,7 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 - **Instalación automática:** `preparar.py` revisa tu computador e instala solo lo que falta (Pillow, ffmpeg, la CLI de Vercel).
 - **Onboarding con contexto:** una ficha de negocio y una carpeta `insumos/` (logo, fotos, menú, PDF, capturas); Claude lee todo y pregunta solo lo que falta, en una ronda.
-- **Catálogo de estilos y efectos:** 10 direcciones de estilo y 12 efectos con su prompt listo (producto que se gira, secuencia al hacer scroll, antes y después, vista explotada, galería horizontal y más).
+- **Catálogo de 43 estilos y efectos con demo viva:** 12 estilos y 31 efectos en 8 familias (producto, scroll, texto, cursor, fondos, layouts, navegación, datos), cada uno con su prompt listo y su ejemplo funcionando en [`demos/`](demos/index.html). Se llaman con `/` desde el mod.
 - **Concepto propio:** 3 ideas de territorios distintos, puntuadas, y una elegida con su momento firma. Nada de "plantilla de IA".
 - **Con o sin referente:** con referente, un agente lo mide (paleta, tipografía, retícula, ritmo, curvas) y toma parámetros, no piezas. Sin referente, otro investiga a tu competencia y encuentra el espacio libre.
 - **Solo los agentes que hacen falta:** el script `arma_equipo.py` elige entre 8 agentes y crea únicamente los que tu web necesita, en olas que corren en paralelo.
@@ -56,10 +56,25 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 ## Probado de verdad
 
-- `tests/`: 15 pruebas de los scripts (`python -m unittest discover tests`) y 8 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
+- `tests/`: pruebas de los scripts y del catálogo (`python -m unittest discover tests`) y 14 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
 - `ejemplo/malo`: 7 graves; `ejemplo/bueno`: 0 graves.
 - Recorrido completo con un negocio ficticio (taller de bicicletas en Medellín), con preview real en Vercel verificado: ver [`docs/prueba-taller-la-cadena.md`](docs/prueba-taller-la-cadena.md).
 - Comparación medida con claude-webkit: [`docs/comparativa.md`](docs/comparativa.md).
+
+## Catálogo con /
+
+Con el mod instalado, escribe `/mw-` y aparece todo el catálogo:
+
+| Comando | Qué hace |
+|---|---|
+| `/mw-catalogo` | Abre el panel con las 9 familias; tocas una pieza y se la pasa a Claude |
+| `/mw-estilo <estilo> [detalle]` | Aplica un estilo: `/mw-estilo editorial restaurante de mariscos` |
+| `/mw-efecto <efecto> [dónde]` | Agrega un efecto: `/mw-efecto giro360 la cafetera del hero` |
+| `/mw-<pieza> [detalle]` | Atajo directo a cada una de las 43 piezas: `/mw-giro360`, `/mw-bento`, `/mw-texto-descifra`… |
+| `/mw-goal [meta extra]` | Lanza `/goal` con la meta de calidad: 0 graves, crítico ≥ 4 y preview verificado |
+| `/mw-loop [instrucción]` | Lanza `/loop` con el bucle crítico → constructor, máximo 3 vueltas |
+
+El catálogo sale de un solo archivo, `.claude/skills/master-web/catalogo/catalogo.json`. Si lo cambias, corre `python .claude/skills/master-web/scripts/genera_comandos.py` y se regeneran los comandos, `references/estilos.md` y la galería.
 
 ## Loops, goal y mod
 
@@ -108,12 +123,14 @@ PROMPT.md                          el prompt de instalación y los prompts corto
 .claude/skills/master-web/
   SKILL.md                         las 8 fases, las 3 pausas y las reglas
   agentes/                         8 agentes; arma_equipo.py copia solo los necesarios
-  references/                      onboarding, estilos, conceptos, anti-genérico, motion, referentes, loops-goal-mods
+  catalogo/catalogo.json           la fuente única del catálogo (43 piezas)
+  references/                      onboarding, estilos (generado), conceptos, anti-genérico, motion, referentes, loops-goal-mods
   plantillas/base/                 motion.css, revela.js, giro360 (giro y secuencia al scroll), antes-despues
   plantillas/ficha-negocio.md      la ficha de negocio del onboarding
   scripts/                         preparar, onboarding, nuevo_brief, arma_equipo, estado, piezas, audita_web, capturas, despliega
   ejemplo/bueno y ejemplo/malo     para ver la auditoría en acción
-mods/master-web/                   mod: banda de progreso, reglas y freno de producción
+mods/master-web/                   mod: comandos /mw-, panel del catálogo, banda de progreso, reglas y freno de producción
+demos/                             43 demos vivas y la galería (demos/index.html)
 tests/                             pruebas de los scripts
 ```
 

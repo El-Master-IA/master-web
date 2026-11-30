@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnero · SaaS claro</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#0f172a;--mute:#5b6478;--line:#e4e7ef;--ac:#4338ca;--ac2:#eef0ff;--ok:#0f9d6e;--ok2:#e3f7ef;--am:#fff3d6;--rs:#ffe6ee}
+html,body{background:var(--bg);color:var(--ink);overflow-x:clip}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(18px,4vw,64px);
+  background:radial-gradient(60% 50% at 82% 20%,#e6e8ff 0,transparent 70%),radial-gradient(40% 40% at 8% 90%,#e4f6ee 0,transparent 70%)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--ac);display:grid;place-items:center}
+.logo i::after{content:"";width:10px;height:10px;border-radius:3px;border:2.5px solid #fff}
+.nav nav{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+.nav a{color:inherit;text-decoration:none;padding:6px 0}.nav a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
+.cuerpo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,64px);align-items:center;padding:clamp(4px,2svh,24px) 0 clamp(14px,3svh,32px)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--ac2);color:var(--ac);font-size:13px;font-weight:600}
+.chip b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(15,157,110,.18)}
+h1{margin:clamp(12px,2.4svh,20px) 0 0;font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:800}
+h1 em{font-style:normal;color:var(--ac)}
+.p{margin:clamp(12px,2.4svh,20px) 0 0;max-width:30em;font-size:clamp(15px,1.4vw,19px);line-height:1.55;color:var(--mute)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(16px,3svh,28px)}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+  transition:transform var(--mw-micro) var(--mw-arrive-gentle),box-shadow var(--mw-chip) var(--mw-arrive-gentle),background var(--mw-chip) var(--mw-arrive-gentle)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 8px 20px -8px rgba(67,56,202,.6)}
+.btn.pri:hover{background:#3730a3;box-shadow:0 12px 26px -8px rgba(67,56,202,.7)}
+.btn:hover{box-shadow:0 8px 20px -12px rgba(15,23,42,.35)}
+.nota{margin-top:14px;font-size:13px;color:var(--mute)}
+/* captura del producto */
+.app{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -28px rgba(30,41,90,.35),0 2px 0 rgba(255,255,255,.8) inset;overflow:hidden;
+  animation:sube .9s var(--mw-arrive-soft) both}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#dfe3ec}
+.bar strong{margin-left:10px;color:var(--ink);font-size:14px}
+.tabs{margin-left:auto;display:flex;background:#f0f2f8;border-radius:9px;padding:3px;font-size:12px}
+.tabs span{padding:5px 12px;border-radius:7px}.tabs .on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cal{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));grid-template-rows:34px repeat(4,clamp(44px,8.4svh,64px));font-size:11.5px;position:relative}
+.cal>*{border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.cal .d{display:grid;place-items:center;font-weight:700;color:var(--mute)}
+.cal .d.hoy{color:var(--ac)}
+.cal .h{border-left:0;padding:5px 6px 0 0;text-align:right;color:var(--mute);font-size:10.5px}
+.cal .c{border-bottom-color:transparent}
+.ev{margin:3px;padding:6px 8px;border-radius:8px;font-size:11px;line-height:1.25;font-weight:600;border-left:3px solid var(--k);background:var(--bg-k);color:#1e293b;overflow:hidden;border-bottom:0!important;min-width:0}
+.ev small{display:block;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e1{--k:#6366f1;--bg-k:var(--ac2);grid-column:2;grid-row:2}
+.e2{--k:#f59e0b;--bg-k:var(--am);grid-column:3;grid-row:3 / span 2}
+.e3{--k:#ec4899;--bg-k:var(--rs);grid-column:5;grid-row:2 / span 2}
+.e4{--k:#10b981;--bg-k:var(--ok2);grid-column:4;grid-row:4}
+.e5{--k:#6366f1;--bg-k:var(--ac2);grid-column:6;grid-row:3}
+.nuevo{--k:var(--ok);--bg-k:var(--ok2);grid-column:4;grid-row:2;animation:pop .6s var(--mw-overshoot) 1.6s both}
+/* tarjeta de reserva */
+.res{position:absolute;right:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);width:min(260px,64%);background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;
+  box-shadow:0 24px 40px -16px rgba(15,23,42,.35);animation:entra .8s var(--mw-arrive) 1s both}
+.res h2{margin:0 0 2px;font-size:14px}.res p{margin:0 0 10px;font-size:12px;color:var(--mute)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.slot{min-height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;font:600 13px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer;
+  transition:transform var(--mw-micro) var(--mw-arrive-gentle),background var(--mw-micro) var(--mw-arrive-gentle),color var(--mw-micro) var(--mw-arrive-gentle),border-color var(--mw-micro) var(--mw-arrive-gentle)}
+.slot:hover{border-color:var(--ac)}
+.slot:active{transform:scale(.95)}
+.slot[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+.conf{margin-top:8px;width:100%;min-height:38px;border:0;border-radius:9px;background:var(--ink);color:#fff;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background var(--mw-chip) var(--mw-arrive-gentle),transform var(--mw-micro) var(--mw-arrive-gentle)}
+.conf:active{transform:scale(.97)}
+.conf .ck{display:none;width:16px;height:16px;border-radius:50%;background:#fff;color:var(--ok);place-items:center;font-size:11px}
+.res.listo .conf{background:var(--ok)}.res.listo .ck{display:grid;animation:pop .45s var(--mw-overshoot) both}
+@keyframes sube{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 0 clamp(18px,3vw,40px)}
+.b{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:128px;
+  transition:transform var(--mw-chip) var(--mw-arrive),box-shadow var(--mw-chip) var(--mw-arrive)}
+.b:hover{transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(30,41,90,.4)}
+.b h3{margin:0;font-size:15px;letter-spacing:-.01em}.b p{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
+.b.w2{grid-column:span 2}
+.burb{align-self:flex-start;background:#e5f9d9;color:#14532d;font-size:12.5px;padding:8px 12px;border-radius:12px 12px 12px 3px}
+.avs{display:flex}.avs i{width:30px;height:30px;border-radius:50%;border:2px solid #fff;margin-left:-8px;background:var(--c)}.avs i:first-child{margin-left:0}
+.sw{width:42px;height:24px;border-radius:99px;background:var(--ok);position:relative;flex:none}.sw::after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.url{align-self:flex-start;font:600 12.5px/1 ui-monospace,Consolas,monospace;background:var(--ac2);color:var(--ac);padding:9px 12px;border-radius:9px}
+@media (max-width:780px){
+  .cuerpo{grid-template-columns:1fr}
+  .nav nav{display:none}
+  .app{max-width:560px}
+  .bento{grid-template-columns:1fr 1fr}.b.w2{grid-column:span 2}
+  .hero{padding-bottom:90px}
+  .cal{grid-template-rows:30px repeat(4,44px)}
+  .cal>:nth-child(n){min-width:0}
+  .res{width:70%}
+}
+@media (max-width:560px){
+  .cal{grid-template-columns:36px repeat(3,minmax(0,1fr))}
+  .e3,.e5,.cal span.d:nth-of-type(n+5){display:none}
+  .ev{font-size:10px;padding:5px 6px}
+  .res{width:78%}
+}
+@media (max-height:640px) and (min-width:781px){.nota,.p{display:none}.cal{grid-template-rows:30px repeat(4,42px)}}
+@media (prefers-reduced-motion:reduce){.app,.res,.nuevo,.res.listo .ck{animation:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <header class="nav"><span class="logo"><i></i>Turnero</span><nav aria-label="Principal"><a href="#funciones">Funciones</a><a href="#negocios">Negocios</a><a href="#ayuda">Ayuda</a></nav><a class="btn" href="#entrar" style="min-height:38px;padding:0 16px;font-size:14px">Ingresar</a></header>
+  <main class="cuerpo">
+    <section>
+      <span class="chip"><b></b>Agenda en línea para negocios de cita</span>
+      <h1>Que tus clientes <em>elijan su hora.</em> Tú solo atiendes.</h1>
+      <p class="p">Barberías, consultorios y estudios reciben reservas a cualquier hora, sin cadenas de mensajes ni cruces de turno.</p>
+      <div class="acts"><a class="btn pri mw-press" href="#probar">Probar Turnero</a><a class="btn mw-press" href="#demo">Ver cómo funciona</a></div>
+      <p class="nota">Sin tarjeta para empezar.</p>
+    </section>
+    <section aria-label="Vista de la agenda">
+      <div class="app" role="img" aria-label="Captura ilustrativa de la agenda semanal con una tarjeta para reservar">
+        <div class="bar"><i></i><i></i><i></i><strong>Agenda · Barbería Lira</strong><span class="tabs"><span>Día</span><span class="on">Semana</span></span></div>
+        <div class="cal" aria-hidden="true">
+          <span class="d" style="border-left:0"></span><span class="d">Lun</span><span class="d">Mar</span><span class="d hoy">Mié</span><span class="d">Jue</span><span class="d">Vie</span>
+          <span class="h" style="grid-row:2">9:00</span><span class="h" style="grid-row:3">10:00</span><span class="h" style="grid-row:4">11:00</span><span class="h" style="grid-row:5">12:00</span>
+          <div class="ev e1"><span>Corte clásico</span><small>Andrés R.</small></div>
+          <div class="ev e2"><span>Color y corte</span><small>Marcela P.</small></div>
+          <div class="ev e3"><span>Barba y perfilado</span><small>Julián T.</small></div>
+          <div class="ev e4"><span>Corte infantil</span></div>
+          <div class="ev nuevo"><span>Nueva reserva</span><small>Desde el link</small></div>
+        </div>
+        <div class="res" id="res">
+          <h2>Miércoles · elige tu hora</h2><p>Barbería Lira</p>
+          <div class="slots" role="group" aria-label="Horarios disponibles"><button class="slot" type="button" aria-pressed="false">9:30</button><button class="slot" type="button" aria-pressed="true">10:00</button><button class="slot" type="button" aria-pressed="false">11:30</button></div>
+          <button class="conf" type="button"><span class="ck" aria-hidden="true">✓</span><span class="t">Confirmar reserva</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section class="bento" id="funciones" aria-label="Funciones">
+    <article class="b w2"><h3>Recordatorios por WhatsApp</h3><p>Menos plantones: el cliente confirma o cambia su hora con un toque.</p><span class="burb">Hola Marcela, te esperamos mañana. ¿Confirmas?</span></article>
+    <article class="b"><h3>Una agenda por persona</h3><p>Cada barbero o terapeuta con sus propios horarios.</p><span class="avs"><i style="--c:#6366f1"></i><i style="--c:#f59e0b"></i><i style="--c:#ec4899"></i><i style="--c:#10b981"></i></span></article>
+    <article class="b"><h3>Anticipo opcional</h3><p>Pide un abono para asegurar el turno.</p><span class="sw" aria-hidden="true"></span></article>
+  </section>
+</div>
+<aside class="mw-rotulo"><b>SaaS claro</b>Cuando vendes software o un servicio digital y tienes que mostrar cómo funciona: apps, plataformas, herramientas.<small>Estilo · /mw-estilo saas-claro</small></aside>
+<script>
+(function(){
+  var res=document.getElementById('res'); if(!res) return;
+  var slots=res.querySelectorAll('.slot'), conf=res.querySelector('.conf'), txt=res.querySelector('.t');
+  slots.forEach(function(s){ s.addEventListener('click',function(){
+    slots.forEach(function(o){o.setAttribute('aria-pressed','false')}); s.setAttribute('aria-pressed','true');
+    res.classList.remove('listo'); txt.textContent='Confirmar reserva';
+  });});
+  conf.addEventListener('click',function(){ res.classList.add('listo'); txt.textContent='Reserva confirmada'; });
+})();
+</script>
+</body>
+</html>

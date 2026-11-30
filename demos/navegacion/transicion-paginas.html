@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transición entre páginas · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0c0c0e;--panel:#151518;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--line:rgba(255,255,255,.1);--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(18px,3.5vw,36px) clamp(16px,3vw,28px) 90px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fig{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.fig img{width:100%;height:100%;object-fit:cover}
+.detail{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:18px}
+.detail h1{font-size:clamp(30px,4.6vw,52px)}
+.detail p{color:var(--mute);line-height:1.55;font-size:16px;margin:14px 0 0;max-width:42ch}
+.detail ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:42ch}
+.detail li{border-top:1px solid var(--line);padding-top:8px;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.detail li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.detail .txt>*{animation:mw-sube var(--mw-panel) var(--mw-arrive) both;animation-delay:calc(var(--k,0) * 60ms + 200ms)}
+@keyframes mw-sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px 9px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;color:var(--ink);font-family:inherit;transition:transform var(--mw-micro) var(--mw-arrive-gentle)}
+.back svg{width:16px;height:16px}
+.back:active{transform:scale(.97)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#1a0a02;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:15px}
+::view-transition-group(*){animation-duration:640ms;animation-timing-function:var(--mw-move)}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover}
+::view-transition-old(root){animation:mw-fuera 220ms var(--mw-leave) both}
+::view-transition-new(root){animation:mw-entra 520ms var(--mw-arrive) 80ms both}
+@keyframes mw-fuera{to{opacity:0}}
+@keyframes mw-entra{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:760px){.detail{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.detail .txt>*{animation:none}}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:clamp(16px,3vw,28px)}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{display:block;text-decoration:none;color:inherit;border-radius:22px;background:var(--panel);border:1px solid var(--line);padding:10px 10px 16px;transition:transform var(--mw-chip) var(--mw-arrive),border-color var(--mw-chip) var(--mw-arrive-gentle)}
+.card .fig{border-radius:14px}
+.card img{transition:transform 800ms var(--mw-arrive-soft)}
+.card h2{margin:14px 6px 4px;font-size:19px;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card h2 svg{width:18px;height:18px;color:var(--acc);flex:none;transition:transform var(--mw-chip) var(--mw-arrive)}
+.card p{margin:0 6px;color:var(--mute);font-size:14px;line-height:1.4}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translateY(-4px);border-color:rgba(255,106,43,.5)}.card:hover img{transform:scale(1.05)}.card:hover h2 svg{transform:translateX(4px)}}
+.card:active{transform:scale(.985)}
+.sw{display:inline-flex;align-items:center;gap:10px;font:600 13px/1.2 system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 8px;cursor:pointer}
+.sw[hidden]{display:none}
+.sw .pista{display:block;position:relative;width:34px;height:20px;border-radius:999px;background:#3a3a40;flex:none}
+.sw .pista::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform var(--mw-chip) var(--mw-arrive)}
+.sw[aria-checked="true"] .pista{background:var(--acc)}
+.sw[aria-checked="true"] .pista::after{transform:translateX(14px)}
+.sw small{display:block;font-weight:400;color:var(--mute);font-size:11px;margin-top:2px}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0}
+.card .fig{position:relative}
+.toca{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--acc);color:#1a0a02;font:700 12px/1.3 system-ui,sans-serif;padding:6px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.45);animation:mw-toca 2.4s var(--mw-arrive-gentle) 1s 2}
+@keyframes mw-toca{0%,100%{transform:none}40%{transform:translateY(-3px)}}
+.toca .t{display:none}
+@media(hover:none){.toca .m{display:none}.toca .t{display:inline}}
+@media (prefers-reduced-motion:reduce){.toca{animation:none}}
+#vista{display:none}
+html.mw-detalle #lista{display:none}
+html.mw-detalle #vista{display:block}
+html.mw-single .card img{view-transition-name:none}
+@media (max-width:760px){.cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card,.card img,.card h2 svg{transition:none}.card:hover,.card:active{transform:none}}
+.card[data-s="freno"] img{view-transition-name:card-freno}
+.card[data-s="rueda"] img{view-transition-name:card-rueda}
+.card[data-s="transmision"] img{view-transition-name:card-transmision}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="lista">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Taller La Cadena · demo</p>
+        <h1>Nuestros <em>servicios</em></h1>
+        <p class="hint">Abre una tarjeta: la foto viaja hasta su detalle.</p>
+      </div>
+      <button type="button" class="sw" id="sw" role="switch" aria-checked="false" hidden><span class="pista" aria-hidden="true"></span><span>Modo una sola página<small>Necesario dentro de un iframe</small></span></button>
+    </header>
+    <ul class="cards">
+      <li><a class="card" data-s="freno" href="transicion-paginas-detalle.html?s=freno"><figure class="fig"><img src="../_img/detalle-freno.webp" alt="Detalle de un freno de disco" width="864" height="1152" style="object-position:50% 40%"><span class="toca" aria-hidden="true"><span class="m">Haz clic aquí</span><span class="t">Toca aquí</span></span></figure>
+        <h2>Frenos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2><p>Pastillas, discos y purgado.</p></a></li>
+      <li><a class="card" data-s="rueda" href="transicion-paginas-detalle.html?s=rueda"><figure class="fig"><img src="../_img/detalle-rueda.webp" alt="Detalle de una rueda de bicicleta" width="1152" height="864"></figure>
+        <h2>Ruedas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2><p>Centrado, radios y rodamientos.</p></a></li>
+      <li><a class="card" data-s="transmision" href="transicion-paginas-detalle.html?s=transmision"><figure class="fig"><img src="../_img/detalle-transmision.webp" alt="Detalle de la transmisión de una bicicleta" width="1280" height="720"></figure>
+        <h2>Transmisión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2><p>Cadena, piñones y cambios.</p></a></li>
+    </ul>
+  </div>
+
+  <div id="vista">
+    <button type="button" class="back" id="volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Servicios</button>
+    <main class="detail">
+      <figure class="fig"><img id="hero" src="../_img/detalle-freno.webp" alt="" width="864" height="1152"></figure>
+      <div class="txt"><p class="eyebrow" id="eb" style="--k:0"></p><h1 id="t" tabindex="-1" style="--k:1"></h1><p id="d" style="--k:2"></p><ul id="l" style="--k:3"></ul><a class="cta" href="#reservar" style="--k:4">Reservar este servicio</a></div>
+    </main>
+  </div>
+</div>
+<aside class="mw-rotulo"><b>Transición entre páginas</b>Cuándo quieres que un elemento viaje de un listado a su detalle sin recargar la sensación.<small>Navegación · /mw-transicion-paginas</small></aside>
+<script>
+(function(){
+  var D={
+    freno:{img:'detalle-freno.webp',w:864,h:1152,pos:'50% 40%',alt:'Detalle de un freno de disco',eb:'Servicio · Frenos',t:'Frenos que <em>responden</em>',d:'Desarmamos, medimos y volvemos a armar. Si algo está al límite, te lo mostramos antes de cambiarlo.',l:['Pastillas y discos','Purgado del líquido','Ajuste de la maneta']},
+    rueda:{img:'detalle-rueda.webp',w:1152,h:864,pos:'50% 50%',alt:'Detalle de una rueda de bicicleta',eb:'Servicio · Ruedas',t:'Ruedas que giran <em>rectas</em>',d:'Centramos, tensionamos los radios y revisamos rodamientos para que la bici no se ladee ni vibre.',l:['Alineado y tensión de radios','Rodamientos del buje','Presión según tu peso']},
+    transmision:{img:'detalle-transmision.webp',w:1280,h:720,pos:'50% 50%',alt:'Detalle de la transmisión de una bicicleta',eb:'Servicio · Transmisión',t:'Cambios <em>silenciosos</em>',d:'Limpiamos la cadena y los piñones, lubricamos con criterio y calibramos los cambios hasta que entren sin dudar.',l:['Cadena, piñones y platos','Calibración de cambios','Lubricación según clima']}
+  };
+  var root=document.documentElement,sw=document.getElementById('sw'),single=false,cur=null;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)');
+  var hero=document.getElementById('hero'),vista=document.getElementById('vista'),volver=document.getElementById('volver');
+  var enIframe=false;try{enIframe=window.self!==window.top}catch(e){enIframe=true}
+  var crossDoc='onpageswap' in window;
+
+  function setSingle(on){single=on;root.classList.toggle('mw-single',on);sw.setAttribute('aria-checked',on?'true':'false')}
+  /* Respaldo: en iframe (o sin View Transitions entre documentos) se navega dentro de la misma página */
+  setSingle(enIframe||!crossDoc);
+  /* El interruptor técnico queda oculto: el modo de una sola página se elige solo (iframe o sin soporte). */
+  sw.addEventListener('click',function(){setSingle(!single)});
+
+  function transicion(fn){
+    if(document.startViewTransition&&!reduce.matches)return document.startViewTransition(fn);
+    fn();return null;
+  }
+  function pinta(s){
+    var x=D[s];hero.src='../_img/'+x.img;hero.alt=x.alt;hero.width=x.w;hero.height=x.h;hero.style.objectPosition=x.pos;
+    document.getElementById('eb').textContent=x.eb;document.getElementById('t').innerHTML=x.t;document.getElementById('d').textContent=x.d;
+    document.getElementById('l').innerHTML=x.l.map(function(i){return '<li>'+i+'</li>'}).join('');
+  }
+  document.querySelectorAll('.card').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(!single||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;
+      e.preventDefault();
+      var s=a.dataset.s,img=a.querySelector('img');cur=a;
+      img.style.viewTransitionName='mw-hero';
+      var t=transicion(function(){
+        img.style.viewTransitionName='';
+        pinta(s);root.classList.add('mw-detalle');hero.style.viewTransitionName='mw-hero';window.scrollTo(0,0);
+        return hero.decode?hero.decode().catch(function(){}):undefined;
+      });
+      var fin=function(){hero.style.viewTransitionName='';document.getElementById('t').focus({preventScroll:true})};
+      if(t)t.finished.then(fin,fin);else fin();
+    });
+  });
+  volver.addEventListener('click',function(){
+    var img=cur&&cur.querySelector('img');
+    hero.style.viewTransitionName='mw-hero';
+    var t=transicion(function(){
+      hero.style.viewTransitionName='';
+      root.classList.remove('mw-detalle');
+      if(img)img.style.viewTransitionName='mw-hero';
+    });
+    var fin=function(){if(img)img.style.viewTransitionName='';if(cur)cur.focus({preventScroll:true})};
+    if(t)t.finished.then(fin,fin);else fin();
+  });
+
+  /* Navegación entre documentos: solo la tarjeta tocada comparte nombre con el detalle */
+  addEventListener('pageswap',function(e){
+    if(!e.viewTransition||!e.activeEntry)return;
+    var s=new URL(e.activeEntry.url).searchParams.get('s');
+    document.querySelectorAll('.card img').forEach(function(i){if(i.closest('.card').dataset.s!==s)i.style.viewTransitionName='none'});
+  });
+  addEventListener('pagereveal',function(e){
+    if(!e.viewTransition||!window.navigation||!navigation.activation||!navigation.activation.from)return;
+    var s=new URL(navigation.activation.from.url).searchParams.get('s');
+    document.querySelectorAll('.card img').forEach(function(i){if(i.closest('.card').dataset.s!==s)i.style.viewTransitionName='none'});
+  });
+})();
+</script>
+</body>
+</html>

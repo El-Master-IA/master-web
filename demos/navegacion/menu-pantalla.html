@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú a pantalla completa · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0c0c0e;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--line:rgba(255,255,255,.12);--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+body{background:var(--bg);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,32px)}
+.logo{font-weight:800;letter-spacing:-.03em;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:block}
+.btn{font:700 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:999px;padding:12px 18px;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:inline-flex;align-items:center;gap:10px;transition:transform var(--mw-micro) var(--mw-arrive-gentle)}
+.btn:active{transform:scale(.96)}
+.btn .bars{display:grid;gap:4px;width:16px}
+.btn .bars i{display:block;height:2px;background:currentColor;border-radius:2px}
+.btn .bars i:last-child{width:10px;justify-self:end}
+.hero{min-height:100vh;display:flex;align-items:flex-end;position:relative;overflow:hidden;isolation:isolate}
+.hero img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:brightness(1.35)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(12,12,14,.8),rgba(12,12,14,.05) 55%,rgba(12,12,14,.4))}
+.hero .in{padding:0 clamp(16px,3vw,32px) clamp(90px,16vh,130px);max-width:760px}
+@media(max-width:480px){.hero .in{padding-bottom:150px}}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(38px,7.4vw,92px);line-height:.95;letter-spacing:-.045em;margin:0;font-weight:800}
+.btn.abre{box-shadow:0 0 0 0 rgba(255,106,43,.55);background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+.btn.abre.pista{animation:latido 2.4s ease-out 1.2s 2}
+@keyframes latido{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,106,43,.55)}35%{transform:scale(1.06)}100%{transform:scale(1);box-shadow:0 0 0 16px rgba(255,106,43,0)}}
+.tip{display:none;position:absolute;right:clamp(16px,3vw,32px);top:62px;z-index:19;background:var(--acc);color:#1a0a02;font:700 12px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s}
+.tip::before{content:"";position:absolute;right:26px;top:-5px;width:10px;height:10px;background:var(--acc);transform:rotate(45deg)}
+.js .tip{display:block}
+.tip.oculta{opacity:0}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.03em}
+.hint{color:#e4e2dc;margin:16px 0 0;font-size:14px;max-width:40ch;line-height:1.45;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.sec{padding:clamp(48px,10vh,96px) clamp(16px,3vw,32px);max-width:900px;scroll-margin-top:0}
+.sec h2{margin:0 0 10px;font-size:clamp(26px,4vw,40px);letter-spacing:-.03em}
+.sec p{color:var(--mute);line-height:1.55;max-width:50ch;margin:0}
+.sec:last-of-type{padding-bottom:140px}
+
+/* Sin JS: el menú es una lista de enlaces visible bajo la cabecera */
+.menu{background:#101012;padding:28px clamp(16px,3vw,32px) 28px}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;gap:18px;flex-wrap:wrap}
+.menu .cabeza,.menu .meta{display:none}
+.btn.abre{display:none}
+.menu a{font-weight:700;text-decoration:none}
+
+/* Con JS: overlay a pantalla completa */
+.js .menu{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;justify-content:space-between;padding:16px clamp(16px,3vw,32px) clamp(24px,5vh,48px);
+  background:#ff6a2b;color:#1a0a02;visibility:hidden;clip-path:circle(0px at var(--cx,calc(100% - 60px)) var(--cy,36px));
+  transition:clip-path 760ms var(--mw-move),visibility 0s linear 760ms}
+.js .menu.abierto{visibility:visible;clip-path:circle(150vmax at var(--cx,calc(100% - 60px)) var(--cy,36px));transition:clip-path 760ms var(--mw-move),visibility 0s}
+
+.js .menu .cabeza{display:flex;justify-content:space-between;align-items:center}
+.js .menu .cierra{display:inline-flex;color:#1a0a02;background:rgba(26,10,2,.1);border-color:rgba(26,10,2,.25)}
+.js .menu .cierra .x{position:relative;width:16px;height:16px}
+.js .menu .cierra .x::before,.js .menu .cierra .x::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;background:currentColor;border-radius:2px;transform:rotate(45deg)}
+.js .menu .cierra .x::after{transform:rotate(-45deg)}
+.js .menu ul{flex-direction:column;gap:0;margin:auto 0}
+.js .menu li{overflow:hidden;border-bottom:1px solid rgba(26,10,2,.2)}
+.js .menu li a{display:flex;align-items:baseline;gap:16px;padding:clamp(6px,1.6vh,14px) 0;font-size:clamp(34px,8.5vh,88px);line-height:1;letter-spacing:-.045em;font-weight:800;
+  transform:translateY(105%);transition:transform 380ms var(--mw-leave)}
+.js .menu li a small{font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;opacity:.7;transform:translateY(-.6em)}
+.js .menu li a span.t{display:inline-block;transition:transform var(--mw-chip) var(--mw-arrive)}
+.js .menu.abierto li a{transform:none;transition:transform 780ms var(--mw-arrive-soft);transition-delay:calc(260ms + var(--i) * 70ms)}
+@media (hover:hover) and (pointer:fine){.js .menu li a:hover span.t{transform:translateX(14px)}}
+.js .menu li a:focus-visible{outline-color:#1a0a02;outline-offset:2px}
+.js .menu .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;opacity:0;transition:opacity 200ms linear}
+.js .menu.abierto .meta{opacity:.8;transition:opacity 500ms var(--mw-arrive-gentle) 650ms}
+.js .menu .meta{display:flex}
+.js .btn.abre{display:inline-flex}
+@media (prefers-reduced-motion:reduce){
+  .btn.abre.pista{animation:none}
+  .tip{transition:none}
+  .js .menu,.js .menu.abierto{transition:none}
+  .js .menu li a,.js .menu.abierto li a{transition:none;transform:none}
+  .js .menu .meta,.js .menu.abierto .meta{transition:none}
+  .js .menu li a span.t{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="pagina" id="pagina">
+  <header class="bar">
+    <a class="logo" href="#inicio"><i aria-hidden="true"></i>La Cadena</a>
+    <button type="button" class="btn abre" id="abre" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"><i></i><i></i></span>Menú</button>
+    <span class="tip" id="tip" aria-hidden="true">Pruébalo</span>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <img src="../_img/giro/000.webp" alt="" width="1600" height="900">
+      <div class="in"><p class="eyebrow">Taller La Cadena · demo de menú</p><h1>Tu bici, <em>a punto</em></h1><p class="hint">Es un menú de pantalla completa: toca <b>Menú</b>, arriba a la derecha, y los enlaces entran uno a uno.</p></div>
+    </section>
+    <section class="sec" id="servicios"><h2>Servicios</h2><p>Frenos, transmisión, ruedas y ajuste de postura. Revisamos contigo y te explicamos cada paso.</p></section>
+    <section class="sec" id="taller"><h2>El taller</h2><p>Un espacio pequeño, ordenado y con las herramientas a la vista. Aquí la bici no se esconde.</p></section>
+    <section class="sec" id="reservar"><h2>Reservar</h2><p>Elige un turno y llega cuando te toca. Sin filas.</p></section>
+    <section class="sec" id="contacto"><h2>Contacto</h2><p>Escríbenos y te respondemos el mismo día hábil.</p></section>
+  </main>
+</div>
+
+<nav class="menu" id="menu" aria-label="Principal">
+  <div class="cabeza">
+    <span class="logo"><i aria-hidden="true"></i>La Cadena</span>
+    <button type="button" class="btn cierra" id="cierra"><span class="x" aria-hidden="true"></span>Cerrar</button>
+  </div>
+  <ul>
+    <li><a href="#servicios" style="--i:0"><small>01</small><span class="t">Servicios</span></a></li>
+    <li><a href="#taller" style="--i:1"><small>02</small><span class="t">El taller</span></a></li>
+    <li><a href="#reservar" style="--i:2"><small>03</small><span class="t">Reservar</span></a></li>
+    <li><a href="#contacto" style="--i:3"><small>04</small><span class="t">Contacto</span></a></li>
+  </ul>
+  <p class="meta"><span>Taller ficticio de demostración</span><span>Bogotá, Colombia</span></p>
+</nav>
+
+<aside class="mw-rotulo"><b>Menú a pantalla completa</b>Cuándo la navegación es corta y quieres un gesto de marca al abrirla, también en móvil.<small>Navegación · /mw-menu-pantalla</small></aside>
+<script>
+(function(){
+  var abre=document.getElementById('abre'),cierra=document.getElementById('cierra'),menu=document.getElementById('menu'),pagina=document.getElementById('pagina');
+  var open=false;
+  menu.setAttribute('role','dialog');menu.setAttribute('aria-modal','true');menu.removeAttribute('aria-label');menu.setAttribute('aria-label','Menú principal');
+  menu.setAttribute('aria-hidden','true');menu.setAttribute('inert','');
+  function foc(){return [].slice.call(menu.querySelectorAll('a[href],button:not([disabled])'))}
+  function set(v,from){
+    open=v;
+    abre.setAttribute('aria-expanded',v?'true':'false');
+    if(v){
+      var r=abre.getBoundingClientRect();
+      menu.style.setProperty('--cx',(r.left+r.width/2)+'px');menu.style.setProperty('--cy',(r.top+r.height/2)+'px');
+      menu.removeAttribute('inert');menu.setAttribute('aria-hidden','false');
+      pagina.setAttribute('inert','');
+      document.body.style.overflow='hidden';
+      menu.classList.add('abierto');
+      cierra.focus({preventScroll:true});
+    }else{
+      menu.classList.remove('abierto');
+      menu.setAttribute('inert','');menu.setAttribute('aria-hidden','true');
+      pagina.removeAttribute('inert');
+      document.body.style.overflow='';
+      if(from!=='enlace')abre.focus({preventScroll:true});
+    }
+  }
+  var tip=document.getElementById('tip');
+  abre.classList.add('pista');
+  function quitaTip(){tip.classList.add('oculta')}
+  setTimeout(quitaTip,6000);
+  abre.addEventListener('click',function(){quitaTip();abre.classList.remove('pista');set(true)});
+  cierra.addEventListener('click',function(){set(false)});
+  menu.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;
+    e.preventDefault();
+    var t=document.querySelector(a.getAttribute('href'));
+    set(false,'enlace');
+    if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}
+  });
+  document.addEventListener('keydown',function(e){
+    if(!open)return;
+    if(e.key==='Escape'){e.preventDefault();set(false);return}
+    if(e.key!=='Tab')return;
+    var f=foc(),first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    else if(!menu.contains(document.activeElement)){e.preventDefault();first.focus()}
+  });
+})();
+</script>
+</body>
+</html>

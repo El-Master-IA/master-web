@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detalle del servicio · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<script>
+/* El nombre de transición del hero debe existir antes del primer pintado: se lee ?s= y se fija aquí. */
+var S={freno:1,rueda:1,transmision:1},s=(location.search.match(/[?&]s=([a-z]+)/)||[])[1];if(!S[s])s='freno';
+document.write('<style>.fig img{view-transition-name:card-'+s+'}</style>');
+</script>
+<style>
+:root{--bg:#0c0c0e;--panel:#151518;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--line:rgba(255,255,255,.1);--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(18px,3.5vw,36px) clamp(16px,3vw,28px) 120px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fig{margin:0;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.fig img{width:100%;height:100%;object-fit:cover}
+.detail{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:18px}
+.detail h1{font-size:clamp(30px,4.6vw,52px)}
+.detail p{color:var(--mute);line-height:1.55;font-size:16px;margin:14px 0 0;max-width:42ch}
+.detail ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:42ch}
+.detail li{border-top:1px solid var(--line);padding-top:8px;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.detail li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.detail .txt>*{animation:mw-sube var(--mw-panel) var(--mw-arrive) both;animation-delay:calc(var(--k,0) * 60ms + 200ms)}
+@keyframes mw-sube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px 9px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel);cursor:pointer;color:var(--ink);font-family:inherit;transition:transform var(--mw-micro) var(--mw-arrive-gentle)}
+.back svg{width:16px;height:16px}
+.back:active{transform:scale(.97)}
+.cta{display:inline-block;margin-top:22px;background:var(--acc);color:#1a0a02;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:999px;font-size:15px}
+::view-transition-group(*){animation-duration:640ms;animation-timing-function:var(--mw-move)}
+::view-transition-old(*),::view-transition-new(*){height:100%;object-fit:cover}
+::view-transition-old(root){animation:mw-fuera 220ms var(--mw-leave) both}
+::view-transition-new(root){animation:mw-entra 520ms var(--mw-arrive) 80ms both}
+@keyframes mw-fuera{to{opacity:0}}
+@keyframes mw-entra{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:760px){.detail{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.detail .txt>*{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="transicion-paginas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Servicios</a>
+  <main class="detail">
+    <figure class="fig"><img id="hero" src="../_img/detalle-freno.webp" alt="Detalle de un freno de disco" width="864" height="1152" style="object-position:50% 40%"></figure>
+    <div class="txt">
+      <p class="eyebrow" id="eb" style="--k:0">Servicio · Frenos</p>
+      <h1 id="t" style="--k:1">Frenos que <em>responden</em></h1>
+      <p id="d" style="--k:2">Desarmamos, medimos y volvemos a armar. Si algo está al límite, te lo mostramos antes de cambiarlo.</p>
+      <ul id="l" style="--k:3"><li>Pastillas y discos</li><li>Purgado del líquido</li><li>Ajuste de la maneta</li></ul>
+      <a class="cta" href="#reservar" style="--k:4">Reservar este servicio</a>
+    </div>
+  </main>
+</div>
+<aside class="mw-rotulo"><b>Transición entre páginas</b>Cuándo quieres que un elemento viaje de un listado a su detalle sin recargar la sensación.<small>Navegación · /mw-transicion-paginas</small></aside>
+<script>
+(function(){
+  var D={
+    freno:{img:'detalle-freno.webp',w:864,h:1152,pos:'50% 40%',alt:'Detalle de un freno de disco',eb:'Servicio · Frenos',t:'Frenos que <em>responden</em>',d:'Desarmamos, medimos y volvemos a armar. Si algo está al límite, te lo mostramos antes de cambiarlo.',l:['Pastillas y discos','Purgado del líquido','Ajuste de la maneta']},
+    rueda:{img:'detalle-rueda.webp',w:1152,h:864,pos:'50% 50%',alt:'Detalle de una rueda de bicicleta',eb:'Servicio · Ruedas',t:'Ruedas que giran <em>rectas</em>',d:'Centramos, tensionamos los radios y revisamos rodamientos para que la bici no se ladee ni vibre.',l:['Alineado y tensión de radios','Rodamientos del buje','Presión según tu peso']},
+    transmision:{img:'detalle-transmision.webp',w:1280,h:720,pos:'50% 50%',alt:'Detalle de la transmisión de una bicicleta',eb:'Servicio · Transmisión',t:'Cambios <em>silenciosos</em>',d:'Limpiamos la cadena y los piñones, lubricamos con criterio y calibramos los cambios hasta que entren sin dudar.',l:['Cadena, piñones y platos','Calibración de cambios','Lubricación según clima']}
+  };
+  var x=D[s],h=document.getElementById('hero');
+  h.src='../_img/'+x.img;h.alt=x.alt;h.width=x.w;h.height=x.h;h.style.objectPosition=x.pos;
+  document.getElementById('eb').textContent=x.eb;document.getElementById('t').innerHTML=x.t;document.getElementById('d').textContent=x.d;
+  document.getElementById('l').innerHTML=x.l.map(function(i){return '<li>'+i+'</li>'}).join('');
+  document.title=x.eb+' · Taller La Cadena (demo)';
+})();
+</script>
+</body>
+</html>

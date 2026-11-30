@@ -7,7 +7,7 @@
       "name": "master-web",
       "source": "./mods/master-web",
       "description": "Banda con la fase de la web, reglas de Master Web en el prompt y freno del deploy a producción si la auditoría no está en 0 graves.",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "license": "MIT"
     }
   ]

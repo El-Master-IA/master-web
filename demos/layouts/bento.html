@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bento · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<script src="../_comun/revela.js" defer></script>
+<style>
+:root{--bg:#0c0c0e;--panel:#151518;--panel-2:#1b1b1f;--line:rgba(255,255,255,.09);--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--acc-ink:#1a0a02;
+  --serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif;--r:22px}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,3vw,32px) 120px}
+header.top{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(18px,3vw,30px);flex-wrap:wrap}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,4.4vw,48px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800;max-width:22ch}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.lede .t{display:none}
+@media(hover:none){.lede .m{display:none}.lede .t{display:inline}}
+.lede{color:var(--mute);max-width:36ch;margin:0;font-size:15px;line-height:1.5}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:12px;list-style:none;margin:0;padding:0}
+.tile{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r);background:var(--panel);border:1px solid var(--line);
+  padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:inherit;text-decoration:none;
+  transition:transform var(--mw-chip) var(--mw-arrive),border-color var(--mw-chip) var(--mw-arrive-gentle);--x:50%;--y:50%}
+.tile::before{content:"";position:absolute;z-index:-1;width:360px;height:360px;left:0;top:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,106,43,.26),transparent 62%);opacity:0;transform:translate(calc(var(--x) - 180px),calc(var(--y) - 180px));
+  transition:opacity var(--mw-chip) var(--mw-arrive-gentle)}
+.tile h2{margin:0;font-size:clamp(17px,1.9vw,22px);letter-spacing:-.02em;line-height:1.1}
+.tile p{margin:0;color:var(--mute);font-size:14px;line-height:1.4;max-width:34ch}
+.tag{position:absolute;top:16px;left:18px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.go{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);
+  transition:transform var(--mw-chip) var(--mw-arrive),background-color var(--mw-micro) linear}
+.go svg{width:16px;height:16px;transition:transform var(--mw-chip) var(--mw-arrive)}
+.tile:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.tile img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 900ms var(--mw-arrive-soft)}
+.tile.foto::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,12,14,.1) 20%,rgba(12,12,14,.88) 100%)}
+.bento>li{display:flex;min-width:0}.bento>li>.tile{flex:1}
+.a{grid-column:span 2;grid-row:span 2}
+.b{grid-column:span 2}
+.f{grid-column:span 3}.f>.tile{background:var(--acc);color:var(--acc-ink);border-color:transparent}
+.f p{color:rgba(26,10,2,.78)}.f .tag{color:rgba(26,10,2,.7)}.f .go{background:rgba(26,10,2,.14)}.f .tile:hover{border-color:transparent}
+.f .tile::before{background:radial-gradient(circle,rgba(255,255,255,.34),transparent 62%)}
+.ico{width:46px;height:46px;margin-bottom:auto;margin-top:22px;color:var(--acc)}
+.f .ico{color:var(--acc-ink)}
+.big{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.4vw,40px);letter-spacing:-.02em;line-height:1}
+@media (hover:hover) and (pointer:fine){
+  .tile:hover{transform:translateY(-4px);border-color:rgba(255,106,43,.5)}
+  .tile:hover::before{opacity:1}
+  .tile:hover img{transform:scale(1.06)}
+  .tile:hover .go{transform:rotate(-45deg);background:var(--acc)}
+  .tile:hover .go svg{color:var(--acc-ink)}
+}
+.tile:active{transform:scale(.985)}
+@media (max-width:760px){.bento{grid-template-columns:repeat(2,1fr)}.a{grid-row:span 2}.b{grid-column:span 2}.e,.f{grid-column:span 2}}
+@media (max-width:520px){.bento{grid-template-columns:1fr;grid-auto-rows:minmax(132px,auto)}.a,.b,.e,.f{grid-column:auto}.a{grid-row:span 2;min-height:300px}}
+@media (prefers-reduced-motion:reduce){.tile,.tile img,.go,.go svg,.tile::before{transition:none!important}.tile:hover,.tile:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Taller La Cadena · demo</p>
+      <h1>Todo lo que <em>tu bici</em> necesita, en un solo lugar</h1>
+    </div>
+    <p class="lede"><span class="m">Pasa el cursor sobre una pieza: cada servicio responde con luz y movimiento.</span><span class="t">Toca una pieza: cada servicio responde con luz y movimiento.</span></p>
+  </header>
+
+  <ul class="bento">
+    <li class="a" data-revela><a class="tile foto" href="#frenos">
+      <img src="../_img/detalle-freno.webp" alt="Detalle de un freno de disco negro sobre fondo oscuro" width="864" height="1152" style="object-position:50% 40%">
+      <span class="tag">01 · Frenos</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <h2>Frenos que responden a la primera</h2><p>Revisión de pastillas, discos y purgado del sistema.</p></a></li>
+
+    <li class="b" data-revela><a class="tile foto" href="#transmision">
+      <img src="../_img/detalle-transmision.webp" alt="Detalle de la transmisión de una bicicleta" width="1280" height="720">
+      <span class="tag">02 · Transmisión</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <h2>Cambios limpios, cadena en silencio</h2><p>Limpieza, lubricación y ajuste fino.</p></a></li>
+
+    <li data-revela><a class="tile" href="#ruedas">
+      <span class="tag">03 · Ruedas</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="3"/><path d="M24 5v16M24 27v16M5 24h16M27 24h16M10.6 10.6l11.3 11.3M26.1 26.1l11.3 11.3M37.4 10.6L26.1 21.9M21.9 26.1L10.6 37.4"/></svg>
+      <h2>Ruedas centradas</h2><p>Alineado de radios y presión.</p></a></li>
+
+    <li data-revela><a class="tile" href="#postura">
+      <span class="tag">04 · Postura</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="9" r="4"/><path d="M26 16l-6 10 8 5 2 11M20 26l-8 4M26 16l8 6 6-1"/></svg>
+      <h2>Ajuste a tu medida</h2><p>Sillín, manubrio y altura.</p></a></li>
+
+    <li class="e" data-revela><a class="tile" href="#cita">
+      <span class="tag">05 · Cita</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <span class="big">Sin filas</span>
+      <p>Reserva tu turno y llega cuando te toca.</p></a></li>
+
+    <li class="f" data-revela><a class="tile" href="#mantenimiento">
+      <span class="tag">06 · Mantenimiento completo</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/></svg>
+      <h2>Puesta a punto de pies a cabeza</h2><p>Frenos, transmisión, ruedas y ajustes en una sola visita. Tu bici sale lista para rodar.</p></a></li>
+  </ul>
+</div>
+<aside class="mw-rotulo"><b>Bento</b>Cuándo mostrar varias funciones o servicios de un vistazo, con jerarquía por tamaño.<small>Layouts · /mw-bento</small></aside>
+<script>
+(function(){
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!fine)return;
+  document.querySelectorAll('.tile').forEach(function(t){
+    t.addEventListener('pointermove',function(e){var r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)+'px');t.style.setProperty('--y',(e.clientY-r.top)+'px');});
+  });
+})();
+</script>
+</body>
+</html>

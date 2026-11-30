@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secuencia al scroll · Taller La Cadena</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<link rel="stylesheet" href="../_comun/giro360.css">
+<style>
+:root{--fondo:#111214;--sup:#1a1b1e;--elev:#232428;--texto:#edebe6;--apoyo:#a3a5aa;--acento:#ff5a1f;--filete:rgba(237,235,230,.16);
+--titular:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+--ficha:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--margen:clamp(1rem,4vw,3rem)}
+html{background:var(--fondo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font-size:1rem;line-height:1.55}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:.6em;font:600 .72rem/1 var(--ficha);letter-spacing:.16em;text-transform:uppercase;color:var(--apoyo)}
+.marca::before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--acento)}
+.h1{font:700 clamp(1.7rem,4.4vw,3rem)/1.02 var(--titular);letter-spacing:-.01em;text-transform:uppercase}
+.h1 em{font-style:normal;color:var(--acento)}
+.sub{color:var(--apoyo);font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch}
+.pista{display:inline-flex;align-items:center;gap:.7em;font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);
+ background:rgba(17,18,20,.74);border:1px solid var(--filete);border-radius:99px;padding:.7em 1.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:opacity .4s var(--mw-arrive-gentle),transform .4s var(--mw-arrive);pointer-events:none;white-space:nowrap}
+.pista--off{opacity:0;transform:translateY(6px)}
+.pista__f{display:inline-block;color:var(--acento);animation:vaiven 1.3s var(--mw-move) infinite alternate}
+.pista__f--v{animation-name:vaiven-v}
+@keyframes vaiven{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes vaiven-v{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pista__f{animation:none}}
+.mw-secuencia{--mw-secuencia-alto:320vh}
+.escena{position:sticky;top:0;height:100vh;height:100svh;min-height:420px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(120% 90% at 50% 64%,#27282c 0%,#16171a 58%,#0e0f10 100%)}
+.escena .mw-giro{position:absolute;inset:0;height:100%;cursor:default;touch-action:auto}
+.mw-giro__poster{transform:translateY(calc(var(--dy,0)*100%)) scale(var(--z,1.4))}
+.cab{position:absolute;left:var(--margen);top:clamp(1rem,4vh,1.8rem);z-index:4;display:grid;gap:.6rem}
+.cab .h1{font-size:clamp(1.3rem,3vw,2.1rem)}
+
+/* textos que aparecen en momentos clave */
+.mom{position:absolute;z-index:4;max-width:19rem;display:grid;gap:.5rem;pointer-events:none;text-shadow:0 2px 18px rgba(10,10,11,.9),0 0 3px rgba(10,10,11,.6)}
+.mom__n{font:600 .72rem/1 var(--ficha);letter-spacing:.16em;color:var(--acento)}
+.mom__t{font:700 clamp(1.4rem,3vw,2.2rem)/1.05 var(--titular);text-transform:uppercase;letter-spacing:-.005em}
+.mom__d{color:var(--apoyo);font-size:.98rem;line-height:1.4}
+.mom--1{left:var(--margen);bottom:clamp(2.5rem,12vh,5rem)}
+.mom--2{right:var(--margen);top:32%;text-align:right}
+.mom--3{left:var(--margen);bottom:clamp(2.5rem,12vh,5rem)}
+.js .mom{opacity:0;transform:translateY(14px);transition:opacity .45s var(--mw-arrive-gentle),transform .72s var(--mw-arrive)}
+.js .mom--on{opacity:1;transform:none}
+
+/* progreso */
+.prog{position:absolute;right:var(--margen);bottom:clamp(1.2rem,5vh,2.2rem);z-index:4;width:min(11rem,35vw);display:grid;gap:.4rem;font:600 .66rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--apoyo)}
+.prog__b{height:2px;background:var(--filete);position:relative;overflow:hidden}
+.prog__b i{position:absolute;inset:0;background:var(--acento);transform-origin:0 50%;transform:scaleX(var(--prog,0))}
+.escena .pista{position:absolute;left:50%;translate:-50% 0;bottom:clamp(1.2rem,5vh,2.2rem);z-index:5}
+.sin-js{display:none}
+@media (max-width:700px){
+ .escena{display:flex;flex-direction:column}
+ .escena .mw-giro{position:relative;inset:auto;flex:none;height:auto;aspect-ratio:1/.8;margin-top:4rem}
+ .mom{position:absolute;left:var(--margen)!important;right:var(--margen)!important;top:calc(4rem + 80vw + .4rem);bottom:auto!important;text-align:left;max-width:none}
+ .prog{left:var(--margen);right:auto;width:auto;bottom:6.2rem}
+ .escena .pista{bottom:auto;top:calc(4rem + 80vw - 3rem)}
+}
+html:not(.js) .mom{position:static;max-width:none;padding:1rem var(--margen)}
+@media (prefers-reduced-motion:reduce){.js .mom{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<div class="mw-secuencia" id="seq">
+ <div class="escena">
+  <div class="cab"><span class="marca">Taller La Cadena · Medellín</span><h1 class="h1">Una bici, <em>cada ángulo</em></h1></div>
+  <div class="mw-giro" data-cuadros="../_img/giro/" data-total="72" data-ext="webp" data-scroll="true" data-zoom="1.45" data-x="0" data-y="-0.04" role="img"
+       aria-label="Bicicleta de carretera negra que gira 360 grados a medida que se baja por la página">
+    <img class="mw-giro__poster" src="../_img/giro/000.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async">
+    <canvas class="mw-giro__lienzo"></canvas>
+  </div>
+
+  <div class="mom mom--1" data-en="0-17"><span class="mom__n">01</span><h2 class="mom__t">La recibimos</h2><p class="mom__d">Revisión inicial de cuadro, ruedas, frenos y transmisión.</p></div>
+  <div class="mom mom--2" data-en="24-46"><span class="mom__n">02</span><h2 class="mom__t">Pieza por pieza</h2><p class="mom__d">Limpiamos, ajustamos y cambiamos solo lo que hace falta.</p></div>
+  <div class="mom mom--3" data-en="53-71"><span class="mom__n">03</span><h2 class="mom__t">Lista para rodar</h2><p class="mom__d">Pruebas finales y entrega con lo que se hizo, explicado.</p></div>
+
+  <div class="prog" aria-hidden="true"><span id="progT">Paso 1 de 3</span><span class="prog__b"><i></i></span></div>
+  <p class="pista" id="pista" aria-hidden="true"><span class="pista__f pista__f--v">&darr;</span> Baja para girarla</p>
+ </div>
+</div>
+</main>
+
+<aside class="mw-rotulo"><b>Secuencia al scroll</b>Cuando quieres contar la historia de un producto mientras la página avanza.<small>Scroll · /mw-scroll-secuencia</small></aside>
+
+<script>
+(function(){
+  var c=document.querySelector('.mw-giro');
+  function ajustar(){
+    var r=c.getBoundingClientRect(),W=r.width,H=r.height; if(!W||!H) return;
+    var k=Math.max(W/1600,H/900),f=.5*1600*k/W,z=Math.min(1.9,Math.max(1,.72/f)),dy=-(.06*900*k*z)/H-.01;
+    c.dataset.zoom=z.toFixed(2); c.dataset.y=dy.toFixed(3);
+    c.style.setProperty('--z',z.toFixed(2)); c.style.setProperty('--dy',dy.toFixed(3));
+  }
+  ajustar(); addEventListener('resize',ajustar);
+})();
+</script>
+<script src="../_comun/giro360.js"></script>
+<script>
+(function(){
+  var c=document.querySelector('.mw-giro'),esc=document.querySelector('.escena'),pista=document.getElementById('pista'),progT=document.getElementById('progT'),
+      moms=[].slice.call(document.querySelectorAll('.mom')).map(function(el){var p=el.dataset.en.split('-').map(Number);return{el:el,a:p[0],b:p[1]}});
+  c.addEventListener('mw-giro',function(e){
+    var n=e.detail.cuadro;
+    moms.forEach(function(m){m.el.classList.toggle('mom--on',n>=m.a&&n<=m.b)});
+    esc.style.setProperty('--prog',(n/71).toFixed(3));
+    progT.textContent='Paso '+(n<24?1:n<53?2:3)+' de 3';
+    if(n>1) pista.classList.add('pista--off');
+  });
+  // sin movimiento y al inicio: el primer texto ya se ve
+  moms[0].el.classList.add('mom--on');
+})();
+</script>
+</body>
+</html>

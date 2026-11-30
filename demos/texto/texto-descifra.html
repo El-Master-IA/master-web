@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texto que se descifra · Candado Norte</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--noche:#0a0f1d;--panel:#111a2e;--ambar:#ffb454;--hielo:#d7e3ff;--suave:#97a6c6}
+body{background:var(--noche);color:var(--hielo);min-height:100vh;overflow-x:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(60% 50% at 15% 0%,rgba(255,180,84,.06),transparent 70%);pointer-events:none}
+.escena{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:0 auto;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 130px}
+@media(min-width:860px){.escena{padding-bottom:64px}}
+.etq{font:600 12px/1.3 ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ambar);margin:0 0 clamp(14px,3vh,26px)}
+.etq i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ambar);margin-right:10px}
+h1{margin:0;font-family:ui-monospace,"Cascadia Code","SF Mono",Consolas,"Liberation Mono",monospace;font-weight:700;font-size:clamp(1.7rem,min(6.4vw,11vh),4.4rem);line-height:1.12;letter-spacing:-.02em;cursor:pointer;word-break:normal;overflow-wrap:anywhere}
+h1 .x{color:var(--ambar)}
+.sub{font:400 clamp(14px,1.5vw,17px)/1.6 ui-monospace,Consolas,monospace;color:var(--suave);max-width:52ch;margin:clamp(14px,3vh,26px) 0 0}
+.pista{margin-top:clamp(16px,3vh,28px);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid rgba(215,227,255,.3);background:var(--panel);color:var(--hielo);font:600 14px ui-monospace,Consolas,monospace;min-height:44px;padding:0 18px;border-radius:10px;cursor:pointer;transition:border-color var(--mw-micro) var(--mw-arrive-gentle),transform var(--mw-micro) var(--mw-arrive-gentle)}
+.btn:hover{border-color:var(--ambar)}.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:3px solid var(--ambar);outline-offset:3px}
+.pista small{font:12px ui-monospace,Consolas,monospace;color:var(--suave)}
+.pista .tact{display:none}
+@media(hover:none){.pista .raton{display:none}.pista .tact{display:inline}}
+</style>
+</head>
+<body>
+<main class="escena">
+  <p class="etq"><i></i>Candado Norte · copias de seguridad</p>
+  <h1 id="tit" data-final="Tus archivos, bajo llave.">Tus archivos, bajo llave.</h1>
+  <p class="sub" id="sub">Copias cifradas de tu contabilidad y tus fotos, guardadas fuera de la oficina. Si algo falla, lo recuperas el mismo día.</p>
+  <div class="pista">
+    <button class="btn" id="otra" type="button">Descifrar de nuevo</button>
+    <small><span class="raton">o pasa el mouse sobre el titular</span><span class="tact">o toca el titular</span></small>
+  </div>
+</main>
+<aside class="mw-rotulo"><b>Texto que se descifra</b>Para marcas de seguridad, datos o tecnología: la frase aparece desde caracteres al azar y un lector de pantalla la lee completa.<small>Texto · /mw-texto-descifra</small></aside>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
+      SET='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=?<>/',timers=new WeakMap();
+  function setup(el){
+    var fin=el.dataset.final;el.setAttribute('aria-label',fin);
+    var vis=document.createElement('span');vis.setAttribute('aria-hidden','true');vis.textContent=fin;
+    el.textContent='';el.appendChild(vis);el._vis=vis;el._fin=fin;
+  }
+  function descifrar(el,dur,retraso){
+    var fin=el._fin,vis=el._vis;cancelAnimationFrame(timers.get(el));
+    if(reduce){vis.textContent=fin;return}
+    var t0=performance.now()+(retraso||0),n=fin.length;
+    (function paso(t){
+      var p=Math.max(0,Math.min(1,(t-t0)/dur)),fijo=Math.floor(p*n),s='';
+      for(var i=0;i<n;i++){
+        var c=fin[i];
+        s+= (c===' '||i<fijo)?c:SET[Math.floor(Math.random()*SET.length)];
+      }
+      vis.textContent=s;
+      if(p<1)timers.set(el,requestAnimationFrame(paso));else vis.textContent=fin;
+    })(performance.now());
+    // el texto ya resuelto sigue legible: el cuerpo de la animación solo cambia lo no resuelto
+  }
+  var tit=document.getElementById('tit');
+  setup(tit);
+  function todo(){descifrar(tit,1200)}
+  todo();
+  document.getElementById('otra').addEventListener('click',todo);
+  tit.addEventListener('click',todo);
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches)tit.addEventListener('mouseenter',function(){descifrar(tit,700)});
+})();
+</script>
+</body>
+</html>

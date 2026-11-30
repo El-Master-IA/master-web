@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vista explotada · Taller La Cadena</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--fondo:#111214;--sup:#1a1b1e;--elev:#232428;--texto:#edebe6;--apoyo:#a3a5aa;--acento:#ff5a1f;--filete:rgba(237,235,230,.16);
+--titular:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+--ficha:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--margen:clamp(1rem,4vw,3rem)}
+html{background:var(--fondo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font-size:1rem;line-height:1.55}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:.6em;font:600 .72rem/1 var(--ficha);letter-spacing:.16em;text-transform:uppercase;color:var(--apoyo)}
+.marca::before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--acento)}
+.h1{font:700 clamp(1.7rem,4.4vw,3rem)/1.02 var(--titular);letter-spacing:-.01em;text-transform:uppercase}
+.h1 em{font-style:normal;color:var(--acento)}
+.sub{color:var(--apoyo);font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch}
+.pista{display:inline-flex;align-items:center;gap:.7em;font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);
+ background:rgba(17,18,20,.74);border:1px solid var(--filete);border-radius:99px;padding:.7em 1.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:opacity .4s var(--mw-arrive-gentle),transform .4s var(--mw-arrive);pointer-events:none;white-space:nowrap}
+.pista--off{opacity:0;transform:translateY(6px)}
+.pista__f{display:inline-block;color:var(--acento);animation:vaiven 1.3s var(--mw-move) infinite alternate}
+.pista__f--v{animation-name:vaiven-v}
+@keyframes vaiven{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes vaiven-v{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pista__f{animation:none}}
+.pista--abajo{position:absolute;left:50%;translate:-50% 0;bottom:1rem;z-index:5}
+body{min-height:100svh}
+.pista{}
+.pista--v{}
+.track{position:relative}
+.js .track{height:260vh}
+.escena{position:relative;height:100svh;min-height:500px;display:flex;flex-direction:column;overflow:hidden;--p:1;--q:1}
+.js .track .escena{position:sticky;top:0}
+.cab{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:clamp(.9rem,3vh,1.6rem) var(--margen) 0;position:relative;z-index:6}
+.cab__t{display:grid;gap:.55rem}
+.btn{flex:none;display:inline-flex;align-items:center;gap:.6em;border:1px solid var(--texto);background:transparent;color:var(--texto);border-radius:99px;
+ padding:.75em 1.3em;font:600 .72rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .16s,color .16s,transform .16s var(--mw-arrive-gentle)}
+.btn:hover{background:var(--texto);color:var(--fondo)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:1.1em;height:1.1em}
+.mesa{position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:0 var(--margen) 1rem}
+.lamina{position:relative;width:min(100%,calc((100svh - 7.5rem)*880/580));aspect-ratio:880/580;max-height:100%;
+ background:
+  radial-gradient(circle at 50% 56%,rgba(255,90,31,.07),transparent 60%),
+  linear-gradient(rgba(237,235,230,.05) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(90deg,rgba(237,235,230,.05) 1px,transparent 1px) 0 0/40px 40px;
+ border:1px solid var(--filete);border-radius:6px}
+.lamina svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pz{--ex:var(--dx);--ey:var(--dy);transform:translate(calc(var(--ex)*var(--p)*1px),calc(var(--ey)*var(--p)*1px))}
+.et{position:absolute;left:var(--lx);top:var(--ly);translate:-50% -50%;display:inline-flex;align-items:center;gap:.5em;opacity:var(--q);padding:.2rem .6rem .2rem .2rem;border-radius:99px;
+ background:rgba(17,18,20,.88);border:1px solid var(--filete);font:600 .68rem/1 var(--ficha);letter-spacing:.1em;text-transform:uppercase;cursor:default;white-space:nowrap}
+.et i{font-style:normal;display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acento);color:#111214;font-size:.72rem}
+.et b{font-weight:600}
+.et em{position:absolute;top:calc(100% + .5rem);left:0;width:14rem;white-space:normal;font:400 .8rem/1.35 system-ui,sans-serif;letter-spacing:0;text-transform:none;font-style:normal;
+ color:var(--texto);background:rgba(17,18,20,.96);border:1px solid var(--filete);border-left:2px solid var(--acento);padding:.5rem .7rem;opacity:0;transform:translateY(-4px);pointer-events:none;
+ transition:opacity .16s var(--mw-arrive-gentle),transform .36s var(--mw-arrive);z-index:9}
+.et--d em{left:auto;right:0}
+.et--u em{top:auto;bottom:calc(100% + .5rem);transform:translateY(4px)}
+.et:hover,.et:focus-visible{z-index:8}
+.et:hover em,.et:focus-visible em{opacity:1;transform:none}
+.et:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.js .escena:not(.escena--abierta) .et{pointer-events:none}
+.leyenda{display:none}
+.lamina .pista{position:absolute;right:.8rem;bottom:.8rem;z-index:5}
+@media (max-width:700px){
+ html:not(.js) body{padding-bottom:6.5rem}
+ .cab{flex-direction:column}
+ .mesa{padding:0 .5rem .5rem}
+ .lamina{width:100%;aspect-ratio:660/790;max-height:none;border-radius:8px}
+ .pz{--ex:var(--mx);--ey:var(--my)}
+ .et{left:var(--mlx);top:var(--mly)}
+ .lamina .pista{bottom:.6rem;right:.6rem}
+ .et b,.et em{display:none}
+ .et{padding:.2rem}
+ .leyenda{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1rem;padding:0 var(--margen);list-style:none;margin-top:.7rem;font-size:.82rem;color:var(--apoyo)}
+ .leyenda small{display:none}
+ .leyenda li{display:flex;gap:.6rem;align-items:center}
+ .leyenda i{flex:none;font:600 .72rem/1 var(--ficha);font-style:normal;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--acento);color:#111214}
+ .leyenda b{color:var(--texto);font-weight:600}
+ .js .escena{min-height:0}
+ .mesa{flex:none;display:block}
+ .js .track .escena{height:100svh}
+ .js .escena .leyenda{opacity:calc(.35 + .65*var(--q))}
+}
+@media (prefers-reduced-motion:reduce){.js .track{height:auto}.js .track .escena{position:relative}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="track" id="track">
+<main class="escena" id="escena">
+  <header class="cab">
+    <div class="cab__t">
+      <span class="marca">Taller La Cadena · Medellín</span>
+      <h1 class="h1">Cada pieza, <em>a la vista</em></h1>
+    </div>
+    <button type="button" class="btn" id="btn" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 2v4M5.5 4 8 1.5 10.5 4M8 14v-4M5.5 12 8 14.5 10.5 12"/></svg><span id="btnT">Separar</span></button>
+  </header>
+  <div class="mesa">
+    <div class="lamina" role="group" aria-label="Bicicleta esquemática con sus piezas separadas">
+      <svg viewBox="0 0 880 580" id="svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="gMarco" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="360"><stop offset="0" stop-color="#fbf9f3"/><stop offset="1" stop-color="#aeaba3"/></linearGradient>
+          <linearGradient id="gNaranja" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8c4d"/><stop offset="1" stop-color="#d9440f"/></linearGradient>
+          <linearGradient id="gAcero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e7ea"/><stop offset="1" stop-color="#7d7f86"/></linearGradient>
+          <linearGradient id="gCuero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d79a63"/><stop offset="1" stop-color="#7a4526"/></linearGradient>
+          <linearGradient id="gLaton" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cd77"/><stop offset="1" stop-color="#a47a2a"/></linearGradient>
+          <radialGradient id="gLlanta" cx=".5" cy=".5" r=".5"><stop offset=".85" stop-color="rgba(255,255,255,.02)"/><stop offset="1" stop-color="rgba(255,255,255,.09)"/></radialGradient>
+          <g id="rueda">
+            <circle r="101" fill="url(#gLlanta)" stroke="#1c1d20" stroke-width="13"/>
+            <path d="M-96 -30A101 101 0 0 1 -30 -96" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle r="92.5" fill="none" stroke="#c4c6cc" stroke-width="3.5"/>
+            <circle r="88" fill="none" stroke="#5b5d63" stroke-width="1"/>
+            <path d="M11.4 -6.2L91.0 0.0M10.2 8.1L89.6 15.8M12.9 -2.0L85.5 31.1M6.8 11.1L78.8 45.5M12.7 2.6L69.7 58.5M2.6 12.7L58.5 69.7M11.1 6.8L45.5 78.8M-2.0 12.9L31.1 85.5M8.1 10.2L15.8 89.6M-6.2 11.4L0.0 91.0M4.2 12.3L-15.8 89.6M-9.8 8.6L-31.1 85.5M-0.3 13.0L-45.5 78.8M-12.1 4.7L-58.5 69.7M-4.7 12.1L-69.7 58.5M-13.0 0.3L-78.8 45.5M-8.6 9.8L-85.5 31.1M-12.3 -4.2L-89.6 15.8M-11.4 6.2L-91.0 0.0M-10.2 -8.1L-89.6 -15.8M-12.9 2.0L-85.5 -31.1M-6.8 -11.1L-78.8 -45.5M-12.7 -2.6L-69.7 -58.5M-2.6 -12.7L-58.5 -69.7M-11.1 -6.8L-45.5 -78.8M2.0 -12.9L-31.1 -85.5M-8.1 -10.2L-15.8 -89.6M6.2 -11.4L-0.0 -91.0M-4.2 -12.3L15.8 -89.6M9.8 -8.6L31.1 -85.5M0.3 -13.0L45.5 -78.8M12.1 -4.7L58.5 -69.7M4.7 -12.1L69.7 -58.5M13.0 -0.3L78.8 -45.5M8.6 -9.8L85.5 -31.1M12.3 4.2L89.6 -15.8" stroke="#9a9ca3" stroke-width="1" fill="none"/>
+            <circle r="14" fill="url(#gAcero)" stroke="#2a2b2f" stroke-width="2"/><circle r="5" fill="#111214"/>
+          </g>
+        </defs>
+        <g transform="translate(40,10)">
+    <g class="pz" style="--dx:-125;--dy:-30;--mx:-25;--my:205"><use href="#rueda" x="210" y="340"/></g>
+    <g class="pz" style="--dx:135;--dy:-30;--mx:25;--my:205"><use href="#rueda" x="590" y="340"/></g>
+    <g class="pz" style="--dx:24;--dy:26;--mx:20;--my:52"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M210 340L390 350L350 200Z M350 200L540 195L551 233L390 350" stroke="#0b0b0c" stroke-width="14"/><path d="M210 340L390 350L350 200Z M350 200L540 195L551 233L390 350" stroke="url(#gMarco)" stroke-width="9"/><path d="M408 337L524 254" stroke="#ff5a1f" stroke-width="3"/></g><circle cx="390" cy="350" r="13" fill="url(#gAcero)" stroke="#0b0b0c" stroke-width="3"/><circle cx="210" cy="340" r="8" fill="url(#gAcero)" stroke="#0b0b0c" stroke-width="3"/></g>
+    <g class="pz" style="--dx:-81;--dy:-199;--mx:-171;--my:-160"><path d="M552 230L590 340" stroke="#0b0b0c" stroke-width="12" stroke-linecap="round"/><path d="M552 230L590 340" stroke="url(#gAcero)" stroke-width="7" stroke-linecap="round"/><path d="M543 226L561 222" stroke="#0b0b0c" stroke-width="11" stroke-linecap="round"/><path d="M543 226L561 222" stroke="#c9ccd2" stroke-width="7" stroke-linecap="round"/><circle cx="590" cy="340" r="8" fill="url(#gAcero)" stroke="#0b0b0c" stroke-width="3"/></g>
+    <g class="pz" style="--dx:89;--dy:138;--mx:84;--my:341"><path d="M390 314L210 318M390 386L210 362" stroke="#0b0b0c" stroke-width="7"/><path d="M390 314L210 318M390 386L210 362" stroke="#9a9ca3" stroke-width="4" stroke-dasharray="4 2.5"/><circle cx="210" cy="340" r="22" fill="url(#gLaton)" stroke="#0b0b0c" stroke-width="3"/><circle cx="210" cy="340" r="13" fill="#d8b358" stroke="#0b0b0c" stroke-width="2"/><circle cx="210" cy="340" r="5" fill="#111214"/><path d="M208 362L202 388" fill="none" stroke="#0b0b0c" stroke-width="9" stroke-linecap="round"/><path d="M208 362L202 388" fill="none" stroke="url(#gAcero)" stroke-width="5" stroke-linecap="round"/><circle cx="206" cy="376" r="6" fill="#2f3034" stroke="#c9ccd2" stroke-width="2"/><circle cx="201" cy="394" r="6" fill="#2f3034" stroke="#c9ccd2" stroke-width="2"/><circle cx="390" cy="350" r="37" fill="rgba(0,0,0,.35)" stroke="#0b0b0c" stroke-width="6"/><circle cx="390" cy="350" r="36" fill="none" stroke="url(#gAcero)" stroke-width="4" stroke-dasharray="3 3.2"/><circle cx="390" cy="350" r="25" fill="none" stroke="#c9ccd2" stroke-width="3"/><path d="M390 350L390 325M390 350L414 342M390 350L405 370M390 350L375 370M390 350L366 342" stroke="#c9ccd2" stroke-width="4" stroke-linecap="round"/><path d="M390 350L414 408" stroke="#0b0b0c" stroke-width="12" stroke-linecap="round"/><path d="M390 350L414 408" stroke="url(#gAcero)" stroke-width="7" stroke-linecap="round"/><path d="M400 412H438" stroke="#0b0b0c" stroke-width="12" stroke-linecap="round"/><path d="M400 412H438" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round"/><circle cx="390" cy="350" r="7" fill="#edebe6"/></g>
+    <g class="pz" style="--dx:100;--dy:-251;--mx:-70;--my:-212"><circle cx="590" cy="340" r="30" fill="rgba(0,0,0,.3)" stroke="#0b0b0c" stroke-width="6"/><circle cx="590" cy="340" r="29" fill="none" stroke="url(#gAcero)" stroke-width="3.5"/><circle cx="590" cy="340" r="20" fill="none" stroke="#7d7f86" stroke-width="3" stroke-dasharray="2.5 4.5"/><circle cx="590" cy="340" r="9" fill="url(#gAcero)" stroke="#0b0b0c" stroke-width="2"/><rect x="586" y="302" width="24" height="17" rx="5" fill="url(#gNaranja)" stroke="#0b0b0c" stroke-width="3"/></g>
+    <g class="pz" style="--dx:-292;--dy:-103;--mx:-302;--my:-64"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M541 192L547 166L574 160C606 152 624 176 616 204C612 218 598 224 588 220" stroke="#0b0b0c" stroke-width="12"/><path d="M541 192L547 166L574 160C606 152 624 176 616 204" stroke="url(#gAcero)" stroke-width="8"/><path d="M616 204C612 218 598 224 588 220" stroke="#ff5a1f" stroke-width="8"/></g></g>
+    <g class="pz" style="--dx:-261;--dy:-84;--mx:-201;--my:-45"><path d="M350 204L344 160" stroke="#0b0b0c" stroke-width="11" stroke-linecap="round"/><path d="M350 204L344 160" stroke="url(#gAcero)" stroke-width="7" stroke-linecap="round"/><path d="M326 160L372 157" stroke="#c9ccd2" stroke-width="3" stroke-linecap="round"/><path d="M306 148C326 134 366 138 396 150C384 168 328 168 306 148Z" fill="url(#gCuero)" stroke="#2b160a" stroke-width="2.5" stroke-linejoin="round"/><path d="M316 150C340 144 368 146 388 152" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round"/></g>
+        </g>
+      </svg>
+  <span class="et" tabindex="0" style="--lx:14.77%;--ly:32.07%;--mlx:12.12%;--mly:21.77%"><i>1</i><b>Sillín</b><em>Altura, inclinación y estado de los rieles.</em></span>
+  <span class="et" tabindex="0" style="--lx:37.5%;--ly:32.07%;--mlx:31.82%;--mly:21.77%"><i>2</i><b>Manillar</b><em>Cinta, apriete del tallo y posición de los mandos.</em></span>
+  <span class="et" tabindex="0" style="--lx:60.23%;--ly:32.07%;--mlx:50.0%;--mly:21.77%"><i>3</i><b>Horquilla</b><em>Dirección sin juego y eje bien asentado.</em></span>
+  <span class="et et--d" tabindex="0" style="--lx:82.95%;--ly:32.07%;--mlx:68.18%;--mly:21.77%"><i>4</i><b>Frenos</b><em>Pastillas, disco y manguera, sin fugas.</em></span>
+  <span class="et et--u" tabindex="0" style="--lx:14.2%;--ly:77.07%;--mlx:17.42%;--mly:79.37%"><i>5</i><b>Rueda trasera</b><em>Cubo, radios y llanta al día.</em></span>
+  <span class="et et--u" tabindex="0" style="--lx:50.57%;--ly:73.28%;--mlx:50.0%;--mly:49.62%"><i>6</i><b>Cuadro</b><em>Alineación, fisuras y puntos de apriete.</em></span>
+  <span class="et et--d et--u" tabindex="0" style="--lx:86.93%;--ly:77.07%;--mlx:82.58%;--mly:79.37%"><i>7</i><b>Rueda delantera</b><em>Centrado del rin y tensión de radios.</em></span>
+  <span class="et et--d et--u" tabindex="0" style="--lx:78.41%;--ly:86.21%;--mlx:75.76%;--mly:83.54%"><i>8</i><b>Transmisión</b><em>Cadena, plato, cassette y desviador limpios y lubricados.</em></span>
+      <p class="pista pista--off" id="pista" aria-hidden="true"><span class="pista__f pista__f--v">&darr;</span> Baja para armar</p>
+    </div>
+  </div>
+  <ol class="leyenda" aria-label="Piezas">
+    <li><i>1</i><span><b>Sillín</b><small> Altura, inclinación y estado de los rieles.</small></span></li>
+    <li><i>2</i><span><b>Manillar</b><small> Cinta, apriete del tallo y posición de los mandos.</small></span></li>
+    <li><i>3</i><span><b>Horquilla</b><small> Dirección sin juego y eje bien asentado.</small></span></li>
+    <li><i>4</i><span><b>Frenos</b><small> Pastillas, disco y manguera, sin fugas.</small></span></li>
+    <li><i>5</i><span><b>Rueda trasera</b><small> Cubo, radios y llanta al día.</small></span></li>
+    <li><i>6</i><span><b>Cuadro</b><small> Alineación, fisuras y puntos de apriete.</small></span></li>
+    <li><i>7</i><span><b>Rueda delantera</b><small> Centrado del rin y tensión de radios.</small></span></li>
+    <li><i>8</i><span><b>Transmisión</b><small> Cadena, plato, cassette y desviador limpios y lubricados.</small></span></li>
+  </ol>
+</main>
+</div>
+
+<aside class="mw-rotulo"><b>Vista explotada</b>Cuando quieres mostrar de qué se compone un producto y qué incluye cada servicio.<small>Producto · /mw-vista-explotada</small></aside>
+
+<script>
+(function(){
+  var raiz=document.documentElement,esc=document.getElementById('escena'),track=document.getElementById('track'),
+      btn=document.getElementById('btn'),btnT=document.getElementById('btnT'),pista=document.getElementById('pista'),
+      red=matchMedia('(prefers-reduced-motion: reduce)'),mov=matchMedia('(max-width:700px)'),svg=document.getElementById('svg'),p=0,meta=0,vivo=false;
+  function vb(){svg.setAttribute('viewBox',mov.matches?'110 60 660 790':'0 0 880 580')}
+  vb(); mov.addEventListener&&mov.addEventListener('change',vb);
+  function pintar(){
+    esc.style.setProperty('--p',p.toFixed(4));
+    esc.style.setProperty('--q',Math.max(0,Math.min(1,(p-.6)/.3)).toFixed(3));
+    esc.classList.toggle('escena--abierta',p>.9);
+  }
+  function etiqueta(){
+    var abierto=meta>.7;
+    btn.setAttribute('aria-pressed',abierto?'true':'false'); btnT.textContent=abierto?'Armar':'Separar';
+  }
+  function lazo(){
+    var d=meta-p;
+    if(Math.abs(d)<.0008){p=meta;pintar();vivo=false;return}
+    p+=d*.14; pintar(); requestAnimationFrame(lazo);
+  }
+  function ir(v){ meta=v; etiqueta(); if(red.matches){p=v;pintar();return} if(!vivo){vivo=true;requestAnimationFrame(lazo)} }
+  function modoScroll(){ return !red.matches && track.offsetHeight>esc.offsetHeight+50 }
+  function alScroll(){
+    if(!modoScroll()) return;
+    var rec=track.offsetHeight-innerHeight,pr=Math.min(1,Math.max(0,-track.getBoundingClientRect().top/Math.max(1,rec)));
+    ir(1-Math.min(1,pr/.75));
+    if(pr>.02) pista.classList.add('pista--off');
+  }
+  btn.addEventListener('click',function(){
+    pista.classList.add('pista--off');
+    var abrir=meta<=.7;
+    if(modoScroll()){
+      var rec=track.offsetHeight-innerHeight,top=track.getBoundingClientRect().top+scrollY;
+      scrollTo({top:top+(abrir?0:rec),behavior:'smooth'});
+    } else ir(abrir?1:0);
+  });
+  meta=p=1; pintar(); etiqueta();
+  if(!red.matches&&modoScroll()) pista.classList.remove('pista--off');
+  addEventListener('scroll',alScroll,{passive:true});
+  red.addEventListener&&red.addEventListener('change',function(){location.reload()});
+  alScroll();
+})();
+</script>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { Estado } from '../types'
+import { CATALOGO, type Pieza } from './catalogo'
 
 // master-web · mod compañero de la skill.
 // 1) Cuando hay una web en curso (.master-web/estado.json), recuerda las reglas duras en el prompt.
@@ -11,6 +12,60 @@ import type { Estado } from '../types'
 const ESTADO = '.master-web/estado.json'
 const estado = atom({ plugin: 'master-web', key: 'estado' } as const, null)
 const oculto = atom({ plugin: 'master-web', key: 'oculto' } as const, false)
+const abierta = atom({ plugin: 'master-web', key: 'abierta' } as const, null)  // familia desplegada en el panel
+
+// ── Catálogo: comandos /mw-, panel, goal y loop ─────────────────────────────────────────────
+const PANEL = 'master-web-catalogo'
+const TITULO = 'Catálogo Master Web'
+const META_GOAL = 'la web pasa python <skill>/scripts/audita_web.py con 0 graves, el agente mw-critico da promedio de 4 o más y hay una URL de preview de Vercel verificada'
+const META_LOOP = 'corre mw-critico sobre la web; si no pasa, pásale sus 5 peores momentos a mw-constructor, vuelve a auditar con audita_web.py y repite. Para al pasar o en la 3.ª vuelta.'
+const ESTILOS = CATALOGO.piezas.filter(p => p.familia === 'estilos')
+const EFECTOS = CATALOGO.piezas.filter(p => p.familia !== 'estilos')
+
+const norma = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+/** Busca por id exacto, por id con prefijo mw- o por nombre; separa la pieza del resto de lo escrito. */
+export function buscar(lista: Pieza[], texto: string): { pieza: Pieza | null; resto: string } {
+  const limpio = texto.trim()
+  if (!limpio) return { pieza: null, resto: '' }
+  const [primera, ...demas] = limpio.split(/\s+/)
+  const clave = norma(primera ?? '').replace(/^mw-/, '')
+  const exacta = lista.find(p => p.id === clave)
+  if (exacta) return { pieza: exacta, resto: demas.join(' ') }
+  const todo = norma(limpio)
+  const porNombre = lista.find(p => todo.startsWith(norma(p.nombre)) || norma(p.nombre).startsWith(clave) || p.id.startsWith(clave))
+  if (porNombre) return { pieza: porNombre, resto: demas.join(' ') }
+  return { pieza: null, resto: limpio }
+}
+
+/** El prompt que recibe Claude al correr una pieza. */
+export function promptDe(p: Pieza, detalle: string): string {
+  const fam = CATALOGO.familias.find(f => f.id === p.familia)?.nombre ?? p.familia
+  return [
+    `Usa la skill master-web. Pieza del catálogo: «${p.nombre}» (${fam}, /${p.comando}, estado: ${p.estado}).`,
+    `Demo de referencia en el repo de Master Web: ${p.demo}.`,
+    '',
+    p.prompt,
+    detalle ? `\nDetalle para esta web: ${detalle}` : '',
+    '\nSi no hay una web de Master Web en curso en esta carpeta, pregúntame primero a qué web se aplica.',
+  ].join('\n').trim()
+}
+
+export function listado(lista: Pieza[] = CATALOGO.piezas): string {
+  return CATALOGO.familias
+    .map(f => {
+      const ps = lista.filter(p => p.familia === f.id)
+      if (!ps.length) return ''
+      return `${f.nombre}\n` + ps.map(p => `  /${p.comando.padEnd(24)} ${p.nombre} · ${p.cuando}`).join('\n')
+    })
+    .filter(Boolean)
+    .join('\n\n')
+}
+
+async function correrPieza($: EngineInterface, p: Pieza, detalle: string) {
+  // Desde command.run no se puede enviar un prompt (esperaría el turno que el hook retiene): se difiere un instante.
+  $.clock.after(30, () => void $.prompt.submit({ text: promptDe(p, detalle), asUser: true }).catch(() => undefined))
+  return { text: `Master Web · ${p.nombre}: enviado a Claude${detalle ? ` (${detalle})` : ''}.` }
+}
 
 const FASES = ['Brief', 'Referente', 'Concepto', 'Dirección de arte', 'Piezas gráficas', 'Construcción', 'Auditoría y crítica', 'Publicación']
 
@@ -54,6 +109,18 @@ async function leerEstado($: EngineInterface): Promise<Estado | null> {
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const r = await next(e)
+    const fijos = [
+      { name: 'mw-catalogo', description: 'Master Web: abre el panel con todos los estilos y efectos' },
+      { name: 'mw-estilo', description: 'Master Web: aplica un estilo del catálogo', argumentHint: '<estilo> [detalle]' },
+      { name: 'mw-efecto', description: 'Master Web: agrega un efecto del catálogo', argumentHint: '<efecto> [dónde o sobre qué]' },
+      { name: 'mw-goal', description: 'Master Web: /goal hasta 0 graves, crítico ≥ 4 y preview verificado', argumentHint: '[meta extra]' },
+      { name: 'mw-loop', description: 'Master Web: /loop crítico → constructor, máximo 3 vueltas', argumentHint: '[instrucción extra]' },
+    ]
+    for (const c of fijos) await $.command.register(c).catch(() => undefined)
+    for (const p of CATALOGO.piezas) {
+      const tipo = p.familia === 'estilos' ? 'Estilo' : 'Efecto'
+      await $.command.register({ name: p.comando, description: `${tipo} · ${p.nombre}: ${p.cuando}`.slice(0, 120), argumentHint: '[detalle]' }).catch(() => undefined)
+    }
     await update($, estado, () => null)
     const leido = await leerEstado($)
     await update($, estado, () => leido)
@@ -65,6 +132,63 @@ export const register: Register = on => {
     const leido = await leerEstado($)
     await update($, estado, () => leido)
     return r
+  })
+
+  on('command.run', async ($, e, next) => {
+    const cmd = e.command
+    if (!cmd.startsWith('mw-')) return next(e)
+    if (cmd === 'mw-catalogo') {
+      await $.ui.open({ id: PANEL, title: TITULO }).catch(() => undefined)
+      return { text: `${TITULO} · ${CATALOGO.piezas.length} piezas (panel abierto)\n\n${listado()}\n\nDemos vivas en demos/index.html del repo.`, isTextDisplayOnly: true as const }
+    }
+    if (cmd === 'mw-estilo' || cmd === 'mw-efecto') {
+      const lista = cmd === 'mw-estilo' ? ESTILOS : EFECTOS
+      const { pieza, resto } = buscar(lista, e.args)
+      if (!pieza) {
+        const que = e.args.trim() ? `No encontré «${e.args.trim()}». ` : ''
+        return { text: `${que}Opciones de /${cmd}:\n\n${listado(lista)}`, isTextDisplayOnly: true as const }
+      }
+      return correrPieza($, pieza, resto)
+    }
+    if (cmd === 'mw-goal') {
+      const args = [META_GOAL, e.args.trim()].filter(Boolean).join('; ')
+      $.clock.after(30, () => void $.command.run({ command: 'goal', args }).catch(() => undefined))
+      return { text: `Master Web · /goal ${args}` }
+    }
+    if (cmd === 'mw-loop') {
+      const args = [META_LOOP, e.args.trim()].filter(Boolean).join(' ')
+      $.clock.after(30, () => void $.command.run({ command: 'loop', args }).catch(() => undefined))
+      return { text: `Master Web · /loop ${args}` }
+    }
+    const pieza = CATALOGO.piezas.find(p => p.comando === cmd)
+    if (!pieza) return next(e)
+    return correrPieza($, pieza, e.args.trim())
+  })
+
+  on('ui.render', { component: 'Pane', requestId: PANEL }, async ($, e) => {
+    const { Box, Button, Text } = $.ui.resolve(e)
+    const fam = await read($, abierta)
+    return (
+      <Box flexDirection="column">
+        <Text dimColor>{CATALOGO.piezas.length} piezas · toca una familia y luego la pieza para enviarla a Claude</Text>
+        {CATALOGO.familias.map(f => {
+          const ps = CATALOGO.piezas.filter(p => p.familia === f.id)
+          const va = fam === f.id
+          return (
+            <Box key={f.id} flexDirection="column">
+              <Button key={`f-${f.id}`} label={`${va ? '▾' : '▸'} ${f.nombre} (${ps.length})`} onPress={() => update($, abierta, a => (a === f.id ? null : f.id))} />
+              {va && <Text dimColor>{f.descripcion}</Text>}
+              {va && ps.map(p => (
+                <Box key={p.id} flexDirection="column">
+                  <Button key={`p-${p.id}`} label={`/${p.comando} · ${p.nombre}`} onPress={() => void correrPieza($, p, '')} />
+                  <Text dimColor>{`   ${p.cuando}`}</Text>
+                </Box>
+              ))}
+            </Box>
+          )
+        })}
+      </Box>
+    )
   })
 
   on('prompt.compose', async ($, e, next) => {
@@ -106,6 +230,7 @@ export const register: Register = on => {
           {audTxt}
           {est.url ? ` · ${est.url}` : ''}{' '}
         </Text>
+        <Button key="catalogo" label="Catálogo" onPress={() => void $.ui.open({ id: PANEL, title: TITULO })} />
         <Button key="ocultar" label="Ocultar" onPress={() => update($, oculto, () => true)} />
       </Box>
     )

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursor propio · Taller Rueda Libre</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--negro:#0d0d10;--tinta:#f1efea;--suave:#a6a39b;--naranja:#ff6a3a}
+body{background:var(--negro);color:var(--tinta);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.pag{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px) clamp(20px,4vw,56px) 130px;display:flex;flex-direction:column;gap:clamp(12px,2.6vh,36px);min-height:100vh}
+@media(min-width:860px){.pag{padding-bottom:40px}}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:800 18px system-ui,sans-serif;letter-spacing:-.02em;color:var(--tinta);text-decoration:none}
+.logo b{color:var(--naranja)}
+nav ul{display:flex;gap:clamp(12px,3vw,32px);list-style:none;margin:0;padding:0}
+nav a{color:var(--suave);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{color:var(--tinta)}
+h1{margin:0;font-family:"Segoe UI Variable Display","Avenir Next",system-ui,sans-serif;font-weight:800;font-size:clamp(2rem,min(5.4vw,8.5vh),4.2rem);line-height:1;letter-spacing:-.035em;max-width:16ch;text-wrap:balance;flex:1 1 420px}
+h1 span{color:var(--naranja)}
+.fila{display:flex;gap:clamp(14px,3vw,40px);align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.fila p{margin:0;flex:0 1 300px;max-width:40ch;color:var(--suave);line-height:1.6;font-size:clamp(15px,1.5vw,18px)}
+.fila p a{color:var(--tinta);text-underline-offset:4px}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.6vw,20px)}
+@media(min-width:700px){.galeria{grid-template-columns:1.4fr 1fr 1fr}}
+.galeria a{display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#1a1a1f;color:#fff;text-decoration:none}
+.galeria a:first-child{grid-column:1/-1}
+.galeria a:nth-child(3) img{object-position:65% 50%}
+@media(min-width:700px){.galeria a,.galeria a:first-child{grid-column:auto;aspect-ratio:auto;height:clamp(150px,34vh,320px)}}
+.galeria img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform var(--mw-panel) var(--mw-arrive-soft)}
+.galeria a:hover img{transform:scale(1.04)}
+.galeria span{position:absolute;left:12px;bottom:10px;font:600 13px system-ui,sans-serif;padding:5px 10px;border-radius:999px;background:rgba(10,10,12,.72)}
+a:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.pista{color:var(--suave);font-size:13px;margin:0}.pista .t{display:none}
+@media(hover:none),(pointer:coarse){.pista .m{display:none}.pista .t{display:inline}}
+/* cursor propio: solo con mouse y con JS; el cursor del sistema se oculta únicamente entonces */
+.cur{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;display:none;opacity:0;transition:opacity var(--mw-chip) var(--mw-arrive-gentle)}
+.cur.dedo{display:block}
+.cur.dedo .ring{border-color:var(--naranja);background:rgba(255,106,58,.18)}
+@media(hover:hover) and (pointer:fine){
+  .cur-on,.cur-on *{cursor:none!important}
+  .cur{display:block}.cur.vis{opacity:1}
+}
+.cur i,.cur b{position:absolute;left:0;top:0;display:block;border-radius:50%}
+.cur .dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;transition:transform var(--mw-micro) var(--mw-arrive-gentle),opacity var(--mw-micro) var(--mw-arrive-gentle)}
+.cur .ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid rgba(255,255,255,.75);transition:transform var(--mw-chip) var(--mw-arrive),background var(--mw-chip) var(--mw-arrive-gentle),border-color var(--mw-chip) var(--mw-arrive-gentle)}
+.cur .txt{width:60px;margin:-9px 0 0 -30px;text-align:center;font:700 13px/18px system-ui,sans-serif;color:#0d0d10;opacity:0;transition:opacity var(--mw-micro) var(--mw-arrive-gentle);border-radius:0}
+.cur[data-e=enlace] .ring{transform:scale(1.5);border-color:var(--naranja);background:rgba(255,106,58,.2)}
+.cur[data-e=enlace] .dot{background:var(--naranja);transform:scale(1.6)}
+.cur[data-e=ver] .ring{transform:scale(2.5);background:#fff;border-color:#fff}
+.cur[data-e=ver] .dot{opacity:0}
+.cur[data-e=ver] .txt{opacity:1}
+.cur.pres .ring{transform:scale(.8)}
+.cur[data-e=ver].pres .ring{transform:scale(2.2)}
+@media(prefers-reduced-motion:reduce){.cur *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="pag">
+  <nav aria-label="Principal">
+    <a class="logo" href="#inicio">Rueda<b>Libre</b></a>
+    <ul><li><a href="#taller">Taller</a></li><li><a href="#bicis">Bicis</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  </nav>
+  <div class="fila">
+    <h1>Bicicletas de ruta, <span>afinadas a mano.</span></h1>
+    <p>Armamos y regulamos cada bici en el taller. Si ya tienes una, <a href="#revision">agenda una revisión</a>.</p>
+  </div>
+  <p class="pista"><span class="m">Pasa el cursor por los enlaces y por las fotos</span><span class="t">Toca y arrastra el dedo: el anillo te sigue</span></p>
+  <div class="galeria">
+    <a href="#rueda" data-cursor="ver"><img src="../_img/detalle-rueda.webp" alt="Rueda de ruta con rayos finos sobre fondo negro" width="1152" height="864" loading="eager"><span>Ruedas</span></a>
+    <a href="#freno" data-cursor="ver"><img src="../_img/detalle-freno.webp" alt="Detalle del freno de disco en la horquilla" width="800" height="600" loading="eager"><span>Frenos</span></a>
+    <a href="#transmision" data-cursor="ver"><img src="../_img/quien-transmision.webp" alt="Transmisión y cadena de una bicicleta de ruta" width="460" height="550" loading="eager"><span>Transmisión</span></a>
+  </div>
+</div>
+<div class="cur" id="cur" aria-hidden="true"><i class="ring"></i><i class="dot"></i><b class="txt">Ver</b></div>
+<aside class="mw-rotulo"><b>Cursor propio</b>Para webs de marca o portafolio: el cursor cambia de forma sobre enlaces y fotos. En el celular no aparece.<small>Cursor · /mw-cursor-propio</small></aside>
+<script>
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+  var fino=matchMedia('(hover: hover) and (pointer: fine)');
+  var cur=document.getElementById('cur'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!fino.matches){
+    // Táctil: no hay cursor, así que un anillo naranja sigue al dedo mientras toca
+    cur.classList.add('dedo');
+    function dedo(e){cur.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';cur.classList.add('vis');
+      var el=e.target&&e.target.closest?e.target.closest('[data-cursor]'):null;if(el)cur.dataset.e='ver';else cur.removeAttribute('data-e')}
+    addEventListener('pointerdown',dedo,{passive:true});addEventListener('pointermove',dedo,{passive:true});
+    addEventListener('pointerup',function(){cur.classList.remove('vis')});addEventListener('pointercancel',function(){cur.classList.remove('vis')});
+    return;
+  }
+  var x=-100,y=-100,tx=-100,ty=-100,visto=false;
+  document.documentElement.classList.add('cur-on');
+  function estado(t){
+    var el=t&&t.closest?t.closest('a,button,[data-cursor]'):null;
+    if(!el)return '';
+    return el.getAttribute('data-cursor')==='ver'?'ver':'enlace';
+  }
+  addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    tx=e.clientX;ty=e.clientY;
+    if(!visto){visto=true;x=tx;y=ty;cur.classList.add('vis')}
+    var s=estado(e.target);if(s)cur.dataset.e=s;else cur.removeAttribute('data-e');
+  },{passive:true});
+  addEventListener('pointerdown',function(){cur.classList.add('pres')});
+  addEventListener('pointerup',function(){cur.classList.remove('pres')});
+  document.documentElement.addEventListener('mouseleave',function(){cur.classList.remove('vis')});
+  document.documentElement.addEventListener('mouseenter',function(){if(visto)cur.classList.add('vis')});
+  (function bucle(){
+    var k=reduce?1:.22;x+=(tx-x)*k;y+=(ty-y)*k;
+    cur.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+    requestAnimationFrame(bucle);
+  })();
+})();
+</script>
+</body>
+</html>

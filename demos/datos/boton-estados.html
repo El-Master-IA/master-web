@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botón con estados · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0c0c0e;--panel:#151518;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--ok:#4ade80;--err:#ff8a7a;--line:rgba(255,255,255,.1);--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh;display:grid;place-items:center}
+.wrap{width:100%;max-width:520px;padding:24px 16px 120px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,34px);display:grid;gap:18px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:800}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+.card p{margin:0;color:var(--mute);line-height:1.5;font-size:15px}
+.pasos{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.pasos li{font:600 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:7px 10px;position:relative;isolation:isolate;overflow:hidden}
+.pasos li::before{content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;opacity:0;transition:opacity var(--mw-chip) var(--mw-arrive-gentle)}
+.pasos li.on{color:#0c0c0e}.pasos li.on::before{opacity:1}
+.fila{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+.b{position:relative;isolation:isolate;overflow:hidden;width:248px;max-width:100%;height:58px;border:0;border-radius:999px;cursor:pointer;color:#1a0a02;font:700 16px/1 system-ui,sans-serif;letter-spacing:-.01em;padding:0;
+  background:transparent;transition:transform var(--mw-micro) var(--mw-arrive-gentle)}
+.b:active{transform:scale(.97)}
+.b:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.b[aria-disabled="true"]{cursor:progress}
+.b .f{position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity var(--mw-chip) var(--mw-arrive-gentle)}
+.f-idle{background:var(--acc)}.f-load{background:#2c2c33}.f-ok{background:var(--ok)}.f-err{background:var(--err)}
+.b[data-estado="idle"] .f-idle,.b[data-estado="loading"] .f-load,.b[data-estado="done"] .f-ok,.b[data-estado="error"] .f-err{opacity:1}
+.b .l{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;opacity:0;transform:translateY(14px);transition:opacity 200ms var(--mw-leave),transform 200ms var(--mw-leave)}
+.b[data-estado="idle"] .l-idle,.b[data-estado="loading"] .l-load,.b[data-estado="done"] .l-ok,.b[data-estado="error"] .l-err{opacity:1;transform:none;transition:opacity var(--mw-chip) var(--mw-arrive-gentle) 100ms,transform var(--mw-chip) var(--mw-arrive) 100ms}
+.l-load{color:var(--ink)}
+.b svg{width:20px;height:20px;flex:none}
+.spin{animation:gira 900ms linear infinite;transform-origin:50% 50%}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chk path,.xx path{stroke-dasharray:1;stroke-dashoffset:1}
+.b[data-estado="done"] .chk path,.b[data-estado="error"] .xx path{stroke-dashoffset:0;transition:stroke-dashoffset 420ms var(--mw-arrive) 220ms}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);opacity:0;z-index:1}
+.b[data-estado="loading"] .prog{opacity:1;transform:scaleX(1);transition:transform var(--dur,1700ms) linear}
+.b.sacude{animation:sacude 420ms var(--mw-snap)}
+@keyframes sacude{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.opt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);cursor:pointer;user-select:none}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt .t{width:36px;height:22px;border-radius:999px;background:#3a3a40;position:relative;flex:none}
+.opt .t::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform var(--mw-chip) var(--mw-arrive)}
+.opt input:checked+.t{background:var(--err)}
+.opt input:checked+.t::after{transform:translateX(14px)}
+.opt input:focus-visible+.t{outline:2px solid var(--ink);outline-offset:3px}
+.estado{min-height:22px;font-size:14px;color:var(--ink)}
+.js-only{display:none}.js .js-only{display:flex}
+@media (prefers-reduced-motion:reduce){
+  .b,.b .f,.b .l,.pasos li::before,.opt .t::after{transition:none!important}
+  .b .l{transform:none}
+  .spin,.b.sacude{animation:none}
+  .b[data-estado="loading"] .prog{transition:none}
+  .chk path,.xx path{transition:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main class="wrap">
+  <form class="card" id="f" action="#" onsubmit="return false">
+    <p class="eyebrow">Taller La Cadena · demo</p>
+    <h1>Un botón que <em>te cuenta</em> qué pasa</h1>
+    <p>Toca “Pedir cotización”. Verás cada estado: normal, cargando, listo y, si quieres, error. Todo simulado, no se envía nada.</p>
+    <ol class="pasos" aria-hidden="true"><li data-p="idle" class="on">Normal</li><li data-p="loading">Cargando</li><li data-p="done">Listo</li><li data-p="error">Error</li></ol>
+    <div class="fila">
+      <button type="submit" class="b" id="b" data-estado="idle">
+        <span class="f f-idle"></span><span class="f f-load"></span><span class="f f-ok"></span><span class="f f-err"></span>
+        <span class="l l-idle"><span class="tx">Pedir cotización</span></span>
+        <span class="l l-load"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9"/></svg>Enviando…</span>
+        <span class="l l-ok"><svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>¡Listo!</span>
+        <span class="l l-err"><svg class="xx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6L6 18"/></svg>No pasó. Reintentar</span>
+        <span class="prog" aria-hidden="true"></span>
+      </button>
+      <label class="opt js-only"><input type="checkbox" id="falla"><span class="t" aria-hidden="true"></span>Simular un error</label>
+    </div>
+    <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  </form>
+</main>
+<aside class="mw-rotulo"><b>Botón con estados</b>Cuándo una acción tarda y el usuario necesita saber que sí pasó: cargando, listo o error.<small>Datos · /mw-boton-estados</small></aside>
+<script>
+(function(){
+  var b=document.getElementById('b'),falla=document.getElementById('falla'),est=document.getElementById('estado'),tx=b.querySelector('.tx');
+  var pasos=[].slice.call(document.querySelectorAll('.pasos li')),timer=null,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var MSG={idle:'',loading:'Enviando tu solicitud…',done:'Listo: solicitud recibida (simulado).',error:'No se pudo enviar. Puedes reintentar.'};
+  function set(s){
+    b.dataset.estado=s;
+    b.setAttribute('aria-busy',s==='loading'?'true':'false');
+    b.setAttribute('aria-disabled',s==='loading'?'true':'false');
+    pasos.forEach(function(p){p.classList.toggle('on',p.dataset.p===s)});
+    est.textContent=MSG[s];
+    if(s==='error'&&!reduce){b.classList.remove('sacude');void b.offsetWidth;b.classList.add('sacude')}
+    if(s==='loading')b.style.setProperty('--dur','1700ms');
+  }
+  function reset(){clearTimeout(timer);set('idle');}
+  b.addEventListener('click',function(e){
+    e.preventDefault();
+    var s=b.dataset.estado;
+    if(s==='loading')return;
+    if(s==='done'){reset();return}
+    set('loading');
+    timer=setTimeout(function(){
+      if(falla.checked){falla.checked=false;set('error')}
+      else{set('done');timer=setTimeout(reset,3200)}
+    },1700);
+  });
+})();
+</script>
+</body>
+</html>

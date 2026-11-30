@@ -9,6 +9,6 @@ export type Estado = {
 
 declare module 'claude-code' {
   interface PluginState {
-    'master-web': { estado: Estado | null; oculto: boolean }
+    'master-web': { estado: Estado | null; oculto: boolean; abierta: string | null }
   }
 }

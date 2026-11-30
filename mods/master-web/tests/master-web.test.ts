@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing'
+import { expect, mock, test } from 'claude-code/testing'
 
 const conGraves = { fase: 7, nombre: 'Auditoría y crítica', negocio: 'Prueba', auditoria: { graves: 2, avisos: 1 } }
 const limpia = { fase: 8, nombre: 'Publicación', negocio: 'Prueba', auditoria: { graves: 0, avisos: 1 } }
@@ -118,4 +118,80 @@ test('la banda muestra negocio, fase y auditoría', async ($, on) => {
     expect(texto).toContain('2 graves')
     await ui.unmount()
   }
+})
+
+// ── Catálogo: comandos /mw-, panel, goal y loop ──
+function motor(on: any) {
+  const registrados: string[] = []
+  const enviados: string[] = []
+  const corridos: { command: string; args: string }[] = []
+  on('command.register', (_: unknown, e: { name: string }) => { registrados.push(e.name); return { value: { command: e.name } } })
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('session.start', (_: unknown, e: { cwd: string }) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_: unknown, e: { text: string }) => { enviados.push(e.text); return { text: e.text } })
+  on('command.run', (_: unknown, e: { command: string; args: string }) => { corridos.push(e); return { text: 'ok' } })
+  disco(on, null)
+  const reloj = mock.clock(on)
+  return { registrados, enviados, corridos, reloj }
+}
+const correr = ($: any, command: string, args = '') =>
+  $.command.run({ command, args, presentation: { layout: 'main', columns: 100 } })
+
+test('registra el catálogo, los generales y un atajo por pieza', async ($, on) => {
+  const m = motor(on)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  for (const n of ['mw-catalogo', 'mw-estilo', 'mw-efecto', 'mw-goal', 'mw-loop', 'mw-giro360', 'mw-editorial', 'mw-formulario-amable']) {
+    expect(m.registrados).toContain(n)
+  }
+  expect(m.registrados.length).toBeGreaterThan(40)
+})
+
+test('un atajo envía su prompt con el detalle', async ($, on) => {
+  const m = motor(on)
+  const r = await correr($, 'mw-giro360', 'una cafetera italiana')
+  expect(String(r.text)).toContain('Producto que se gira')
+  await m.reloj.advance(100)
+  expect(m.enviados.length).toBe(1)
+  expect(m.enviados[0]).toContain('giro360')
+  expect(m.enviados[0]).toContain('una cafetera italiana')
+})
+
+test('/mw-efecto con nombre desconocido lista las opciones y no envía nada', async ($, on) => {
+  const m = motor(on)
+  const r = await correr($, 'mw-efecto', 'volar-por-el-espacio')
+  expect(String(r.text)).toContain('No encontré')
+  expect(String(r.text)).toContain('/mw-giro360')
+  expect(String(r.text)).not.toContain('/mw-editorial')
+  expect(m.enviados.length).toBe(0)
+})
+
+test('/mw-estilo encuentra por id y pasa el resto como detalle', async ($, on) => {
+  const m = motor(on)
+  await correr($, 'mw-estilo', 'editorial restaurante de mariscos')
+  await m.reloj.advance(100)
+  expect(m.enviados[0]).toContain('Editorial de revista')
+  expect(m.enviados[0]).toContain('restaurante de mariscos')
+})
+
+test('/mw-goal y /mw-loop lanzan /goal y /loop', async ($, on) => {
+  const m = motor(on)
+  await correr($, 'mw-goal')
+  await correr($, 'mw-loop')
+  await m.reloj.advance(100)
+  expect(m.corridos.map(c => c.command)).toEqual(['goal', 'loop'])
+  expect(m.corridos[0].args).toContain('0 graves')
+})
+
+test('el panel muestra las familias y despliega una', async ($, on) => {
+  motor(on)
+  const PANEL = {
+    plugin: 'master-web', component: 'Pane', requestId: 'master-web-catalogo',
+    props: { title: 'Catálogo Master Web', isFocused: true, bodyColumns: 60, placement: 'dock', scroll: { offset: 0, bodyRows: 40 }, view: {} },
+  } as const
+  const ui = await $.ui.mount({ ...PANEL, surface: 'desktop' })
+  expect(await ui.find({ key: 'f-producto' })).toBeTruthy()
+  expect(await ui.find({ key: 'p-giro360' })).toBeFalsy()
+  await ui.press({ key: 'f-producto' })
+  expect(await ui.find({ key: 'p-giro360' })).toBeTruthy()
+  await ui.unmount()
 })

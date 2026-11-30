@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revelado escalonado · Taller La Cadena</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--fondo:#111214;--sup:#1a1b1e;--elev:#232428;--texto:#edebe6;--apoyo:#a3a5aa;--acento:#ff5a1f;--filete:rgba(237,235,230,.16);
+--titular:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+--ficha:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--margen:clamp(1rem,4vw,3rem)}
+html{background:var(--fondo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font-size:1rem;line-height:1.55}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:.6em;font:600 .72rem/1 var(--ficha);letter-spacing:.16em;text-transform:uppercase;color:var(--apoyo)}
+.marca::before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--acento)}
+.h1{font:700 clamp(1.7rem,4.4vw,3rem)/1.02 var(--titular);letter-spacing:-.01em;text-transform:uppercase}
+.h1 em{font-style:normal;color:var(--acento)}
+.sub{color:var(--apoyo);font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch}
+.pista{display:inline-flex;align-items:center;gap:.7em;font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);
+ background:rgba(17,18,20,.74);border:1px solid var(--filete);border-radius:99px;padding:.7em 1.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:opacity .4s var(--mw-arrive-gentle),transform .4s var(--mw-arrive);pointer-events:none;white-space:nowrap}
+.pista--off{opacity:0;transform:translateY(6px)}
+.pista__f{display:inline-block;color:var(--acento);animation:vaiven 1.3s var(--mw-move) infinite alternate}
+.pista__f--v{animation-name:vaiven-v}
+@keyframes vaiven{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes vaiven-v{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pista__f{animation:none}}
+.pag{max-width:72rem;margin:0 auto;padding:clamp(1.4rem,6vh,3rem) var(--margen) 8rem}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.6rem,6vh,3.2rem)}
+.btn{display:inline-flex;align-items:center;gap:.6em;border:1px solid var(--texto);background:transparent;color:var(--texto);border-radius:99px;padding:.7em 1.2em;
+ font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background-color .16s,color .16s}
+.btn:hover{background:var(--texto);color:var(--fondo)}
+.btn svg{width:1.1em;height:1.1em}
+.btn{flex:none;white-space:nowrap}
+.cab .marca{min-width:0}
+@media (max-width:480px){.cab{flex-direction:column;align-items:flex-start;gap:.9rem}.btn{padding:.6em 1.1em}}
+html:not(.mw-js) .btn{display:none}
+.hero{display:grid;gap:1.2rem;margin-bottom:clamp(2rem,8vh,4.5rem);max-width:44rem}
+.hero .h1{font-size:clamp(2.1rem,6.4vw,4.4rem);line-height:.98}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 1.2rem;padding-top:1.2rem;border-top:1px solid var(--filete)}
+.sec h2{font:700 1.05rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase}
+.sec span{font:600 .68rem/1 var(--ficha);letter-spacing:.14em;color:var(--apoyo);text-transform:uppercase}
+.rejilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.3rem);list-style:none;margin:0 0 clamp(2.4rem,8vh,4.5rem);padding:0}
+.card{display:grid;align-content:start;gap:.7rem;padding:1.3rem 1.3rem 1.4rem;background:var(--sup);border:1px solid var(--filete);border-radius:6px;min-height:11rem}
+.card__i{width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,90,31,.6);color:var(--acento)}
+.card__i svg{width:1.3rem;height:1.3rem}
+.card h3{font:700 1.15rem/1.1 var(--titular);text-transform:uppercase;letter-spacing:.01em}
+.card p{color:var(--apoyo);font-size:.92rem;line-height:1.45}
+.fotos{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:clamp(.8rem,2vw,1.3rem);list-style:none;margin:0 0 clamp(2.4rem,8vh,4.5rem);padding:0}
+.fotos figure{margin:0;position:relative;overflow:hidden;border-radius:6px;border:1px solid var(--filete);aspect-ratio:3/4;background:#0c0c0d}
+.fotos li:nth-child(2) figure{aspect-ratio:4/3;align-self:end}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.fotos figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .9rem;background:linear-gradient(to top,rgba(10,10,11,.85),transparent);
+ font:600 .68rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase}
+.fotos{align-items:end}
+.cierre{display:grid;gap:1rem;justify-items:start;padding:clamp(1.4rem,4vw,2.4rem);background:var(--sup);border:1px solid var(--filete);border-left:3px solid var(--acento);border-radius:6px}
+.cierre .h1{font-size:clamp(1.5rem,3.6vw,2.4rem)}
+.pie{margin-top:1.4rem;font-size:.8rem;color:var(--apoyo)}
+@media (max-width:760px){
+ .rejilla{grid-template-columns:1fr 1fr}
+ .fotos{grid-template-columns:1fr 1fr}
+ .fotos li:nth-child(2){grid-column:1/-1;order:-1}
+ .fotos li:nth-child(2) figure{aspect-ratio:16/10}
+}
+@media (max-width:460px){.rejilla{grid-template-columns:1fr}.card{min-height:0}}
+</style>
+</head>
+<body>
+<main class="pag">
+  <div class="cab" data-revela>
+    <span class="marca">Taller La Cadena · Medellín</span>
+    <button type="button" class="btn mw-press" id="repetir"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg>Volver a ver</button>
+  </div>
+
+  <header class="hero">
+    <h1 class="h1"><span class="mw-mascara" style="--mw-i:0"><span>Todo entra</span></span><span class="mw-mascara" style="--mw-i:1"><span><em>en su momento</em></span></span></h1>
+    <p class="sub" data-revela style="--mw-i:2">Cada bloque aparece cuando llega a la pantalla, uno tras otro. Baja para verlo.</p>
+  </header>
+
+  <div class="sec" data-revela><h2>Servicios</h2><span>6 bloques escalonados</span></div>
+  <ul class="rejilla">
+    <li class="card" data-revela style="--mw-i:0"><span class="card__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/></svg></span><h3>Frenos</h3><p>Pastillas, discos y purga del circuito.</p></li>
+    <li class="card" data-revela style="--mw-i:1"><span class="card__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="9"/><path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/></svg></span><h3>Transmisión</h3><p>Cadena, plato y cassette limpios y lubricados.</p></li>
+    <li class="card" data-revela style="--mw-i:2"><span class="card__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 12 5.5-5.5M12 12 6.5 17.5M12 12h8M12 12H4M12 12l5.5 5.5M12 12 6.5 6.5"/></svg></span><h3>Ruedas</h3><p>Centrado, radios y estado de la llanta.</p></li>
+    <li class="card" data-revela style="--mw-i:3"><span class="card__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M12 9v10M8 5l-3 4M16 5l3 4"/></svg></span><h3>Dirección</h3><p>Juego de dirección y manubrio al torque correcto.</p></li>
+    <li class="card" data-revela style="--mw-i:4"><span class="card__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18 9 6l3 7 3-4 5 9"/></svg></span><h3>Cambios</h3><p>Desviadores ajustados para cambiar sin saltos.</p></li>
+    <li class="card" data-revela style="--mw-i:5"><span class="card__i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v5c0 4.5 3.2 7.8 8 9 4.8-1.2 8-4.5 8-9V7z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>Revisión general</h3><p>Una mirada completa antes de salir a rodar.</p></li>
+  </ul>
+
+  <div class="sec" data-revela><h2>En el taller</h2><span>entran por lote</span></div>
+  <ul class="fotos">
+    <li data-revela style="--mw-i:0"><figure><img src="../_img/detalle-freno.webp" alt="Pinza y disco de freno en primer plano" width="864" height="1152" loading="lazy"><figcaption>Frenos</figcaption></figure></li>
+    <li data-revela style="--mw-i:1"><figure><img src="../_img/detalle-transmision.webp" alt="Plato y cadena de una bicicleta" width="1280" height="720" loading="lazy"><figcaption>Transmisión</figcaption></figure></li>
+    <li data-revela style="--mw-i:2"><figure><img src="../_img/quien-transmision.webp" alt="Cuadro y transmisión en el taller" width="460" height="550" loading="lazy"><figcaption>Taller</figcaption></figure></li>
+  </ul>
+
+  <section class="cierre" data-revela>
+    <h2 class="h1">Una cosa <em>a la vez</em></h2>
+    <p class="sub">El orden de entrada guía la lectura: primero el título, luego lo importante.</p>
+    <p class="pie">Taller La Cadena es un negocio ficticio de ejemplo.</p>
+  </section>
+</main>
+
+<aside class="mw-rotulo"><b>Revelado escalonado</b>Cuando quieres que el contenido aparezca ordenado, sin que la página se sienta estática.<small>Scroll · /mw-revelado</small></aside>
+
+<script src="../_comun/revela.js"></script>
+<script>
+(function(){
+  var btn=document.getElementById('repetir'); if(!btn) return;
+  // "Volver a ver": oculta todo de nuevo y vuelve a revelarlo con el mismo criterio de lotes
+  btn.addEventListener('click',function(){
+    var els=[].slice.call(document.querySelectorAll('[data-revela], .mw-mascara'));
+    scrollTo({top:0,behavior:'auto'});
+    els.forEach(function(el){ el.classList.remove('mw-visible'); });
+    void document.body.offsetHeight;
+    var io=new IntersectionObserver(function(es){
+      var i=0;
+      es.forEach(function(e){ if(!e.isIntersecting) return; e.target.classList.add('mw-visible'); io.unobserve(e.target); i++; });
+    },{rootMargin:'0px 0px -4% 0px',threshold:.12});
+    setTimeout(function(){ els.forEach(function(el){ io.observe(el); }); },120);
+  });
+})();
+</script>
+</body>
+</html>

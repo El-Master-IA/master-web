@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero con video de fondo · Taller Rueda Libre</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--negro:#09090b;--tinta:#fff;--suave:#e2e0da;--naranja:#ff6a3a}
+body{background:var(--negro);color:var(--tinta);overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate;overflow:hidden}
+.fondo{position:absolute;inset:0;z-index:-3;width:100%;height:100%;object-fit:cover;object-position:50% 50%;background:var(--negro);filter:brightness(1.7) contrast(1.06) blur(.6px)}
+@media(min-width:700px){.fondo{left:auto;width:62%;object-position:62% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28%);mask-image:linear-gradient(90deg,transparent,#000 28%)}}
+.velo{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(9,9,11,.96) 0%,rgba(9,9,11,.88) 40%,rgba(9,9,11,.35) 62%,rgba(9,9,11,.1) 100%),linear-gradient(0deg,rgba(9,9,11,.6),transparent 35%)}
+@media(max-width:700px){.velo{background:linear-gradient(0deg,rgba(9,9,11,.92) 0%,rgba(9,9,11,.7) 50%,rgba(9,9,11,.3) 100%)}}
+nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);padding:clamp(16px,3vw,32px) clamp(20px,5vw,64px)}
+.logo{font:800 18px system-ui,sans-serif;letter-spacing:-.02em;color:#fff;text-decoration:none}.logo b{color:var(--naranja)}
+nav .logo{margin-right:auto}
+nav a.l{color:var(--suave);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
+nav a.l:hover{color:#fff}
+.txt{padding:0 clamp(20px,5vw,64px) 110px;max-width:900px}
+@media(min-width:700px){.txt{max-width:min(52%,560px)}}
+@media(min-width:860px){.txt{padding-bottom:clamp(110px,18vh,170px)}}
+@media(max-width:699px){.l.x{display:none}}
+.sobre{font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--naranja);margin:0 0 16px}
+h1{margin:0;font-family:"Segoe UI Variable Display","Avenir Next",system-ui,sans-serif;font-weight:800;font-size:clamp(2.1rem,min(5.4vw,11vh),4.6rem);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.sub{max-width:44ch;color:var(--suave);line-height:1.6;font-size:clamp(15px,1.5vw,18px);margin:16px 0 0}
+.fila{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(18px,3vh,28px)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#0d0d10;text-decoration:none;font:700 15px system-ui,sans-serif;transition:transform var(--mw-chip) var(--mw-arrive)}
+.cta.o{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.4)}
+@media(hover:hover) and (pointer:fine){.cta:hover{transform:translateY(-2px)}}
+.cta:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--naranja);outline-offset:3px}
+.pausa{appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(9,9,11,.6);color:#fff;font:600 13px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;display:none}
+.js-on .pausa{display:inline-flex;align-items:center}
+.ent{animation:ent var(--mw-panel) var(--mw-arrive-soft) both;animation-delay:calc(var(--i,0)*90ms)}
+@keyframes ent{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ent{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <!-- Póster: es el fondo si no hay JS o si se pide poco movimiento -->
+  <img class="fondo" id="poster" src="../_img/giro/000.webp" alt="" width="1600" height="900" fetchpriority="high">
+  <canvas class="fondo" id="lienzo" width="1600" height="900" aria-hidden="true" hidden></canvas>
+  <div class="velo" aria-hidden="true"></div>
+  <nav aria-label="Principal"><a class="logo" href="#inicio">Rueda<b>Libre</b></a><a class="l" href="#bicis">Bicis</a><a class="l" href="#taller">Taller</a><a class="l x" href="#contacto">Contacto</a><button class="pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar fondo">Pausar</button></nav>
+  <div class="txt">
+    <p class="sobre ent">Bicicletas de ruta · armado a mano</p>
+    <h1 class="ent" style="--i:1">Pedalea más lejos de lo que pensabas.</h1>
+    <p class="sub ent" style="--i:2">Armamos cada bici según tu estatura y tus rutas. Pásate por el taller y la probamos juntos.</p>
+    <div class="fila ent" style="--i:3"><a class="cta" href="#bicis">Ver las bicis</a><a class="cta o" href="#taller">Visitar el taller</a></div>
+  </div>
+</header>
+<aside class="mw-rotulo"><b>Hero con video de fondo</b>Para la portada de una marca visual: la secuencia de la bici se reproduce en bucle, sin cargar un video pesado.<small>Fondos · /mw-video-hero</small></aside>
+<script>
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return; // solo el póster
+  var N=72,FPS=9,cv=document.getElementById('lienzo'),ctx=cv.getContext('2d'),poster=document.getElementById('poster'),
+      frames=new Array(N),cargadas=0,corre=true,t0=null,pausadoEn=0,raf,btn=document.getElementById('pausa');
+  function cargar(i){
+    var im=new Image();im.decoding='async';
+    im.onload=function(){frames[i]=im;if(++cargadas===N)iniciar()};
+    im.onerror=function(){if(++cargadas===N&&frames[0])iniciar()};
+    im.src='../_img/giro/'+String(i).padStart(3,'0')+'.webp';
+  }
+  for(var i=0;i<N;i++)cargar(i);
+  function pinta(pos){
+    var a=Math.floor(pos)%N,b=(a+1)%N,f=pos-Math.floor(pos);
+    if(!frames[a])return;
+    ctx.globalAlpha=1;ctx.drawImage(frames[a],0,0,1600,900);
+    if(frames[b]&&f>.02){ctx.globalAlpha=f;ctx.drawImage(frames[b],0,0,1600,900);ctx.globalAlpha=1}
+  }
+  function bucle(t){
+    if(t0===null)t0=t;
+    pinta(((t-t0)/1000*FPS));
+    raf=requestAnimationFrame(bucle);
+  }
+  function iniciar(){
+    pinta(0);cv.hidden=false;document.documentElement.classList.add('js-on');
+    raf=requestAnimationFrame(function(t){t0=t;bucle(t)});
+    poster.style.visibility='hidden';
+  }
+  btn.addEventListener('click',function(){
+    corre=!corre;btn.setAttribute('aria-pressed',!corre);btn.textContent=corre?'Pausar':'Reanudar';btn.setAttribute('aria-label',corre?'Pausar fondo':'Reanudar fondo');
+    if(corre){t0=null;var off=pausadoEn;raf=requestAnimationFrame(function(t){t0=t-off;bucle(t)})}
+    else{cancelAnimationFrame(raf);pausadoEn=performance.now()-(t0||0)}
+  });
+  document.addEventListener('visibilitychange',function(){if(!corre)return;if(document.hidden){cancelAnimationFrame(raf);pausadoEn=performance.now()-(t0||0)}else raf=requestAnimationFrame(function(t){t0=t-pausadoEn;bucle(t)})});
+})();
+</script>
+</body>
+</html>

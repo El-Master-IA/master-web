@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brisa · Aurora y vidrio</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--ink:#fff;--soft:rgba(255,255,255,.76);--glass:rgba(255,255,255,.13);--edge:rgba(255,255,255,.34)}
+html,body{background:#150f3a;color:var(--ink);overflow-x:clip}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:0 clamp(18px,4vw,64px);overflow:hidden;isolation:isolate;
+  background:linear-gradient(160deg,#1a1248 0%,#24195e 45%,#0f3a5a 100%)}
+.malla{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.85;animation:flota var(--d) ease-in-out infinite alternate}
+.b1{width:58vmax;height:58vmax;left:-14vmax;top:-18vmax;background:#7c5cff;--d:26s;--x:12vmax;--y:8vmax}
+.b2{width:48vmax;height:48vmax;right:-12vmax;top:-6vmax;background:#2fd4c8;opacity:.6;--d:32s;--x:-10vmax;--y:12vmax}
+.b3{width:52vmax;height:52vmax;left:22vmax;bottom:-30vmax;background:#ff7eb6;opacity:.65;--d:36s;--x:-14vmax;--y:-8vmax}
+.b4{width:34vmax;height:34vmax;right:8vmax;bottom:-10vmax;background:#ffb86b;opacity:.45;--d:30s;--x:-8vmax;--y:-12vmax}
+@keyframes flota{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--x),var(--y)) scale(1.12)}}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:.01em}
+.logo i{width:28px;height:28px;border-radius:50%;background:conic-gradient(from 200deg,#2fd4c8,#7c5cff,#ff7eb6,#2fd4c8);box-shadow:0 0 18px rgba(124,92,255,.6)}
+.nav nav{display:flex;gap:26px;font-size:14px;color:var(--soft)}
+.nav a{color:inherit;text-decoration:none;padding:6px 0;transition:color var(--mw-micro) var(--mw-arrive-gentle)}.nav a:hover{color:#fff}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(4px,2svh,20px) 0}
+.etq{display:inline-block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+h1{margin:clamp(14px,3svh,24px) 0 0;font:300 clamp(36px,5.4vw,76px)/1.04 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.02em}
+h1 em{font-style:italic;font-weight:400;background:linear-gradient(90deg,#9ff3ea,#ffc2de);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p{margin:clamp(12px,2.6svh,22px) 0 0;max-width:28em;font-size:clamp(15px,1.4vw,19px);line-height:1.55;color:var(--soft)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(18px,3.4svh,30px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;background:var(--glass);border:1px solid var(--edge);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background var(--mw-chip) var(--mw-arrive-gentle),transform var(--mw-micro) var(--mw-arrive-gentle)}
+.btn:hover{background:rgba(255,255,255,.24)}
+.btn.pri{background:#fff;color:#241a5e;border-color:#fff;box-shadow:0 10px 30px -10px rgba(255,255,255,.55)}
+.btn.pri:hover{background:#f1ecff}
+/* vidrio */
+.vid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:clamp(10px,1.6vw,18px);max-width:560px;justify-self:end;width:100%}
+.v{position:relative;border-radius:24px;padding:clamp(14px,1.8vw,22px);background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid var(--edge);
+  backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 24px 50px -24px rgba(8,4,40,.6),inset 0 1px 0 rgba(255,255,255,.45);
+  animation:emerge .9s var(--mw-arrive-soft) calc(var(--i)*110ms + 200ms) both}
+.v h2{margin:0 0 4px;font-size:15px;font-weight:600}.v p{margin:0;font-size:12.5px;color:var(--soft);line-height:1.4}
+.resp{grid-row:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;min-height:clamp(220px,40svh,340px)}
+.anillos{position:relative;width:clamp(96px,14vw,150px);aspect-ratio:1;display:grid;place-items:center}
+.anillos i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.5);animation:resp 8s ease-in-out infinite alternate}
+.anillos i:nth-child(2){inset:12%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(159,243,234,.35) 60%,rgba(124,92,255,.35));border:0;animation-delay:.3s;box-shadow:0 0 40px rgba(159,243,234,.45)}
+.anillos i:nth-child(1){animation-delay:.6s;background:rgba(255,255,255,.05)}
+.fase{position:relative;height:1.4em;width:100%;font-size:15px;font-weight:600;letter-spacing:.04em}
+.fase span{position:absolute;inset:0;animation:fase 16s ease-in-out infinite}
+.fase span+span{animation-delay:-8s}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips span{font-size:12.5px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);transition:background var(--mw-micro) var(--mw-arrive-gentle)}
+.chips span:hover{background:rgba(255,255,255,.26)}
+.chips .on{background:#fff;color:#241a5e;border-color:#fff;font-weight:600}
+.sue{display:flex;gap:12px;align-items:center}
+.luna{width:44px;height:44px;flex:none;border-radius:50%;background:radial-gradient(circle at 70% 30%,transparent 48%,#ffe9b8 50%);box-shadow:-6px 4px 22px rgba(255,233,184,.5);rotate:-20deg}
+.barras{display:flex;gap:5px;align-items:flex-end;height:30px;margin-top:10px}
+.barras i{flex:1;border-radius:4px;background:linear-gradient(#9ff3ea,#7c5cff);height:var(--h);opacity:.85}
+@keyframes emerge{from{opacity:0;filter:blur(14px);transform:translateY(22px) scale(.97)}to{opacity:1;filter:none;transform:none}}
+@keyframes resp{from{transform:scale(.78)}to{transform:scale(1.08)}}
+@keyframes fase{0%,45%{opacity:1}55%,95%{opacity:0}100%{opacity:1}}
+.franja{display:flex;gap:10px 12px;flex-wrap:wrap;padding:6px 0 clamp(18px,3vw,34px);font-size:13px;color:var(--soft)}
+.franja span{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+@media (max-width:820px){
+  .cuerpo{grid-template-columns:1fr}.nav nav{display:none}.vid{justify-self:stretch;max-width:none}
+  .resp{min-height:200px}.franja{display:none}.hero{padding-bottom:92px}
+  h1{font-size:clamp(34px,10.4vw,56px)}
+}
+@media (max-width:820px) and (max-height:700px){.p{display:none}}
+@media (max-height:640px) and (min-width:821px){.p{display:none}.resp{min-height:200px}.franja{display:none}.sue p,.v p{display:none}}
+@media (prefers-reduced-motion:reduce){.blob,.anillos i,.fase span{animation:none}.fase span+span{display:none}.v{animation:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="malla" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+  <header class="nav"><span class="logo"><i></i>Brisa</span><nav aria-label="Principal"><a href="#pausas">Pausas</a><a href="#sueno">Sueño</a><a href="#diario">Diario</a></nav><a class="btn" href="#bajar" style="min-height:40px;padding:0 18px;font-size:14px">Descargar</a></header>
+  <main class="cuerpo">
+    <section>
+      <span class="etq">App de pausas y bienestar</span>
+      <h1>Una pausa de verdad, <em>en cualquier parte</em> del día.</h1>
+      <p class="p">Respiraciones guiadas, sonidos para dormir y un diario corto para soltar la cabeza. Sin rachas, sin presión, sin culpa.</p>
+      <div class="acts"><a class="btn pri mw-press" href="#bajar">Empezar a respirar</a><a class="btn mw-press" href="#pausas">Ver las pausas</a></div>
+    </section>
+    <section class="vid" aria-label="Vista previa de la app">
+      <article class="v resp" style="--i:0"><h2>Respiración</h2><div class="anillos" aria-hidden="true"><i></i><i></i></div><div class="fase" role="img" aria-label="Inhala y exhala despacio"><span>Inhala despacio</span><span>Exhala largo</span></div></article>
+      <article class="v" style="--i:1"><h2>Hoy me siento</h2><div class="chips"><span class="on">Tranquila</span><span>Cansado</span><span>Inquieta</span><span>Agradecido</span></div></article>
+      <article class="v" style="--i:2"><div class="sue"><span class="luna" aria-hidden="true"></span><div><h2>Para dormir</h2><p>Lluvia suave y voz baja.</p></div></div><div class="barras" aria-hidden="true"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i><i style="--h:60%"></i><i style="--h:35%"></i><i style="--h:75%"></i></div></article>
+    </section>
+  </main>
+  <div class="franja"><span>Respiración guiada</span><span>Meditaciones cortas</span><span>Sonidos de lluvia y bosque</span><span>Diario</span></div>
+</div>
+<aside class="mw-rotulo"><b>Aurora y vidrio</b>Cuando vendes calma o tecnología amable: apps de bienestar, fintech suave, productos de IA, spas digitales.<small>Estilo · /mw-estilo aurora-vidrio</small></aside>
+</body>
+</html>

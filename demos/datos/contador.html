@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contador · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<script src="../_comun/revela.js" defer></script>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#17171a;--mute:#5d5b55;--acc:#c2410c;--line:rgba(23,23,26,.12);--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(16px,3vw,32px) 130px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(28px,4.6vw,50px);line-height:1;letter-spacing:-.035em;margin:0;font-weight:800;max-width:16ch}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,4vw,40px)}
+.ej{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a2e08;background:#ffe3d1;border:1px dashed #c2410c;border-radius:999px;padding:8px 12px}
+.ej::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,26px);display:flex;flex-direction:column;gap:10px;min-height:190px;justify-content:space-between}
+.cell .num{font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.cell .num sup,.cell .num span.u{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.5em;letter-spacing:0;margin-left:.08em}
+.cell h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.01em}
+.cell p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.4}
+.cell .ico{width:30px;height:30px;color:var(--acc)}
+.cell small{font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a2e08;opacity:.85}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.rep{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:999px;padding:11px 16px;cursor:pointer;
+  transition:transform var(--mw-micro) var(--mw-arrive-gentle)}
+.rep:hover{background:var(--ink);color:var(--bg)}
+.rep:active{transform:scale(.96)}
+.rep svg{width:16px;height:16px}
+.rep:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rep[hidden]{display:none}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cell{min-height:170px}}
+@media (max-width:380px){.cell{padding:14px}.cell .num{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.rep{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><p class="eyebrow">Taller La Cadena · demo</p><h1>El taller en <em>números</em></h1></div>
+    <span class="ej">Datos de ejemplo, no son reales</span>
+  </header>
+  <ul class="grid" id="grid">
+    <li class="cell" data-revela>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="6"/><circle cx="24" cy="21" r="6"/><path d="M8 21l5-10h7l4 10M13 11l4 10"/></svg>
+      <div><div class="num" aria-hidden="true"><span class="c" data-to="1248" data-dec="0">1.248</span></div><span class="sr">1.248 bicicletas atendidas (dato de ejemplo)</span></div>
+      <div><h2>Bicicletas atendidas</h2><p>Desde que abrió el taller.</p><small>Ejemplo</small></div>
+    </li>
+    <li class="cell" data-revela>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
+      <div><div class="num" aria-hidden="true"><span class="c" data-to="24" data-dec="0">24</span><span class="u">h</span></div><span class="sr">24 horas de entrega promedio (dato de ejemplo)</span></div>
+      <div><h2>Entrega promedio</h2><p>En arreglos sencillos.</p><small>Ejemplo</small></div>
+    </li>
+    <li class="cell" data-revela>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l3.6 7.6 8.4 1-6.2 5.7 1.7 8.2L16 22.3 8.5 26.5l1.7-8.2L4 12.6l8.4-1z"/></svg>
+      <div><div class="num" aria-hidden="true"><span class="c" data-to="4.8" data-dec="1">4,8</span><span class="u">/5</span></div><span class="sr">4,8 de 5 en satisfacción (dato de ejemplo)</span></div>
+      <div><h2>Satisfacción</h2><p>Promedio de la encuesta.</p><small>Ejemplo</small></div>
+    </li>
+    <li class="cell" data-revela>
+      <svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16l7 7L27 8"/></svg>
+      <div><div class="num" aria-hidden="true"><span class="c" data-to="92" data-dec="0">92</span><span class="u">%</span></div><span class="sr">92 por ciento de clientes que regresan (dato de ejemplo)</span></div>
+      <div><h2>Clientes que vuelven</h2><p>Regresan en el año.</p><small>Ejemplo</small></div>
+    </li>
+  </ul>
+  <button type="button" class="rep" id="rep" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Repetir</button>
+</div>
+<aside class="mw-rotulo"><b>Contador</b>Cuándo quieres que las cifras clave cobren vida al llegar a ellas. Aquí son datos de ejemplo.<small>Datos · /mw-contador</small></aside>
+<script>
+(function(){
+  var cs=[].slice.call(document.querySelectorAll('.c')),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var rep=document.getElementById('rep');
+  function fmt(v,dec){
+    var s=v.toFixed(dec),p=s.split('.'),e=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+    return dec?e+','+p[1]:e;
+  }
+  /* expo-out: equivale a --mw-arrive (cubic-bezier .16,1,.3,1) en la práctica */
+  function ease(t){return t>=1?1:1-Math.pow(2,-10*t)}
+  function correr(el,dur,delay){
+    var to=+el.dataset.to,dec=+el.dataset.dec,w=el.offsetWidth,t0=null;
+    el.style.display='inline-block';el.style.minWidth=w+'px';el.style.textAlign='left';
+    el.textContent=fmt(0,dec);
+    function f(ts){
+      if(t0===null)t0=ts+delay;
+      var k=Math.max(0,Math.min((ts-t0)/dur,1));
+      el.textContent=fmt(to*ease(k),dec);
+      if(k<1)requestAnimationFrame(f);else el.textContent=fmt(to,dec);
+    }
+    requestAnimationFrame(f);
+  }
+  function todo(){cs.forEach(function(el,i){correr(el,750,i*90)})}
+  if(reduce||!('IntersectionObserver' in window))return;
+  rep.hidden=false;rep.addEventListener('click',todo);
+  var visto=false,io=new IntersectionObserver(function(es){
+    if(visto)return;
+    if(es.some(function(e){return e.isIntersecting})){visto=true;io.disconnect();todo()}
+  },{threshold:.25});
+  io.observe(document.getElementById('grid'));
+})();
+</script>
+</body>
+</html>

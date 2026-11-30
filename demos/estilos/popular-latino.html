@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fritanga Doña Chela · Popular latino</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--sol:#ffd21f;--rojo:#e4252b;--azul:#0b4fb3;--rosa:#ff4f9a;--negro:#161212;--crema:#fff6dc;
+  --rotulo:Impact,"Haettenschweiler","Arial Narrow Bold","Arial Black",sans-serif}
+html,body{background:var(--sol);color:var(--negro);overflow-x:clip}
+body{font-family:"Arial Black",Impact,system-ui,sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(circle at 74% 52%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 38%),
+    repeating-conic-gradient(from 0deg at 74% 52%,#ffd21f 0 7.5deg,#ffc400 7.5deg 15deg)}
+/* banderines */
+.cuerda{position:relative;height:clamp(56px,9svh,84px);margin:0 -2vw;display:flex;justify-content:space-between;padding:0 3vw;border-top:0}
+.cuerda::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;background:var(--negro);opacity:.85}
+.ban{position:relative;top:9px;width:clamp(26px,5.2vw,58px);height:clamp(34px,6.6svh,66px);transform-origin:50% 0;
+  clip-path:polygon(0 0,100% 0,50% 100%);background:var(--c);animation:cuelga .9s var(--mw-overshoot) calc(var(--i)*38ms) both}
+.ban:nth-child(5n+1){--c:var(--rojo)}.ban:nth-child(5n+2){--c:var(--azul)}.ban:nth-child(5n+3){--c:var(--crema)}.ban:nth-child(5n+4){--c:var(--rosa)}.ban:nth-child(5n){--c:var(--negro)}
+@keyframes cuelga{from{transform:rotate(-70deg);opacity:0}to{transform:none;opacity:1}}
+.cont{flex:1;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:2vw;padding:clamp(6px,2svh,24px) clamp(18px,4.5vw,64px) clamp(8px,3svh,30px)}
+.tag{display:inline-block;background:var(--negro);color:var(--sol);font:400 clamp(14px,1.8vw,22px)/1 var(--rotulo);letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;transform:rotate(-2deg)}
+h1{margin:clamp(8px,2svh,18px) 0 0;font:400 clamp(60px,12.4vw,188px)/.82 var(--rotulo);text-transform:uppercase;letter-spacing:.01em;color:var(--rojo);
+  -webkit-text-stroke:clamp(3px,.5vw,7px) var(--negro);paint-order:stroke fill;text-shadow:clamp(4px,.7vw,10px) clamp(4px,.7vw,10px) 0 var(--azul);transform:rotate(-3deg);transform-origin:left bottom}
+h1 small{display:block;margin-top:.12em;font:inherit;font-size:.4em;color:var(--crema);-webkit-text-stroke-width:clamp(2px,.3vw,5px)}
+.sub{margin:clamp(16px,3.4svh,34px) 0 0;max-width:24em;font:700 clamp(15px,1.6vw,21px)/1.35 system-ui,sans-serif;background:var(--crema);padding:10px 14px;border:3px solid var(--negro);box-shadow:5px 5px 0 var(--negro)}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(14px,3svh,26px)}
+.btn{display:inline-block;font:400 clamp(18px,1.9vw,26px)/1 var(--rotulo);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--crema);background:var(--rojo);
+  padding:14px 22px;border:3px solid var(--negro);box-shadow:5px 5px 0 var(--negro);transition:transform var(--mw-micro) var(--mw-arrive-gentle),box-shadow var(--mw-micro) var(--mw-arrive-gentle)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--negro)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--negro)}
+.btn.b{background:var(--azul)}
+.btn:focus-visible{outline:4px solid var(--negro);outline-offset:3px}
+.plato{position:relative;justify-self:center;width:min(100%,56svh,520px);aspect-ratio:1}
+.plato svg{width:100%;height:100%;overflow:visible}
+.banda{background:var(--negro);color:var(--sol);display:flex;justify-content:center;flex-wrap:wrap;gap:6px clamp(14px,2.6vw,34px);padding:12px 20px;
+  font:400 clamp(16px,2vw,26px)/1 var(--rotulo);letter-spacing:.12em;text-transform:uppercase;border-top:4px solid var(--rojo)}
+.banda i{font-style:normal;color:var(--rosa)}
+@media (max-width:820px){
+  .cuerda{height:44px}.ban{height:30px;top:7px}
+  .cont{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:4px}
+  .plato{width:min(42vw,21svh);order:-1;margin-top:-2px}
+  .tag{font-size:13px;padding:7px 11px}
+  .sub{margin-top:14px;padding:8px 12px}
+  .acts{margin-top:14px;gap:10px}.btn{padding:11px 16px;font-size:17px}
+  .ban:nth-child(n+11){display:none}
+  .banda{padding-bottom:96px;justify-content:flex-start}
+  h1{font-size:clamp(60px,21vw,120px)}
+  .sub{font-size:13px;line-height:1.3}
+}
+@media (max-width:820px) and (max-height:760px){.sub{display:none}.tag{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.ban{animation:none}}
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="cuerda" aria-hidden="true"><span class="ban" style="--i:0"></span><span class="ban" style="--i:1"></span><span class="ban" style="--i:2"></span><span class="ban" style="--i:3"></span><span class="ban" style="--i:4"></span><span class="ban" style="--i:5"></span><span class="ban" style="--i:6"></span><span class="ban" style="--i:7"></span><span class="ban" style="--i:8"></span><span class="ban" style="--i:9"></span><span class="ban" style="--i:10"></span><span class="ban" style="--i:11"></span><span class="ban" style="--i:12"></span><span class="ban" style="--i:13"></span><span class="ban" style="--i:14"></span></div>
+  <div class="cont">
+    <div>
+      <span class="tag">Doña Chela · de la esquina</span>
+      <h1>Fritanga<small>pa' toda la cuadra</small></h1>
+      <p class="sub">Chorizo, morcilla, arepa y papa criolla en bandeja bien servida. Se come en la acera, con las manos y sin afán.</p>
+      <div class="acts"><a class="btn mw-press" href="#bandeja">Armar mi bandeja</a><a class="btn b mw-press" href="#donde">Dónde estamos</a></div>
+    </div>
+    <div class="plato">
+      <svg viewBox="0 0 500 500" role="img" aria-label="Ilustración de una bandeja de fritanga con chorizo, arepa, papa criolla, empanada y limón">
+        <ellipse cx="256" cy="300" rx="228" ry="182" fill="#161212"/>
+        <ellipse cx="250" cy="290" rx="228" ry="182" fill="#fff6dc" stroke="#161212" stroke-width="7"/>
+        <ellipse cx="250" cy="290" rx="196" ry="152" fill="none" stroke="#0b4fb3" stroke-width="10" stroke-dasharray="26 14"/>
+        <g stroke="#161212" stroke-width="6" stroke-linejoin="round">
+          <g transform="rotate(-18 190 250)"><rect x="70" y="214" width="250" height="52" rx="26" fill="#b5301c"/><path d="M120 214v52M170 214v52M220 214v52M270 214v52" stroke-width="4"/><path d="M96 232h200" stroke="#e06a3c" stroke-width="6" stroke-linecap="round"/></g>
+          <g transform="rotate(12 300 330)"><rect x="170" y="304" width="250" height="52" rx="26" fill="#8a2216"/><path d="M220 304v52M270 304v52M320 304v52M370 304v52" stroke-width="4"/></g>
+          <circle cx="170" cy="344" r="62" fill="#f2b632"/><path d="M130 320l80 48M122 348l86 -4M136 378l60 -50" stroke="#9a5a12" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M312 176a62 62 0 0 1 124 0z" fill="#e8a03a" transform="rotate(14 374 176) translate(-6 26)"/>
+          <path d="M318 214a56 56 0 0 1 112 0z" fill="#e8a03a" transform="rotate(14 374 214) translate(-8 -2)" opacity="0"/>
+        </g>
+        <g fill="#ffd21f" stroke="#161212" stroke-width="5"><circle cx="262" cy="236" r="22"/><circle cx="296" cy="270" r="20"/><circle cx="238" cy="276" r="19"/><circle cx="270" cy="304" r="17"/></g>
+        <g transform="translate(396 358) rotate(-16)" stroke="#161212" stroke-width="5"><ellipse cx="0" cy="0" rx="46" ry="38" fill="#8fc43a"/><ellipse cx="0" cy="0" rx="34" ry="27" fill="#d7ec6a"/><path d="M0 0V-27M0 0L-24 -14M0 0L24 -14M0 0L-24 14M0 0L24 14" stroke-width="3"/></g>
+        <g transform="translate(78 150)" stroke="#161212" stroke-width="5"><circle r="44" fill="#ff4f9a"/><circle r="28" fill="#fff6dc"/><path d="M-14 0h28M0 -14v28" stroke="#e4252b" stroke-width="6" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="banda"><span>Chorizo</span><i>★</i><span>Morcilla</span><i>★</i><span>Arepa</span><i>★</i><span>Papa criolla</span><i>★</i><span>Empanadas</span></div>
+</main>
+<aside class="mw-rotulo"><b>Popular latino</b>Cuando tu negocio vive en la calle y tiene que sonar fuerte: fritangas, ferias, tiendas de barrio, eventos.<small>Estilo · /mw-estilo popular-latino</small></aside>
+</body>
+</html>

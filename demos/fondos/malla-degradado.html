@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malla de degradados · Caja Clara</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--noche:#070b16;--tinta:#f2f6ff;--suave:#bcc8e2}
+body{background:var(--noche);color:var(--tinta);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.malla{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--noche);filter:hue-rotate(var(--giro,0deg));transition:filter 1.2s var(--mw-move)}
+.b{position:absolute;border-radius:50%;width:70vmax;height:70vmax;will-change:transform;animation:deriva var(--t) ease-in-out infinite alternate}
+.b1{left:-20vmax;top:-25vmax;background:radial-gradient(circle,rgba(0,214,170,.75),rgba(0,214,170,0) 62%);--t:26s}
+.b2{right:-25vmax;top:-10vmax;background:radial-gradient(circle,rgba(120,92,255,.8),rgba(120,92,255,0) 62%);--t:31s;animation-delay:-9s}
+.b3{left:5vmax;bottom:-35vmax;background:radial-gradient(circle,rgba(40,160,255,.7),rgba(40,160,255,0) 62%);--t:35s;animation-delay:-14s}
+.b4{right:-10vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(255,92,200,.55),rgba(255,92,200,0) 62%);--t:29s;animation-delay:-4s}
+.sig{width:44vmax;height:44vmax;left:0;top:0;margin:-22vmax 0 0 -22vmax;background:radial-gradient(circle,rgba(170,255,230,.5),rgba(170,255,230,0) 62%);animation:none;transform:translate3d(60vw,40vh,0)}
+@keyframes deriva{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(12vmax,8vmax,0) scale(1.15)}100%{transform:translate3d(-8vmax,14vmax,0) scale(.95)}}
+.vel{position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 70% at 30% 45%,rgba(7,11,22,.45),rgba(7,11,22,.1) 70%)}
+.escena{min-height:100vh;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 130px}
+@media(min-width:860px){.escena{padding-bottom:64px}}
+.sobre{font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9ff3dc;margin:0 0 clamp(14px,3vh,24px)}
+h1{margin:0;font-family:"Segoe UI Variable Display","Avenir Next",system-ui,sans-serif;font-weight:800;font-size:clamp(2.2rem,min(7.4vw,12.5vh),5.4rem);line-height:1;letter-spacing:-.035em;max-width:15ch;text-wrap:balance}
+.sub{max-width:46ch;color:var(--suave);line-height:1.6;font-size:clamp(15px,1.5vw,18px);margin:clamp(14px,3vh,24px) 0 0}
+.fila{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:clamp(18px,3.5vh,32px)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--tinta);color:#0a1020;text-decoration:none;font:700 15px system-ui,sans-serif}
+.cta:active{transform:scale(.97)}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.paleta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:clamp(18px,3.5vh,30px)}
+.paleta span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-right:4px}
+.chip{appearance:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(242,246,255,.35);background:rgba(7,11,22,.35);color:var(--tinta);font:600 14px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background var(--mw-micro) var(--mw-arrive-gentle),color var(--mw-micro) var(--mw-arrive-gentle)}
+.chip[aria-pressed=true]{background:var(--tinta);color:#0a1020;border-color:var(--tinta)}
+@media(prefers-reduced-motion:reduce){.b{animation:none}.malla{transition:none}}
+</style>
+</head>
+<body>
+<div class="malla" id="malla" aria-hidden="true"><div class="b b1"></div><div class="b b2"></div><div class="b b3"></div><div class="b b4"></div><div class="b sig" id="sig"></div></div>
+<div class="vel" aria-hidden="true"></div>
+<main class="escena">
+  <p class="sobre">Caja Clara · cuentas para tiendas de barrio</p>
+  <h1>Cierra la caja del día en tres toques.</h1>
+  <p class="sub">Anota lo que vendiste y lo que fiaste desde el celular. Al final del día sabes cuánto quedó, sin cuadernos ni calculadora.</p>
+  <div class="fila"><a class="cta" href="#probar">Probar Caja Clara</a></div>
+  <div class="paleta" role="group" aria-label="Paleta del fondo">
+    <span>Paleta</span>
+    <button class="chip" type="button" data-g="0deg" aria-pressed="true">Aurora</button>
+    <button class="chip" type="button" data-g="-70deg" aria-pressed="false">Atardecer</button>
+    <button class="chip" type="button" data-g="60deg" aria-pressed="false">Océano</button>
+  </div>
+</main>
+<aside class="mw-rotulo"><b>Malla de degradados</b>Para portadas de producto o app: un fondo de color vivo que respira solo y no pesa nada.<small>Fondos · /mw-malla-degradado</small></aside>
+<script>
+(function(){
+  document.querySelector('.cta').addEventListener('click',function(e){e.preventDefault()});
+  var malla=document.getElementById('malla'),chips=[].slice.call(document.querySelectorAll('.chip'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    malla.style.setProperty('--giro',c.dataset.g);chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+  })});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+  var sig=document.getElementById('sig'),x=innerWidth*.6,y=innerHeight*.4,tx=x,ty=y;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY},{passive:true});
+  (function f(){x+=(tx-x)*.05;y+=(ty-y)*.05;sig.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';requestAnimationFrame(f)})();
+})();
+</script>
+</body>
+</html>

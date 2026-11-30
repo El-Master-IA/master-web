@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lunaria Joyería · Lujo minimal</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0e1814;--gold:#cdb68a;--dim:rgba(205,182,138,.55);--line:rgba(205,182,138,.28);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+html,body{background:var(--bg);color:var(--gold);overflow-x:clip}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;text-align:center;
+  padding:clamp(22px,4svh,44px) clamp(20px,4vw,56px);background:radial-gradient(50% 55% at 50% 46%,#15271f 0%,var(--bg) 70%)}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;letter-spacing:.42em;text-transform:uppercase}
+header b{font:400 14px/1 var(--serif);letter-spacing:.7em;margin-right:-.7em;position:absolute;left:50%;transform:translateX(-50%)}
+header a{color:inherit;text-decoration:none;padding:8px 0;opacity:.8;transition:opacity var(--mw-chip) var(--mw-arrive-gentle)}
+header a:hover,header a:focus-visible{opacity:1}
+a:focus-visible{outline:1px solid var(--gold);outline-offset:6px}
+main{align-self:center;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4svh,24px);padding:clamp(40px,6svh,64px) 0 clamp(16px,3svh,32px)}
+.anillo{width:clamp(190px,36svh,360px);aspect-ratio:340/290;animation:nace 2.6s var(--mw-arrive-soft) both}
+.anillo svg{width:100%;height:100%;overflow:visible}
+.gira{transform-origin:200px 200px;animation:lento 90s linear infinite}
+.brillo{animation:brillo 9s ease-in-out infinite}
+h1{text-wrap:balance;margin:0;font:400 clamp(24px,4.2vw,52px)/1.12 var(--serif);letter-spacing:.2em;text-transform:uppercase;margin-right:-.2em}
+h1 i{font-style:italic;text-transform:none;letter-spacing:.06em}
+.sub{text-wrap:balance;margin:0;font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--dim);margin-right:-.5em}
+.fil{width:1px;height:clamp(14px,3svh,40px);background:linear-gradient(var(--gold),transparent);opacity:.7}
+.btn{display:inline-block;padding:15px 34px;border:1px solid var(--line);font-size:10.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);text-decoration:none;margin-right:-.42em;
+  transition:background var(--mw-chip) var(--mw-arrive-gentle),color var(--mw-chip) var(--mw-arrive-gentle)}
+.btn:hover{background:var(--gold);color:var(--bg)}
+.franja{width:100%;max-width:880px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:16px;font-size:10.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--dim)}
+.franja span{padding:4px 8px}
+.franja span+span{border-left:1px solid var(--line)}
+@keyframes nace{from{opacity:0;filter:blur(10px);transform:scale(1.06)}to{opacity:1;filter:none;transform:none}}
+@keyframes lento{to{transform:rotate(360deg)}}
+@keyframes brillo{0%,55%,100%{opacity:.15}75%{opacity:.95}}
+@media (max-width:560px){header>a{display:none}.sub{letter-spacing:.28em;margin-right:-.28em;text-wrap:balance;line-height:1.7}h1{text-wrap:balance}header b{position:static;transform:none;margin:0}
+  header{justify-content:center}.franja{letter-spacing:.2em;font-size:9.5px}.hero{padding-bottom:96px}}
+@media (prefers-reduced-motion:reduce){.gira{animation:none}.brillo{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <header><a href="#colecciones">Colecciones</a><b>Lunaria</b><a href="#taller">A pedido</a></header>
+  <main>
+    <div class="anillo" role="img" aria-label="Línea dibujada de un anillo con una piedra tallada">
+      <svg viewBox="30 70 340 290" fill="none" stroke="#cdb68a" stroke-width="1">
+        <g class="gira" opacity=".35"><circle cx="200" cy="200" r="190" stroke-dasharray="1 7"/></g>
+        <circle cx="200" cy="200" r="150" opacity=".25"/>
+        <ellipse cx="200" cy="262" rx="104" ry="92" stroke-width="1.4"/>
+        <ellipse cx="200" cy="262" rx="90" ry="78" opacity=".55"/>
+        <path d="M176 176L200 130L224 176L200 200Z M176 176H224M200 130V200" stroke-width="1.4"/>
+        <path d="M176 176L158 160M224 176L242 160M200 130L200 108" opacity=".5"/>
+        <g class="brillo" stroke-width="1.4"><path d="M262 118V148M247 133H277M142 104V120M134 112H150" /></g>
+      </svg>
+    </div>
+    <h1>Lo que dura,<br><i>se hace despacio</i></h1>
+    <p class="sub">Joyería de autor · hecha a mano</p>
+    <span class="fil"></span>
+    <a class="btn mw-press" href="#cita">Pedir una cita</a>
+  </main>
+  <div class="franja"><span>Anillos</span><span>Collares</span><span>Piezas únicas</span></div>
+</div>
+<aside class="mw-rotulo"><b>Lujo minimal</b>Cuando el valor está en lo que callas: joyería, perfumería, relojería, hoteles boutique.<small>Estilo · /mw-estilo lujo-minimal</small></aside>
+</body>
+</html>

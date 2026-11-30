@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Degradado vivo · Estudio Luciérnaga</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--noche:#0b0a14;--tinta:#ece9f6;--suave:#a9a4c0}
+body{background:var(--noche);color:var(--tinta);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.escena{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:1200px;margin:0 auto;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 130px}
+@media(min-width:860px){.escena{padding-bottom:64px}}
+.sobre{font:600 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);margin:0 0 clamp(14px,3vh,26px)}
+h1{margin:0;font-family:"Segoe UI Variable Display","Avenir Next","Helvetica Neue",system-ui,sans-serif;font-weight:800;font-size:clamp(2.4rem,min(10vw,17vh),7.6rem);line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.vivo{color:#ffb86b; /* respaldo si el navegador no recorta el fondo al texto */
+  background:linear-gradient(100deg,#ff6ec7,#ffb86b,#ffe66d,#5ef0d0,#7aa8ff,#c58bff,#ff6ec7) 0 0/300% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:corre 16s linear infinite;padding-bottom:.08em}
+@keyframes corre{to{background-position:150% 0}}
+.sub{max-width:48ch;color:var(--suave);font-size:clamp(15px,1.5vw,18px);line-height:1.6;margin:clamp(14px,3vh,26px) 0 0}
+.fila{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(16px,3vh,28px)}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--tinta);color:var(--noche);text-decoration:none;font:700 15px system-ui,sans-serif;transition:transform var(--mw-chip) var(--mw-arrive)}
+.cta:focus-visible{outline:3px solid #ffb86b;outline-offset:3px}
+.cta.o{background:transparent;color:var(--tinta);border:1px solid rgba(236,233,246,.3)}
+@media(hover:hover) and (pointer:fine){.cta:hover{transform:translateY(-2px)}}
+.cta:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.vivo{animation:none;background-position:30% 0}}
+</style>
+</head>
+<body>
+<main class="escena">
+  <p class="sobre">Estudio Luciérnaga · identidad de marca</p>
+  <h1>Hacemos marcas con <span class="vivo">luz propia</span>.</h1>
+  <p class="sub">Logo, paleta y voz para negocios que están empezando o que ya se quedaron chicos con su imagen de siempre.</p>
+  <div class="fila">
+    <a class="cta" href="#caso">Ver cómo trabajamos</a>
+    <a class="cta o" href="#hablemos">Hablemos</a>
+  </div>
+</main>
+<aside class="mw-rotulo"><b>Degradado vivo</b>Para una palabra o titular de marca que necesita color y vida sin recargar la página.<small>Texto · /mw-degradado-vivo</small></aside>
+<script>document.querySelectorAll('.cta').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})})</script>
+</body>
+</html>

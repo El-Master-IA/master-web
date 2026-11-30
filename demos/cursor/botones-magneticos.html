@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botones magnéticos · Casa Ocaso</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--vino:#2a1117;--vino2:#3b1a22;--crema:#f6e9dc;--brasa:#ff8a4c;--suave:#d8bfb0}
+body{background:radial-gradient(90% 80% at 50% 0%,var(--vino2),var(--vino) 70%);color:var(--crema);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.escena{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 130px}
+@media(min-width:860px){.escena{padding-bottom:64px}}
+.sol{width:clamp(70px,14vh,120px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffc58f,var(--brasa) 55%,#d4552a);margin-bottom:clamp(14px,3vh,28px);box-shadow:0 0 80px 10px rgba(255,138,76,.28)}
+.sobre{font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--brasa);margin:0 0 16px}
+h1{margin:0;max-width:16ch;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:400;font-size:clamp(2.1rem,min(7.4vw,12vh),4.8rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.sub{max-width:44ch;color:var(--suave);line-height:1.6;font-size:clamp(15px,1.5vw,18px);margin:16px auto 0}
+.zona{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:clamp(24px,5vh,44px);padding:clamp(10px,2vh,24px) clamp(8px,4vw,60px)}
+.mag{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;border-radius:999px;font:700 16px system-ui,sans-serif;text-decoration:none;cursor:pointer;border:0;will-change:transform;
+  transform:translate3d(var(--mx,0px),var(--my,0px),0);transition:transform var(--mw-title) var(--mw-arrive),background var(--mw-chip) var(--mw-arrive-gentle),color var(--mw-chip) var(--mw-arrive-gentle)}
+.mag.mueve{transition-duration:var(--mw-micro),var(--mw-chip),var(--mw-chip)}
+.mag:active{transform:translate3d(var(--mx,0px),var(--my,0px),0) scale(.97)}
+.principal{background:var(--brasa);color:#2a0f08;min-height:60px;padding:0 34px;font-size:18px;box-shadow:0 10px 30px -10px rgba(255,138,76,.7)}
+.principal:hover{background:#ffa06b}
+.sec{background:transparent;color:var(--crema);box-shadow:inset 0 0 0 1px rgba(246,233,220,.35);padding:0 22px}
+.sec:hover{background:rgba(246,233,220,.1)}
+.mag:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.principal svg{width:20px;height:20px;transition:transform var(--mw-chip) var(--mw-arrive)}
+.principal:hover svg{transform:translateX(3px)}
+.estado{min-height:1.6em;margin-top:8px;color:var(--brasa);font-weight:600;font-size:15px}
+.pista{font-size:13px;color:var(--suave);margin-top:6px}
+.pista .t{display:none}
+@media(hover:none),(pointer:coarse){.pista .m{display:none}.pista .t{display:inline}}
+</style>
+</head>
+<body>
+<main class="escena" id="escena">
+  <div class="sol" aria-hidden="true"></div>
+  <p class="sobre">Casa Ocaso · cocina de brasa</p>
+  <h1>Cena en el patio cuando cae el sol.</h1>
+  <p class="sub">Mesas de jueves a domingo, bajo los faroles. Cuéntanos cuántos son y a qué hora llegan.</p>
+  <div class="zona" id="zona">
+    <button class="mag principal" id="reservar" type="button" data-fuerza="1">Reservar mesa<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+    <a class="mag sec" href="#menu" data-fuerza=".6">Ver el menú</a>
+    <a class="mag sec" href="#llegar" data-fuerza=".6">Cómo llegar</a>
+  </div>
+  <p class="estado" id="estado" role="status" aria-live="polite"></p>
+  <p class="pista"><span class="m">Acerca el cursor a los botones</span><span class="t">Toca un botón</span></p>
+</main>
+<aside class="mw-rotulo"><b>Botones magnéticos</b>Para el botón que más quieres que pulsen: se acerca unos píxeles al cursor y vuelve con suavidad.<small>Cursor · /mw-botones-magneticos</small></aside>
+<script>
+(function(){
+  var MAX=8,RADIO=150,fino=matchMedia('(hover: hover) and (pointer: fine)'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var bs=[].slice.call(document.querySelectorAll('.mag')),zona=document.getElementById('zona');
+  function reset(b){b.classList.remove('mueve');b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')}
+  document.addEventListener('pointermove',function(e){
+    if(!fino.matches||reduce.matches||e.pointerType!=='mouse')return;
+    bs.forEach(function(b){
+      var r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy),lim=Math.max(r.width,r.height)/2+RADIO;
+      if(d>lim){if(b._on){b._on=false;reset(b)}return}
+      b._on=true;b.classList.add('mueve');
+      var f=parseFloat(b.dataset.fuerza)||1,k=.2*f,ox=dx*k,oy=dy*k,m=Math.hypot(ox,oy),tope=MAX*f;
+      if(m>tope){ox=ox/m*tope;oy=oy/m*tope}
+      b.style.setProperty('--mx',ox.toFixed(2)+'px');b.style.setProperty('--my',oy.toFixed(2)+'px');
+    });
+  });
+  document.addEventListener('pointerleave',function(){bs.forEach(function(b){b._on=false;reset(b)})});
+  document.documentElement.addEventListener('mouseleave',function(){bs.forEach(function(b){b._on=false;reset(b)})});
+  document.getElementById('reservar').addEventListener('click',function(){
+    document.getElementById('estado').textContent='Listo: aquí se abriría el formulario de reserva.';
+  });
+  document.querySelectorAll('a.mag').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+})();
+</script>
+</body>
+</html>

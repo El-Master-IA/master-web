@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sección fija · Taller La Cadena</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--fondo:#111214;--sup:#1a1b1e;--elev:#232428;--texto:#edebe6;--apoyo:#a3a5aa;--acento:#ff5a1f;--filete:rgba(237,235,230,.16);
+--titular:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+--ficha:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--margen:clamp(1rem,4vw,3rem)}
+html{background:var(--fondo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font-size:1rem;line-height:1.55}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:.6em;font:600 .72rem/1 var(--ficha);letter-spacing:.16em;text-transform:uppercase;color:var(--apoyo)}
+.marca::before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--acento)}
+.h1{font:700 clamp(1.7rem,4.4vw,3rem)/1.02 var(--titular);letter-spacing:-.01em;text-transform:uppercase}
+.h1 em{font-style:normal;color:var(--acento)}
+.sub{color:var(--apoyo);font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch}
+.pista{display:inline-flex;align-items:center;gap:.7em;font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);
+ background:rgba(17,18,20,.74);border:1px solid var(--filete);border-radius:99px;padding:.7em 1.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:opacity .4s var(--mw-arrive-gentle),transform .4s var(--mw-arrive);pointer-events:none;white-space:nowrap}
+.pista--off{opacity:0;transform:translateY(6px)}
+.pista__f{display:inline-block;color:var(--acento);animation:vaiven 1.3s var(--mw-move) infinite alternate}
+.pista__f--v{animation-name:vaiven-v}
+@keyframes vaiven{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes vaiven-v{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pista__f{animation:none}}
+.js .track{height:440vh}
+.escena{position:relative;display:flex;flex-direction:column;gap:clamp(.8rem,3vh,1.6rem);padding:clamp(1rem,4vh,1.8rem) var(--margen) clamp(1rem,4vh,1.6rem);min-height:100svh}
+.js .escena{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
+.cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.6rem 2rem}
+.cab .marca{display:flex;margin-bottom:.7rem}
+.cab .h1{font-size:clamp(1.4rem,3.2vw,2.3rem)}
+.cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3.5rem);align-items:stretch}
+.panel{position:relative;min-height:0;overflow:hidden;border-radius:6px;border:1px solid var(--filete);background:#0c0c0d;display:grid}
+.panel figure{grid-area:1/1;position:relative;margin:0;overflow:hidden}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 56%;transform:scale(var(--s,1.04))}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,11,.7),rgba(10,10,11,0) 45%);pointer-events:none}
+.panel__n{position:absolute;left:1rem;bottom:.6rem;z-index:2;font:700 clamp(3rem,9vw,6rem)/1 var(--titular);color:transparent;-webkit-text-stroke:1px rgba(237,235,230,.8);font-variant-numeric:tabular-nums}
+.js .panel figure{opacity:0;transition:opacity .6s var(--mw-arrive-gentle)}
+.js .panel figure.on{opacity:1}
+.js .panel figure img{transition:transform 1.2s var(--mw-arrive)}
+.js .panel figure.on img{transform:scale(calc(var(--s,1.04) - .03))}
+.lado{display:flex;flex-direction:column;justify-content:center;gap:clamp(1rem,3vh,1.8rem);min-height:0}
+.pasos{display:grid}
+.paso{grid-area:1/1;display:grid;gap:.7rem;align-content:center}
+.paso__k{font:600 .72rem/1 var(--ficha);letter-spacing:.16em;color:var(--acento);text-transform:uppercase}
+.paso__t{font:700 clamp(1.6rem,3.6vw,2.7rem)/1.02 var(--titular);text-transform:uppercase;letter-spacing:-.01em}
+.paso__d{color:var(--apoyo);font-size:clamp(.95rem,1.5vw,1.1rem);line-height:1.45;max-width:34ch}
+.js .paso{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s var(--mw-arrive-gentle),transform .6s var(--mw-arrive)}
+.js .paso.on{opacity:1;transform:none;pointer-events:auto}
+.js .paso.antes{transform:translateY(-16px)}
+html:not(.js) .pasos{gap:2rem}
+html:not(.js) .paso{grid-area:auto}
+/* indicador de progreso */
+.prog{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:0;padding:0}
+.prog button{display:grid;gap:.5rem;width:100%;padding:.3rem 0 0;border:0;background:none;cursor:pointer;text-align:left;color:var(--apoyo);font:600 .66rem/1.2 var(--ficha);letter-spacing:.12em;text-transform:uppercase;transition:color .16s}
+.prog button:hover,.prog button[aria-current="step"]{color:var(--texto)}
+.prog__b{display:block;height:3px;background:var(--filete);position:relative;overflow:hidden}
+.prog__b i{position:absolute;inset:0;background:var(--acento);transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.prog__n{font-size:.6rem}
+.cuenta{font:600 .72rem/1 var(--ficha);letter-spacing:.14em;color:var(--apoyo);text-transform:uppercase}
+.cuenta b{color:var(--texto);font-weight:600}
+html:not(.js) .prog,html:not(.js) .cuenta,html:not(.js) .pista{display:none}
+.lado .pista{align-self:flex-start}
+@media (max-width:760px){
+ .cuerpo{grid-template-columns:1fr;grid-template-rows:minmax(0,.9fr) auto;gap:1rem}
+ .panel{min-height:0}
+ .prog__n{display:none}
+ .prog button{font-size:.6rem}
+ .lado{justify-content:flex-start}
+ .paso__d{max-width:none}
+ .lado .pista{display:none}
+ .js .escena{padding-bottom:6.4rem}
+ html:not(.js) body{padding-bottom:6.5rem}
+ html:not(.js) .panel{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){
+ .js .panel figure,.js .paso{transition:none}
+ .js .panel figure.on img{transform:scale(var(--s,1.04))}
+ .js .paso,.js .paso.antes{transform:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="track" id="track">
+<main class="escena" id="escena">
+  <header class="cab">
+    <div><span class="marca">Taller La Cadena · Medellín</span><h1 class="h1">Así trabajamos, <em>paso a paso</em></h1></div>
+    <span class="cuenta" aria-hidden="true">Paso <b id="cuenta">1</b> de 4</span>
+  </header>
+  <div class="cuerpo">
+    <div class="panel" aria-hidden="true">
+      <figure class="on" data-i="0"><img src="../_img/giro/000.webp" alt="" width="1600" height="900" style="--s:1.75" decoding="async"></figure>
+      <figure data-i="1"><img src="../_img/detalle-freno.webp" alt="" width="864" height="1152" style="--s:1.06" decoding="async"></figure>
+      <figure data-i="2"><img src="../_img/detalle-transmision.webp" alt="" width="1280" height="720" style="--s:1.08" decoding="async"></figure>
+      <figure data-i="3"><img src="../_img/detalle-rueda.webp" alt="" width="1152" height="864" style="--s:1.06" decoding="async"></figure>
+      <span class="panel__n" id="num">01</span>
+    </div>
+    <div class="lado">
+      <div class="pasos" aria-live="polite">
+        <article class="paso on" data-i="0"><span class="paso__k">Paso 01</span><h2 class="paso__t">Recibimos tu bici</h2><p class="paso__d">Escuchamos qué le pasa y la miramos completa antes de tocar nada.</p></article>
+        <article class="paso" data-i="1"><span class="paso__k">Paso 02</span><h2 class="paso__t">Diagnóstico</h2><p class="paso__d">Frenos, ruedas, dirección y transmisión: revisamos pieza por pieza.</p></article>
+        <article class="paso" data-i="2"><span class="paso__k">Paso 03</span><h2 class="paso__t">Ajuste fino</h2><p class="paso__d">Limpiamos, lubricamos y cambiamos solo lo que de verdad hace falta.</p></article>
+        <article class="paso" data-i="3"><span class="paso__k">Paso 04</span><h2 class="paso__t">Lista para rodar</h2><p class="paso__d">Prueba final y entrega, explicándote qué se hizo y por qué.</p></article>
+      </div>
+      <ol class="prog" aria-label="Progreso: pasos del servicio">
+        <li><button type="button" data-i="0" aria-current="step"><span class="prog__b"><i></i></span><span class="prog__n">Recibir</span></button></li>
+        <li><button type="button" data-i="1"><span class="prog__b"><i></i></span><span class="prog__n">Diagnóstico</span></button></li>
+        <li><button type="button" data-i="2"><span class="prog__b"><i></i></span><span class="prog__n">Ajuste</span></button></li>
+        <li><button type="button" data-i="3"><span class="prog__b"><i></i></span><span class="prog__n">Entrega</span></button></li>
+      </ol>
+      <p class="pista" id="pista" aria-hidden="true"><span class="pista__f pista__f--v">&darr;</span> Baja para ver el siguiente paso</p>
+    </div>
+  </div>
+</main>
+</div>
+
+<aside class="mw-rotulo"><b>Sección fija</b>Cuando un proceso o una explicación tiene pasos y quieres que el visitante los lea uno a uno sin perderse.<small>Scroll · /mw-seccion-fija</small></aside>
+
+<script>
+(function(){
+  var track=document.getElementById('track'),N=4,figs=[].slice.call(document.querySelectorAll('.panel figure')),pasos=[].slice.call(document.querySelectorAll('.paso')),
+      btns=[].slice.call(document.querySelectorAll('.prog button')),cuenta=document.getElementById('cuenta'),num=document.getElementById('num'),pista=document.getElementById('pista'),
+      red=matchMedia('(prefers-reduced-motion: reduce)'),actual=-1,ticking=false;
+  function rec(){return Math.max(1,track.offsetHeight-innerHeight)}
+  function ir(i){
+    if(i===actual) return; actual=i;
+    figs.forEach(function(f,k){f.classList.toggle('on',k===i)});
+    pasos.forEach(function(s,k){s.classList.toggle('on',k===i);s.classList.toggle('antes',k<i)});
+    btns.forEach(function(b,k){ if(k===i) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current') });
+    cuenta.textContent=i+1; num.textContent='0'+(i+1);
+  }
+  function alScroll(){
+    ticking=false;
+    var p=Math.min(.9999,Math.max(0,-track.getBoundingClientRect().top/rec()));
+    ir(Math.min(N-1,Math.floor(p*N)));
+    btns.forEach(function(b,k){ b.firstElementChild.firstElementChild.style.setProperty('--f',Math.min(1,Math.max(0,p*N-k)).toFixed(3)) });
+    if(p>.02) pista.classList.add('pista--off');
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.dataset.i,top=track.getBoundingClientRect().top+scrollY+((i+.5)/N)*rec();
+      scrollTo({top:top,behavior:red.matches?'auto':'smooth'});
+    });
+  });
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(alScroll)} },{passive:true});
+  addEventListener('resize',alScroll); alScroll();
+})();
+</script>
+</body>
+</html>

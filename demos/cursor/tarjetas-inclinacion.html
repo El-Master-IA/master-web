@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarjetas con inclinación · Trocha Viajes</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--fondo:#10141c;--tinta:#eef1f7;--suave:#a3adc2}
+body{background:radial-gradient(90% 70% at 50% 0%,#1a2233,var(--fondo) 70%);color:var(--tinta);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.escena{min-height:100vh;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,4vh,40px);padding:clamp(20px,4vw,56px) clamp(20px,4vw,56px) 130px}
+@media(min-width:860px){.escena{padding-bottom:56px}}
+.sobre{font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7fd1c0;margin:0 0 12px}
+h1{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:400;font-size:clamp(1.8rem,min(5.2vw,9vh),3.4rem);line-height:1.06;letter-spacing:-.02em;max-width:20ch;text-wrap:balance}
+.pista{color:var(--suave);font-size:13px;margin:10px 0 0}.pista .t{display:none}
+@media(hover:none),(pointer:coarse){.pista .m{display:none}.pista .t{display:inline}}
+.grid{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+.sc{perspective:900px}
+.card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(220px,42vh,380px);border-radius:20px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform var(--mw-title) var(--mw-arrive),box-shadow var(--mw-chip) var(--mw-arrive-gentle);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.08);will-change:transform}
+.card.activa{transition-duration:90ms,var(--mw-chip);box-shadow:0 30px 60px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.2)}
+.card:focus-within{box-shadow:0 0 0 3px #7fd1c0}
+.arte{position:absolute;inset:0;z-index:-2}
+.arte svg{width:100%;height:100%;display:block}
+.brillo{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity var(--mw-chip) var(--mw-arrive-gentle);overflow:hidden}
+.brillo::before{content:"";position:absolute;left:-50%;top:-50%;width:200%;height:200%;background:radial-gradient(circle at center,rgba(255,255,255,.34),rgba(255,255,255,0) 22%);transform:translate(var(--gx,0px),var(--gy,0px))}
+.card.activa .brillo{opacity:1}
+.info{padding:18px 18px 20px;background:linear-gradient(0deg,rgba(8,10,16,.92),rgba(8,10,16,.55) 65%,transparent);transform:translateZ(30px)}
+.info h2{margin:0 0 4px;font:700 clamp(18px,1.7vw,21px)/1.2 system-ui,sans-serif}
+.info p{margin:0 0 12px;color:#cfd6e6;font-size:14.5px;line-height:1.5}
+.ver{appearance:none;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.08);color:#fff;font:600 14px system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer;transition:background var(--mw-micro) var(--mw-arrive-gentle),color var(--mw-micro) var(--mw-arrive-gentle)}
+.ver:hover{background:#fff;color:#10141c}.ver:focus-visible{outline:3px solid #7fd1c0;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.card{transform:none!important}}
+</style>
+</head>
+<body>
+<main class="escena">
+  <header>
+    <p class="sobre">Trocha Viajes · salidas de fin de semana</p>
+    <h1>Tres rutas para salir de la ciudad este mes.</h1>
+    <p class="pista"><span class="m">Pasa el mouse sobre una tarjeta</span><span class="t">Mantén el dedo sobre una tarjeta</span></p>
+  </header>
+  <div class="grid">
+    <div class="sc"><article class="card">
+      <div class="arte" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf8a"/><stop offset=".55" stop-color="#f48a5e"/><stop offset="1" stop-color="#7a2f4f"/></linearGradient></defs><rect width="400" height="400" fill="url(#a)"/><circle cx="290" cy="130" r="46" fill="#fff4d6" opacity=".9"/><path d="M0 270l70-80 60 60 70-110 80 120 60-60 60 70v130H0z" fill="#3a2142" opacity=".85"/><path d="M0 320l90-60 70 40 80-70 80 70 80-40v140H0z" fill="#1e1230"/></svg></div>
+      <div class="brillo" aria-hidden="true"></div>
+      <div class="info"><h2>Eje Cafetero en chiva</h2><p>Fincas, cascadas y una noche en la montaña.</p><button class="ver" type="button">Ver itinerario</button></div>
+    </article></div>
+    <div class="sc"><article class="card">
+      <div class="arte" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe3e6"/><stop offset=".6" stop-color="#2d9fb8"/><stop offset="1" stop-color="#114e73"/></linearGradient></defs><rect width="400" height="400" fill="url(#b)"/><circle cx="110" cy="110" r="40" fill="#fff6c9"/><path d="M0 250q50-30 100 0t100 0 100 0 100 0v150H0z" fill="#1c7aa0" opacity=".8"/><path d="M0 290q50-30 100 0t100 0 100 0 100 0v110H0z" fill="#12597f"/><path d="M0 335q50-24 100 0t100 0 100 0 100 0v65H0z" fill="#0b3f5f"/></svg></div>
+      <div class="brillo" aria-hidden="true"></div>
+      <div class="info"><h2>Caribe sin afán</h2><p>Playa tranquila, pueblo de pescadores y atardeceres largos.</p><button class="ver" type="button">Ver itinerario</button></div>
+    </article></div>
+    <div class="sc"><article class="card">
+      <div class="arte" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0b2b"/><stop offset=".7" stop-color="#3a2a6d"/><stop offset="1" stop-color="#b4573f"/></linearGradient></defs><rect width="400" height="400" fill="url(#c)"/><g fill="#fff"><circle cx="60" cy="50" r="2"/><circle cx="140" cy="90" r="1.5"/><circle cx="230" cy="40" r="2.2"/><circle cx="320" cy="85" r="1.6"/><circle cx="360" cy="30" r="1.8"/><circle cx="190" cy="150" r="1.4"/><circle cx="90" cy="160" r="1.8"/><circle cx="300" cy="170" r="1.5"/></g><path d="M0 300c40-20 70-10 110-30s60-10 100-30 80 0 100 20 60 0 90-10v150H0z" fill="#7d3b2c"/><path d="M0 340c60-25 120-10 180-25s140 10 220-10v95H0z" fill="#4a2018"/></svg></div>
+      <div class="brillo" aria-hidden="true"></div>
+      <div class="info"><h2>Tatacoa de noche</h2><p>Desierto, cielo despejado y telescopio para mirar las estrellas.</p><button class="ver" type="button">Ver itinerario</button></div>
+    </article></div>
+  </div>
+</main>
+<aside class="mw-rotulo"><b>Tarjetas con inclinación</b>Para tarjetas de producto, rutas o planes: se inclinan hacia el cursor y reflejan la luz.<small>Cursor · /mw-tarjetas-inclinacion</small></aside>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)'),MAX=9;
+  document.querySelectorAll('.card').forEach(function(c){
+    function mover(e){
+      if(reduce.matches)return;
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));
+      c.style.setProperty('--ry',((x-.5)*2*MAX).toFixed(2)+'deg');
+      c.style.setProperty('--rx',((.5-y)*2*MAX).toFixed(2)+'deg');
+      c.style.setProperty('--gx',((x-.5)*r.width).toFixed(1)+'px');
+      c.style.setProperty('--gy',((y-.5)*r.height).toFixed(1)+'px');
+    }
+    function entrar(e){c.classList.add('activa');mover(e)}
+    function salir(){c.classList.remove('activa');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}
+    c.addEventListener('pointerenter',entrar);
+    c.addEventListener('pointermove',mover);
+    c.addEventListener('pointerleave',salir);
+    c.addEventListener('pointercancel',salir);
+    c.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')entrar(e)});
+    c.addEventListener('pointerup',function(e){if(e.pointerType!=='mouse')salir()});
+  });
+})();
+</script>
+</body>
+</html>

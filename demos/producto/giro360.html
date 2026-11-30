@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giro 360 · Taller La Cadena</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<link rel="stylesheet" href="../_comun/giro360.css">
+<style>
+:root{--fondo:#111214;--sup:#1a1b1e;--elev:#232428;--texto:#edebe6;--apoyo:#a3a5aa;--acento:#ff5a1f;--filete:rgba(237,235,230,.16);
+--titular:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+--ficha:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--margen:clamp(1rem,4vw,3rem)}
+html{background:var(--fondo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font-size:1rem;line-height:1.55}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:.6em;font:600 .72rem/1 var(--ficha);letter-spacing:.16em;text-transform:uppercase;color:var(--apoyo)}
+.marca::before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--acento)}
+.h1{font:700 clamp(1.7rem,4.4vw,3rem)/1.02 var(--titular);letter-spacing:-.01em;text-transform:uppercase}
+.h1 em{font-style:normal;color:var(--acento)}
+.sub{color:var(--apoyo);font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch}
+.pista{display:inline-flex;align-items:center;gap:.7em;font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);
+ background:rgba(17,18,20,.74);border:1px solid var(--filete);border-radius:99px;padding:.7em 1.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:opacity .4s var(--mw-arrive-gentle),transform .4s var(--mw-arrive);pointer-events:none;white-space:nowrap}
+.pista--off{opacity:0;transform:translateY(6px)}
+.pista__f{display:inline-block;color:var(--acento);animation:vaiven 1.3s var(--mw-move) infinite alternate}
+.pista__f--v{animation-name:vaiven-v}
+@keyframes vaiven{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes vaiven-v{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pista__f{animation:none}}
+body{min-height:100svh}
+.escena{position:relative;height:100svh;min-height:480px;overflow:hidden;isolation:isolate}
+.visor{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 64%,#27282c 0%,#16171a 58%,#0e0f10 100%)}
+.mw-giro__poster{transform:translateY(calc(var(--dy,0)*100%)) scale(var(--z,1.4));transform-origin:50% 50%}
+.ficha{position:absolute;left:var(--margen);top:clamp(1rem,5vh,2.2rem);z-index:3;max-width:min(24rem,60%);display:grid;gap:.9rem;pointer-events:none}
+.cap{position:absolute;right:var(--margen);bottom:clamp(1rem,5vh,2.4rem);z-index:3;width:min(19rem,calc(100% - 2*var(--margen)));
+ background:rgba(17,18,20,.8);border:1px solid var(--filete);border-left:2px solid var(--acento);padding:.85rem 1rem;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);pointer-events:none}
+.cap__n{display:block;font:600 .74rem/1.2 var(--ficha);letter-spacing:.14em;text-transform:uppercase;margin-bottom:.3rem}
+.cap__t{display:block;font-size:.95rem;line-height:1.4;color:var(--apoyo)}
+.cap--cambia .cap__n,.cap--cambia .cap__t{animation:entra .45s var(--mw-arrive) both}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.visor .pista{position:absolute;left:50%;translate:-50% 0;bottom:clamp(1rem,5vh,2.4rem);z-index:4}
+
+/* puntos sobre las piezas */
+.punto{width:2.75rem;height:2.75rem;padding:0;margin:0;border:0;background:none;cursor:pointer;z-index:3;-webkit-tap-highlight-color:transparent}
+.punto__anillo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:14px;height:14px;border:2px solid var(--texto);border-radius:50%;background:rgba(17,18,20,.5);transition:transform .4s var(--mw-arrive)}
+.punto__anillo::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(237,235,230,.6);animation:pulso 2.2s var(--mw-arrive-soft) infinite}
+.punto__anillo::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--acento);opacity:0;transform:scale(.6);transition:opacity .36s var(--mw-arrive-gentle),transform .36s var(--mw-arrive)}
+@keyframes pulso{from{transform:scale(.7);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.punto[aria-pressed="true"] .punto__anillo{border-color:var(--acento);transform:scale(1.4)}
+.punto[aria-pressed="true"] .punto__anillo::before{animation:none;opacity:0}
+.punto[aria-pressed="true"] .punto__anillo::after{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.punto:hover .punto__anillo{transform:scale(1.6)}}
+.punto:focus-visible{outline:none}
+.punto:focus-visible .punto__anillo{outline:2px solid var(--texto);outline-offset:3px}
+.punto__etiqueta{position:absolute;top:50%;left:calc(50% + 1.5rem);translate:0 -50%;width:max-content;padding:.35rem .7rem;pointer-events:none;
+ font:600 .72rem/1.2 var(--ficha);letter-spacing:.12em;text-transform:uppercase;background:rgba(17,18,20,.9);border:1px solid var(--filete);border-left:2px solid var(--acento);
+ opacity:0;transform:translateX(-6px);transition:opacity .16s var(--mw-arrive-gentle),transform .36s var(--mw-arrive)}
+.punto--izq .punto__etiqueta{left:auto;right:calc(50% + 1.5rem);border-left:1px solid var(--filete);border-right:2px solid var(--acento);transform:translateX(6px)}
+@media (hover:hover) and (pointer:fine){.punto:hover .punto__etiqueta{opacity:1;transform:none}}
+.punto:focus-visible .punto__etiqueta,.punto[aria-pressed="true"] .punto__etiqueta{opacity:1;transform:none}
+.mw-giro:not(.mw-giro--js) .mw-giro__punto{display:none}
+
+@media (max-width:700px){
+ body{padding-bottom:7rem}
+ .escena{height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible}
+ .ficha{position:static;order:1;max-width:none;padding:1.25rem var(--margen) 1rem}
+ .visor{position:relative;inset:auto;order:2;width:100%;aspect-ratio:4/3}
+ .cap{position:static;order:3;width:auto;margin:1rem var(--margen) 0}
+ .punto__etiqueta{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .punto__anillo::before{animation:none;opacity:0}
+ .cap--cambia .cap__n,.cap--cambia .cap__t{animation:none}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="escena" aria-label="Bicicleta en 360 grados">
+  <div class="mw-giro visor" data-cuadros="../_img/giro/" data-total="72" data-ext="webp" data-intro="true" data-reposo="true" data-zoom="1.45" data-x="0" data-y="-0.04"
+       tabindex="0" role="group" aria-label="Bicicleta de carretera negra. Arrástrala o usa las flechas del teclado para girarla; toca un punto para ver qué revisamos en esa pieza.">
+    <img class="mw-giro__poster" src="../_img/giro/000.webp" alt="Bicicleta de carretera negra vista de perfil" width="1600" height="900" fetchpriority="high" decoding="async">
+    <canvas class="mw-giro__lienzo"></canvas>
+
+    <button type="button" class="mw-giro__punto punto punto--izq" data-en="0-4,67-71" data-ix="0.345" data-iy="0.650" aria-pressed="false"
+      data-n="Cambios" data-t="Ajustamos desviador y cassette para que cada cambio entre fino y sin saltos.">
+      <span class="punto__anillo" aria-hidden="true"></span><span class="punto__etiqueta">Cambios</span></button>
+    <button type="button" class="mw-giro__punto punto punto--izq" data-en="0-4,67-71" data-ix="0.460" data-iy="0.670" aria-pressed="false"
+      data-n="Transmisión" data-t="Limpieza profunda, lubricación y revisión del desgaste de cadena, plato y bielas.">
+      <span class="punto__anillo" aria-hidden="true"></span><span class="punto__etiqueta">Transmisión</span></button>
+    <button type="button" class="mw-giro__punto punto" data-en="0-4,67-71" data-ix="0.640" data-iy="0.655" aria-pressed="false"
+      data-n="Frenos de disco" data-t="Pastillas, disco alineado y purga del circuito para una frenada pareja.">
+      <span class="punto__anillo" aria-hidden="true"></span><span class="punto__etiqueta">Frenos</span></button>
+    <button type="button" class="mw-giro__punto punto" data-en="0-4,67-71" data-ix="0.716" data-iy="0.736" aria-pressed="false"
+      data-n="Rueda" data-t="Centrado del rin, tensión de radios y estado de la llanta.">
+      <span class="punto__anillo" aria-hidden="true"></span><span class="punto__etiqueta">Rueda</span></button>
+    <button type="button" class="mw-giro__punto punto" data-en="0-4,67-71" data-ix="0.630" data-iy="0.370" aria-pressed="false"
+      data-n="Dirección" data-t="Juego de dirección sin holguras y manubrio apretado al torque correcto.">
+      <span class="punto__anillo" aria-hidden="true"></span><span class="punto__etiqueta">Dirección</span></button>
+
+    <p class="pista" id="pista" aria-hidden="true"><span class="pista__f">&larr;</span> Arrastra para girar <span class="pista__f">&rarr;</span></p>
+  </div>
+
+  <div class="ficha">
+    <span class="marca">Taller La Cadena · Medellín</span>
+    <h1 class="h1">Gírala. <em>Toca</em> una pieza.</h1>
+    <p class="sub">Una bici de ejemplo, vista desde todos los ángulos. Cada punto es algo que revisamos.</p>
+  </div>
+  <div class="cap" role="status" aria-live="polite" id="cap">
+    <span class="cap__n" id="capN">Toca un punto</span>
+    <span class="cap__t" id="capT">Gira la bici: los puntos aparecen de perfil.</span>
+  </div>
+</section>
+</main>
+
+<aside class="mw-rotulo"><b>Giro 360</b>Cuando el cliente debe ver tu producto desde todos los lados y tocar sus piezas.<small>Producto · /mw-giro360</small></aside>
+
+<script>
+(function(){
+  var c=document.querySelector('.mw-giro');
+  function ajustar(){
+    var r=c.getBoundingClientRect(),W=r.width,H=r.height; if(!W||!H) return;
+    var k=Math.max(W/1600,H/900),f=.5*1600*k/W,z=Math.min(1.9,Math.max(1,.72/f)),dy=-(.06*900*k*z)/H-.02;
+    c.dataset.zoom=z.toFixed(2); c.dataset.y=dy.toFixed(3);
+    c.style.setProperty('--z',z.toFixed(2)); c.style.setProperty('--dy',dy.toFixed(3));
+  }
+  ajustar(); addEventListener('resize',ajustar);
+})();
+</script>
+<script src="../_comun/giro360.js"></script>
+<script>
+(function(){
+  var c=document.querySelector('.mw-giro'),pista=document.getElementById('pista'),cap=document.getElementById('cap'),
+      n=document.getElementById('capN'),t=document.getElementById('capT'),botones=[].slice.call(c.querySelectorAll('.punto'));
+  function quitarPista(){pista.classList.add('pista--off')}
+  c.addEventListener('pointerdown',quitarPista); c.addEventListener('keydown',quitarPista);
+  c.addEventListener('click',function(e){
+    var b=e.target.closest('.punto'); if(!b) return;
+    var activo=b.getAttribute('aria-pressed')!=='true';
+    botones.forEach(function(x){x.setAttribute('aria-pressed','false')});
+    if(activo){b.setAttribute('aria-pressed','true');n.textContent=b.dataset.n;t.textContent=b.dataset.t}
+    else{n.textContent='Toca un punto';t.textContent='Gira la bici: los puntos aparecen de perfil.'}
+    cap.classList.remove('cap--cambia'); void cap.offsetWidth; cap.classList.add('cap--cambia'); quitarPista();
+  });
+})();
+</script>
+</body>
+</html>

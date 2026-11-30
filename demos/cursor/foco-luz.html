@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foco de luz · Búho Cowork</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--noche:#07080c;--tinta:#e9ecf5;--suave:#a0a7ba;--luz:#8ab4ff;--luz2:#c79bff}
+body{background:var(--noche);color:var(--tinta);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.escena{min-height:100vh;max-width:1180px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.5vh,36px);padding:clamp(20px,4vw,56px) clamp(20px,4vw,56px) 130px}
+@media(min-width:860px){.escena{padding-bottom:56px}}
+.sobre{font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--luz);margin:0 0 12px}
+h1{margin:0;font-family:"Segoe UI Variable Display","Avenir Next",system-ui,sans-serif;font-weight:700;font-size:clamp(1.8rem,min(5vw,8.5vh),3.2rem);line-height:1.08;letter-spacing:-.03em;max-width:22ch;text-wrap:balance}
+.pista{color:var(--suave);font-size:13px;margin:10px 0 0}.pista .t{display:none}
+@media(hover:none),(pointer:coarse){.pista .m{display:none}.pista .t{display:inline}}
+.sala{position:relative;border-radius:22px;overflow:hidden;background:#0b0d13;isolation:isolate;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.rej{display:grid;grid-template-columns:1fr 1fr;position:relative}
+@media(min-width:620px){.rej{grid-template-columns:repeat(3,1fr)}}
+.cel{padding:clamp(14px,2.4vw,28px);min-height:clamp(96px,17vh,150px);border-right:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)}
+.cel .n{font:600 12px ui-monospace,Consolas,monospace;color:#7d869c;letter-spacing:.1em}
+.cel h2{margin:8px 0 4px;font:650 clamp(17px,1.6vw,20px)/1.2 system-ui,sans-serif;color:#cfd4e2}
+.cel p{margin:0;color:#8e96ab;font-size:14px;line-height:1.5;max-width:30ch}
+.luz{position:absolute;inset:0;z-index:2;pointer-events:none;clip-path:circle(0px at 50% 50%)}
+.luz .cel{border-color:transparent;background:rgba(138,180,255,.06);box-shadow:inset 0 0 0 1px rgba(160,190,255,.14)}
+.luz .cel .n{color:var(--luz)}.luz .cel h2{color:#fff}.luz .cel p{color:#d5dbec}
+.brillo{position:absolute;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(138,180,255,.2),rgba(199,155,255,.08) 40%,transparent 68%);transform:translate3d(-999px,-999px,0)}
+.sala:focus-within .cel{outline:none}
+@media(prefers-reduced-motion:reduce){.brillo{display:none}}
+</style>
+</head>
+<body>
+<main class="escena">
+  <header>
+    <p class="sobre">Búho Cowork · abierto hasta tarde</p>
+    <h1>Un sitio para trabajar cuando el resto de la ciudad ya se fue.</h1>
+    <p class="pista"><span class="m">Mueve el cursor sobre la sala</span><span class="t">Desliza el dedo sobre la sala</span></p>
+  </header>
+  <section class="sala" id="sala" aria-label="Espacios de Búho Cowork">
+    <div class="rej" id="base">
+      <div class="cel"><span class="n">01</span><h2>Escritorio fijo</h2><p>Tu puesto, tu lámpara y un casillero con llave.</p></div>
+      <div class="cel"><span class="n">02</span><h2>Mesa compartida</h2><p>Para días sueltos, con enchufe y buena silla.</p></div>
+      <div class="cel"><span class="n">03</span><h2>Sala de reuniones</h2><p>Pantalla, tablero y puerta que cierra de verdad.</p></div>
+      <div class="cel"><span class="n">04</span><h2>Cabina de llamadas</h2><p>Silencio para esa videollamada que no puede fallar.</p></div>
+      <div class="cel"><span class="n">05</span><h2>Terraza</h2><p>Aire libre para pensar entre una tarea y otra.</p></div>
+      <div class="cel"><span class="n">06</span><h2>Cafetera abierta</h2><p>Café de la casa a cualquier hora de la noche.</p></div>
+    </div>
+    <div class="brillo" id="brillo" aria-hidden="true"></div>
+    <div class="luz" id="luz" aria-hidden="true"></div>
+  </section>
+</main>
+<aside class="mw-rotulo"><b>Foco de luz</b>Para secciones oscuras con varios servicios: un foco sigue al cursor y revela los bordes y el texto.<small>Cursor · /mw-foco-luz</small></aside>
+<script>
+(function(){
+  var sala=document.getElementById('sala'),luz=document.getElementById('luz'),br=document.getElementById('brillo'),base=document.getElementById('base');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,R=150;
+  var cl=base.cloneNode(true);cl.removeAttribute('id');cl.setAttribute('aria-hidden','true');luz.appendChild(cl);
+  var cx=null,cy=null,tx=0,ty=0,interactuado=false,raf;
+  function pinta(){
+    luz.style.clipPath='circle('+R+'px at '+cx.toFixed(1)+'px '+cy.toFixed(1)+'px)';
+    br.style.transform='translate3d('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px,0)';
+  }
+  function punto(e){var r=sala.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  function ir(e){var p=punto(e);interactuado=true;tx=p[0];ty=p[1];if(cx===null){cx=tx;cy=ty}}
+  sala.addEventListener('pointermove',ir);sala.addEventListener('pointerdown',ir);
+  function bucle(t){
+    var r=sala.getBoundingClientRect();
+    if(!interactuado){ // vaga sola hasta que alguien la toque, para que se entienda de un vistazo
+      tx=r.width*(.5+.32*Math.sin(t/2600));ty=r.height*(.5+.28*Math.sin(t/1900+1));
+    }
+    if(cx===null){cx=tx;cy=ty}
+    cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;pinta();
+    raf=requestAnimationFrame(bucle);
+  }
+  if(reduce){var r0=sala.getBoundingClientRect();cx=r0.width*.5;cy=r0.height*.5;luz.style.clipPath='circle('+R+'px at 50% 50%)';}
+  else raf=requestAnimationFrame(bucle);
+  document.addEventListener('visibilitychange',function(){if(reduce)return;if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(bucle)});
+})();
+</script>
+</body>
+</html>

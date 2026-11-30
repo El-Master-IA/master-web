@@ -7,7 +7,7 @@ SKILL = RAIZ / ".claude" / "skills" / "master-web"
 S = SKILL / "scripts"
 sys.path.insert(0, str(S))
 
-import audita_web, estado, arma_equipo, piezas, onboarding  # noqa: E402
+import audita_web, estado, arma_equipo, piezas, onboarding, genera_comandos  # noqa: E402
 
 
 def correr(*args, cwd=None):
@@ -172,3 +172,19 @@ class NextExportado(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Catalogo(unittest.TestCase):
+    def test_catalogo_valido_y_completo(self):
+        datos = genera_comandos.cargar()
+        self.assertGreaterEqual(len(datos["piezas"]), 40)
+        familias = {p["familia"] for p in datos["piezas"]}
+        self.assertEqual(familias, {f["id"] for f in datos["familias"]})
+        self.assertEqual(len({p["comando"] for p in datos["piezas"]}), len(datos["piezas"]))
+
+    def test_cada_pieza_tiene_demo(self):
+        self.assertEqual(genera_comandos.demos_faltantes(genera_comandos.cargar()), [])
+
+    def test_generados_al_dia(self):
+        r = correr(S / "genera_comandos.py", "--revisar", cwd=RAIZ)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

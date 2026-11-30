@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panadería El Horno Quieto · Artesanal</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--papel:#efe3cb;--tinta:#3a2416;--masa:#b5651d;--sello:#a8321f;--harina:#fbf5e6;
+  --car:"Cooper Black","Rockwell Extra Bold",Rockwell,"Iowan Old Style",Georgia,serif}
+html,body{background:var(--papel);color:var(--tinta);overflow-x:clip}
+body{font-family:"Iowan Old Style",Georgia,serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:clamp(16px,3vw,48px);
+  padding:clamp(24px,5svh,56px) clamp(20px,5vw,72px) clamp(70px,9svh,96px);overflow:hidden;isolation:isolate;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .55 0'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='.55'/></svg>"),
+    radial-gradient(80% 70% at 30% 30%,#f6ecd6,#e6d6b6)}
+.hero::before{content:"";position:absolute;inset:14px;border:2px solid var(--tinta);opacity:.55;pointer-events:none;border-radius:4px;z-index:-1}
+.hero::after{content:"";position:absolute;inset:20px;border:1px dashed var(--tinta);opacity:.35;pointer-events:none;border-radius:2px;z-index:-1}
+.nom{font:700 13px/1 var(--car);letter-spacing:.2em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:clamp(14px,4svh,34px)}
+.nom::after{content:"";height:2px;width:56px;background:var(--tinta);opacity:.6}
+h1{margin:0;font:900 clamp(40px,6.6vw,92px)/.95 var(--car);letter-spacing:-.01em;text-shadow:2px 2px 0 rgba(255,250,235,.7)}
+h1 em{font-style:italic;color:var(--masa)}
+.p{margin:clamp(14px,3svh,26px) 0 0;max-width:30em;font-size:clamp(15px,1.5vw,19px);line-height:1.55}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:clamp(18px,4svh,32px);align-items:center}
+.btn{display:inline-block;padding:14px 24px;background:var(--tinta);color:var(--harina);text-decoration:none;font:700 14px/1 var(--car);letter-spacing:.06em;border-radius:3px;
+  box-shadow:4px 4px 0 var(--masa);transition:transform var(--mw-chip) var(--mw-arrive)}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:focus-visible{outline:3px solid var(--sello);outline-offset:4px}
+.nota{font:italic 14px/1.3 Georgia,serif;color:#6b4a33}
+.escena{position:relative;aspect-ratio:1;width:min(100%,62svh,560px);justify-self:center}
+.escena svg{width:100%;height:100%;overflow:visible}
+.sello{position:absolute;right:-2%;top:-2%;width:34%;rotate:-14deg;animation:sella .7s var(--mw-overshoot) .55s both;transform-origin:center}
+.sello svg{width:100%;mix-blend-mode:multiply}
+.franja{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:clamp(12px,3vw,36px);padding:14px 20px 26px;flex-wrap:wrap;
+  font:700 12px/1 var(--car);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta)}
+.franja span::before{content:"✶ ";color:var(--masa)}
+@keyframes sella{from{opacity:0;transform:scale(1.7) rotate(8deg)}to{opacity:1;transform:none}}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;align-content:start;padding-bottom:120px}
+  .escena{width:min(62vw,34svh);order:-1;margin-top:0}
+  .nom{margin-bottom:10px}
+  .franja{font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){.sello{animation:none}}
+</style>
+</head>
+<body>
+<main class="hero">
+  <div>
+    <div class="nom">El Horno Quieto</div>
+    <h1><span class="mw-mascara"><span>Pan de masa</span></span><span class="mw-mascara" style="--mw-i:1"><span>madre, <em>de</em></span></span><span class="mw-mascara" style="--mw-i:2"><span><em>madrugada.</em></span></span></h1>
+    <p class="p">Amasamos a mano, fermentamos con paciencia y horneamos en horno de leña. Cuando se acaba la tanda, se acaba el pan.</p>
+    <div class="acts"><a class="btn mw-press" href="#pedido">Encargar para mañana</a><span class="nota">Recoges en el mostrador, aún tibio.</span></div>
+  </div>
+  <div class="escena">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Ilustración de una hogaza de masa madre con cortes, espigas de trigo y harina">
+      <defs>
+        <radialGradient id="co" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e3a653"/><stop offset=".65" stop-color="#b8681f"/><stop offset="1" stop-color="#7d3d10"/></radialGradient>
+        <filter id="r" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7"/></filter>
+        <filter id="b"><feGaussianBlur stdDeviation="9"/></filter>
+        <filter id="h"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 0 0 2.4 -1.2"/></filter>
+        <clipPath id="cp"><circle cx="200" cy="205" r="138"/></clipPath>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="#fbf5e6" opacity=".7" filter="url(#r)"/>
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#3a2416" stroke-width="2" stroke-dasharray="3 7" opacity=".5"/>
+      <ellipse cx="208" cy="232" rx="142" ry="126" fill="#3a2416" opacity=".28" filter="url(#b)"/>
+      <g filter="url(#r)">
+        <circle cx="200" cy="205" r="138" fill="url(#co)"/>
+        <circle cx="200" cy="205" r="138" fill="none" stroke="#6e3510" stroke-width="5" opacity=".5"/>
+      </g>
+      <g clip-path="url(#cp)">
+        <rect x="60" y="60" width="280" height="290" filter="url(#h)" opacity=".7"/>
+        <g fill="none" stroke="#f6dfae" stroke-width="13" stroke-linecap="round" opacity=".95">
+          <path d="M138 168C172 150 200 148 232 160"/><path d="M128 208C170 188 206 186 252 200"/><path d="M142 248C178 232 208 232 246 244"/>
+        </g>
+        <g fill="none" stroke="#8a4513" stroke-width="3" stroke-linecap="round" opacity=".55">
+          <path d="M138 176C172 158 200 156 232 168"/><path d="M128 216C170 196 206 194 252 208"/><path d="M142 256C178 240 208 240 246 252"/>
+        </g>
+      </g>
+      <g fill="none" stroke="#7a5a1a" stroke-width="3" stroke-linecap="round">
+        <path d="M44 330C58 270 66 230 92 170"/><path d="M356 330C346 280 336 240 314 190"/>
+      </g>
+      <g fill="#d6a83a" stroke="#7a5a1a" stroke-width="1.5">
+        <ellipse cx="86" cy="186" rx="8" ry="15" transform="rotate(-28 86 186)"/><ellipse cx="74" cy="208" rx="8" ry="15" transform="rotate(-22 74 208)"/><ellipse cx="66" cy="232" rx="8" ry="15" transform="rotate(-16 66 232)"/>
+        <ellipse cx="100" cy="170" rx="8" ry="15" transform="rotate(-34 100 170) translate(-2 -6)"/><ellipse cx="316" cy="206" rx="8" ry="15" transform="rotate(26 316 206)"/><ellipse cx="326" cy="230" rx="8" ry="15" transform="rotate(20 326 230)"/><ellipse cx="334" cy="254" rx="8" ry="15" transform="rotate(14 334 254)"/>
+      </g>
+      <g fill="#fffaf0" opacity=".85"><circle cx="150" cy="120" r="2"/><circle cx="248" cy="104" r="1.6"/><circle cx="300" cy="300" r="2"/><circle cx="110" cy="316" r="1.8"/><circle cx="260" cy="338" r="1.5"/><circle cx="332" cy="140" r="1.6"/></g>
+    </svg>
+    <div class="sello" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="c" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1 -144 0"/></defs>
+        <circle cx="100" cy="100" r="94" fill="none" stroke="#a8321f" stroke-width="5"/><circle cx="100" cy="100" r="52" fill="none" stroke="#a8321f" stroke-width="2.5"/>
+        <text font-family="Georgia,serif" font-weight="700" font-size="14" fill="#a8321f"><textPath href="#c" textLength="440" lengthAdjust="spacing">HECHO A MANO · MASA MADRE · HORNO DE LEÑA ·</textPath></text>
+        <text x="100" y="112" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="34" fill="#a8321f">Pan</text></svg>
+    </div>
+  </div>
+  <div class="franja"><span>Hogazas</span><span>Pan de bono</span><span>Roscones</span><span>Por encargo</span></div>
+</main>
+<aside class="mw-rotulo"><b>Artesanal</b>Cuando lo hecho a mano es la razón de compra: panaderías, cafés de especialidad, cerámica, cervecerías.<small>Estilo · /mw-estilo artesanal</small></aside>
+<script src="../_comun/revela.js"></script>
+</body>
+</html>

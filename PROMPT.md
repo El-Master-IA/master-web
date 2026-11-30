@@ -107,8 +107,8 @@ Haz el hero con 3 capas (fondo, medio, frente) generadas por separado con fondo 
 El titular del hero entra con la máscara (.mw-mascara) y la palabra "<palabra>" se subraya sola (.mw-marca). Nada más se mueve en el hero.
 ```
 
-**Más efectos** (contador de cifras reales, cinta de servicios, transición entre páginas, botones magnéticos):
-están con su prompt en `.claude/skills/master-web/references/estilos.md`.
+**Más efectos:** son 43 piezas en total. Con el mod instalado escribe `/mw-catalogo` para verlas en un panel, o
+`/mw-efecto <nombre>` y `/mw-<nombre>` para usarlas directo. Todas tienen su demo viva en `demos/index.html`.
 
 ## 8 · Publicar en producción (solo cuando el dueño aprueba)
 

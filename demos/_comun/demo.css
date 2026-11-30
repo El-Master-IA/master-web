@@ -1,0 +1,20 @@
+/* demos/_comun/demo.css — base de toda demo del catálogo Master Web.
+   Cada demo es una página real y autónoma. El rótulo explica qué es; con ?embed=1 se oculta (la presentación pone su propio pie). */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.mw-rotulo{position:fixed;left:16px;bottom:16px;z-index:9999;max-width:min(360px,calc(100vw - 32px));
+  background:rgba(12,12,14,.86);color:#f4f4f5;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;font:13px/1.4 system-ui,sans-serif}
+.mw-rotulo b{display:block;font-size:14px;margin-bottom:2px}
+.mw-rotulo small{display:block;opacity:.72;margin-top:4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.mw-rotulo a{color:inherit}
+html.mw-embed .mw-rotulo{display:none}
+
+/* El rótulo no debe tapar la demo: se pliega a una píldora con el nombre y se abre al tocarlo. */
+.mw-rotulo{cursor:pointer;transition:opacity .2s}
+.mw-rotulo.mw-plegado{padding:8px 12px;border-radius:999px}
+.mw-rotulo.mw-plegado > :not(b){display:none}
+.mw-rotulo.mw-plegado b{margin:0;font-size:12px}
+.mw-rotulo.mw-plegado b::after{content:"  ⓘ";opacity:.6}

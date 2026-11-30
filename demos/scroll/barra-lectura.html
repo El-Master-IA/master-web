@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barra de lectura · Taller La Cadena</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--fondo:#111214;--sup:#1a1b1e;--elev:#232428;--texto:#edebe6;--apoyo:#a3a5aa;--acento:#ff5a1f;--filete:rgba(237,235,230,.16);
+--titular:"Bahnschrift","DIN Alternate","Franklin Gothic Medium","Arial Narrow","Helvetica Neue",system-ui,sans-serif;
+--ficha:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Liberation Mono",monospace;--margen:clamp(1rem,4vw,3rem)}
+html{background:var(--fondo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--texto);font-size:1rem;line-height:1.55}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{display:inline-flex;align-items:center;gap:.6em;font:600 .72rem/1 var(--ficha);letter-spacing:.16em;text-transform:uppercase;color:var(--apoyo)}
+.marca::before{content:"";width:.62em;height:.62em;border-radius:50%;background:var(--acento)}
+.h1{font:700 clamp(1.7rem,4.4vw,3rem)/1.02 var(--titular);letter-spacing:-.01em;text-transform:uppercase}
+.h1 em{font-style:normal;color:var(--acento)}
+.sub{color:var(--apoyo);font-size:clamp(.9rem,1.5vw,1.05rem);max-width:34ch}
+.pista{display:inline-flex;align-items:center;gap:.7em;font:600 .7rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--texto);
+ background:rgba(17,18,20,.74);border:1px solid var(--filete);border-radius:99px;padding:.7em 1.1em;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+ transition:opacity .4s var(--mw-arrive-gentle),transform .4s var(--mw-arrive);pointer-events:none;white-space:nowrap}
+.pista--off{opacity:0;transform:translateY(6px)}
+.pista__f{display:inline-block;color:var(--acento);animation:vaiven 1.3s var(--mw-move) infinite alternate}
+.pista__f--v{animation-name:vaiven-v}
+@keyframes vaiven{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@keyframes vaiven-v{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.pista__f{animation:none}}
+:root{--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+/* barra de progreso: scroll-timeline nativo; sin soporte (o con movimiento reducido) la mueve el JS */
+.lectura{position:fixed;left:0;right:0;top:0;z-index:50;height:4px;background:rgba(237,235,230,.22);pointer-events:none}
+.lectura i{position:absolute;inset:0;background:var(--acento);transform-origin:0 50%;transform:scaleX(var(--lectura,0))}
+@supports (animation-timeline:scroll()){
+ @media (prefers-reduced-motion:no-preference){
+  .lectura i{transform:scaleX(0);animation:avanza linear both;animation-timeline:scroll(root block)}
+  @keyframes avanza{to{transform:scaleX(1)}}
+ }
+}
+.mini{position:fixed;top:4px;left:0;right:0;z-index:40;display:flex;justify-content:space-between;gap:1rem;padding:.7rem var(--margen);
+ background:linear-gradient(rgba(17,18,20,.94),rgba(17,18,20,.7));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--filete);
+ font:600 .68rem/1 var(--ficha);letter-spacing:.14em;text-transform:uppercase;color:var(--apoyo)}
+.mini b{color:var(--texto);font-weight:600;font-variant-numeric:tabular-nums}
+.art{max-width:41rem;margin:0 auto;padding:5.2rem var(--margen) 8rem}
+.art__cab{display:grid;gap:1rem;margin-bottom:2.2rem}
+.art__cab .h1{font-size:clamp(2rem,6vw,3.4rem)}
+.art__meta{font:600 .7rem/1.4 var(--ficha);letter-spacing:.12em;text-transform:uppercase;color:var(--apoyo)}
+.art p{font:400 1.1875rem/1.72 var(--serif);color:#d9d6cf;margin-bottom:1.4rem;hyphens:manual}
+.art__lead{font-size:1.35rem!important;line-height:1.55!important;color:var(--texto)!important}
+.art h2{font:700 1.5rem/1.1 var(--titular);text-transform:uppercase;letter-spacing:.005em;margin:2.6rem 0 1rem}
+.art h2::before{content:"";display:block;width:2.2rem;height:3px;background:var(--acento);margin-bottom:.9rem}
+.art figure{margin:2.4rem calc(-1*var(--margen))}
+.art figure img{width:100%;height:auto;border-radius:4px}
+.art figcaption{font:600 .68rem/1.4 var(--ficha);letter-spacing:.1em;text-transform:uppercase;color:var(--apoyo);padding:.7rem var(--margen) 0}
+.art blockquote{margin:2rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--acento);font:italic 400 1.4rem/1.45 var(--serif);color:var(--texto)}
+.art ul{margin:0 0 1.4rem;padding-left:1.2rem;font:400 1.1875rem/1.7 var(--serif);color:#d9d6cf}
+.art li::marker{color:var(--acento)}
+.fin{display:grid;gap:.4rem;padding-top:1.6rem;border-top:1px solid var(--filete);font:600 .72rem/1.4 var(--ficha);letter-spacing:.12em;text-transform:uppercase;color:var(--apoyo)}
+@media (max-width:700px){.art{padding-top:4.8rem}.art p{font-size:1.0625rem}.art__lead{font-size:1.2rem!important}body{padding-bottom:6rem}}
+</style>
+</head>
+<body>
+<div class="lectura" aria-hidden="true"><i id="barra"></i></div>
+<div class="mini" aria-hidden="true"><span>Taller La Cadena · Blog</span><span><b id="pct">0%</b> leído · <span id="resta">3 min</span></span></div>
+
+<article class="art" id="art">
+  <header class="art__cab">
+    <span class="marca">Taller La Cadena · Medellín</span>
+    <h1 class="h1">Cómo saber si tu cadena <em>ya pide ayuda</em></h1>
+    <p class="art__meta">Guía de taller · Lectura de <span id="min">3</span> min</p>
+  </header>
+
+  <p class="art__lead">La cadena es la pieza que más trabaja y la que menos miramos. Casi nunca falla de golpe: avisa antes, con ruidos y con señales que se ven y se sienten.</p>
+
+  <p>Una transmisión limpia se nota al pedalear: el cambio entra sin dudar, la pedalada es silenciosa y la bici responde. Cuando algo cambia, vale la pena detenerse un minuto y revisar. Esta guía reúne las señales más comunes, en el orden en que suelen aparecer.</p>
+
+  <h2>Primero, escucha</h2>
+  <p>Un chirrido seco al pedalear casi siempre significa cadena sin lubricar. Si el ruido aparece solo al cambiar de piñón, el problema suele estar en el ajuste del desviador y no en la cadena. Si suena como una raspadura constante, puede haber suciedad pegada entre los eslabones.</p>
+  <blockquote>Una cadena que suena está pidiendo atención; una que ya no suena porque se rompió, está pidiendo otra cosa.</blockquote>
+
+  <h2>Luego, mírala</h2>
+  <p>Con la bici en un soporte o apoyada con cuidado, gira los pedales hacia atrás y observa la cadena. Estas son las señales más claras de que necesita limpieza o revisión:</p>
+  <ul>
+    <li>Color oscuro y pastoso en los eslabones, con restos de tierra.</li>
+    <li>Zonas con óxido, sobre todo después de lluvia o de guardar la bici húmeda.</li>
+    <li>Eslabones rígidos que no giran libres al flexionar la cadena.</li>
+    <li>Dientes del plato con forma de aleta de tiburón en lugar de punta simétrica.</li>
+  </ul>
+  <figure>
+    <img src="../_img/detalle-transmision.webp" alt="Plato, biela y cadena de una bicicleta de carretera" width="1280" height="720" loading="lazy">
+    <figcaption>Foto de ejemplo: plato, biela y cadena en el taller</figcaption>
+  </figure>
+
+  <h2>Después, siéntela</h2>
+  <p>Una cadena desgastada se alarga. Ese alargamiento no se ve a simple vista, pero se manifiesta como saltos al pedalear con fuerza, cambios imprecisos o una sensación de holgura en la pedalada. Si lo notas, no esperes: una cadena estirada desgasta también el plato y el cassette, y esas piezas cuestan bastante más que la cadena.</p>
+  <p>Medirla con una herramienta específica es rápido y es la forma más fiable de saber si todavía tiene vida. En el taller lo hacemos en cada revisión y te mostramos el resultado para que decidas con información.</p>
+
+  <h2>Qué puedes hacer tú</h2>
+  <p>Limpiar y lubricar con regularidad es el mantenimiento que más se nota. Un paño seco para quitar la suciedad suelta, un desengrasante suave para lo más pegado y una gota de lubricante en cada eslabón, retirando el sobrante, alargan la vida de toda la transmisión.</p>
+  <p>Lo que conviene dejar en manos de un taller es la medición del desgaste, el ajuste fino de los cambios y la revisión del conjunto cuando algo suena raro y no encuentras la causa.</p>
+
+  <h2>En resumen</h2>
+  <p>Escucha, mira y siente. Si dos de las tres señales aparecen, es hora de una revisión. Una cadena atendida a tiempo es la forma más barata de cuidar el resto de la bici.</p>
+
+  <div class="fin"><span>Fin del artículo</span><span>Taller La Cadena · Medellín (negocio ficticio de ejemplo)</span></div>
+</article>
+
+<aside class="mw-rotulo"><b>Barra de lectura</b>Cuando tienes artículos largos y quieres que el lector sepa cuánto lleva y cuánto le falta.<small>Scroll · /mw-barra-lectura</small></aside>
+
+<script>
+(function(){
+  var barra=document.getElementById('barra'),pct=document.getElementById('pct'),resta=document.getElementById('resta'),minEl=document.getElementById('min'),art=document.getElementById('art'),
+      nativo=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()')&&!matchMedia('(prefers-reduced-motion: reduce)').matches,
+      palabras=(art.textContent||'').trim().split(/\s+/).length,total=Math.max(1,Math.round(palabras/200)),ticking=false;
+  minEl.textContent=total; resta.textContent=total+' min';
+  function medir(){
+    ticking=false;
+    var de=document.documentElement,max=Math.max(1,de.scrollHeight-innerHeight),p=Math.min(1,Math.max(0,scrollY/max));
+    if(!nativo) barra.style.setProperty('--lectura',p.toFixed(4));   // respaldo: el CSS nativo no está disponible
+    pct.textContent=Math.round(p*100)+'%';
+    var q=Math.ceil(total*(1-p)); resta.textContent=p>.985?'listo':(q<=0?'<1 min':q+' min');
+  }
+  addEventListener('scroll',function(){ if(!ticking){ticking=true;requestAnimationFrame(medir)} },{passive:true});
+  addEventListener('resize',medir); medir();
+})();
+</script>
+</body>
+</html>

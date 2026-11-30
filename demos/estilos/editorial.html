@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cuchara Larga · Editorial de revista</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--paper:#f6f2ea;--ink:#1b1814;--mute:#6f675c;--red:#a8391d;--rule:rgba(27,24,20,.22);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif}
+html,body{background:var(--paper);color:var(--ink);overflow-x:clip}
+body{font-family:var(--serif)}
+.hero{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(12px,2vw,28px)}
+.col{grid-column:1 / span 7;padding:clamp(20px,3.2vw,44px) 0 clamp(20px,3vw,40px) clamp(20px,4vw,56px);display:flex;flex-direction:column}
+.mast{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.mast b{font:italic 700 20px/1 var(--serif);letter-spacing:0;text-transform:none}
+.mast span:last-child{color:var(--mute)}
+.mid{margin:auto 0;padding:clamp(18px,4svh,44px) 0}
+.kick{margin:0 0 clamp(8px,2svh,18px);font:600 11px/1 system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+h1{margin:0;font-weight:400;font-size:clamp(40px,min(7.6vw,15svh),118px);line-height:.94;letter-spacing:-.025em}
+h1 em{font-style:italic;color:var(--red)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,32px);margin-top:clamp(18px,4svh,40px);padding-top:16px;border-top:1px solid var(--rule);max-width:620px}
+.cols p{margin:0;font-size:clamp(13px,1.15vw,15.5px);line-height:1.55;color:#3b352d}
+.cols p:first-child::first-letter{float:left;font-size:3.2em;line-height:.8;padding:.06em .08em 0 0;color:var(--red)}
+.foot{display:flex;gap:22px;align-items:center;flex-wrap:wrap;font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.foot a{color:var(--ink);text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size var(--mw-chip) var(--mw-arrive)}
+.foot a:hover{background-size:0 1px;background-position:100% 100%}
+.foot a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.foot .sep{width:36px;height:1px;background:var(--rule)}
+/* foto a sangre */
+.foto{grid-column:8 / -1;position:relative;margin:0;display:flex;flex-direction:column;min-height:420px}
+.foto::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(20,12,6,.5));pointer-events:none}
+.foto svg{flex:1;width:100%;min-height:0;display:block}
+.foto figcaption{z-index:1;position:absolute;right:18px;bottom:18px;max-width:200px;text-align:right;font:italic 12.5px/1.35 var(--serif);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.foto .tag{z-index:1;position:absolute;left:18px;bottom:18px;background:var(--paper);padding:8px 12px;font:600 10.5px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+@media (max-width:820px){
+  .hero{display:flex;flex-direction:column}
+  .col{padding-right:clamp(20px,4vw,56px);padding-bottom:14px}
+  .foto{order:2;height:56svh;min-height:300px;flex:none}
+  .foto figcaption{max-width:170px}
+  .mast span{display:none}
+  .mid{margin:0;padding:18px 0 8px}
+  .cols{grid-template-columns:1fr}
+  .cols p:last-child{display:none}
+  .foot{margin-top:10px}
+}
+@media (max-width:820px){.foto{position:relative}.foto .tag{left:20px}}
+@media (max-height:640px) and (min-width:821px){.cols{display:none}.mid{padding:12px 0}}
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="col">
+    <header class="mast"><span>Restaurante</span><b>Cuchara Larga</b><span>Cocina de olla</span></header>
+    <div class="mid">
+      <p class="kick">Mesa de temporada</p>
+      <h1>
+        <span class="mw-mascara"><span>La olla se</span></span>
+        <span class="mw-mascara" style="--mw-i:1"><span>cuece <em>despacio.</em></span></span>
+      </h1>
+      <div class="cols" data-revela>
+        <p>Sancochos, frijoles y arroces que empiezan al amanecer y se sirven cuando están. Una carta corta que cambia con lo que llega de la plaza.</p>
+        <p>Pocas mesas, cocina abierta y pan del día. Si vienes con tiempo, te lo agradecemos con una segunda ronda de caldo.</p>
+      </div>
+    </div>
+    <div class="foot"><a href="#reserva">Reservar mesa</a><span class="sep"></span><a href="#carta">Leer la carta</a></div>
+  </div>
+  <figure class="foto">
+    <svg viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración cenital de una mesa con un plato hondo de sancocho, limón, cilantro y pan">
+      <defs>
+        <linearGradient id="mad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8a073"/><stop offset="1" stop-color="#9c6d44"/></linearGradient>
+        <radialGradient id="sop" cx=".42" cy=".38" r=".8"><stop offset="0" stop-color="#e8943a"/><stop offset=".6" stop-color="#c2561f"/><stop offset="1" stop-color="#8f3513"/></radialGradient>
+        <radialGradient id="cer" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#fbf7ee"/><stop offset="1" stop-color="#d9d0bd"/></radialGradient>
+        <filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+        <filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+      </defs>
+      <rect width="600" height="800" fill="url(#mad)"/>
+      <g stroke="#7b5232" stroke-opacity=".35" stroke-width="2"><path d="M0 160H600M0 330H600M0 500H600M0 670H600"/></g>
+      <path d="M-20 520 L640 430 L640 560 L-20 650Z" fill="#2c4a52" opacity=".9"/>
+      <path d="M-20 560 L640 470" stroke="#e9dfca" stroke-width="6" opacity=".5"/>
+      <ellipse cx="312" cy="452" rx="214" ry="206" fill="#2a1a0e" opacity=".45" filter="url(#s)"/>
+      <circle cx="300" cy="430" r="200" fill="url(#cer)"/>
+      <circle cx="300" cy="430" r="176" fill="none" stroke="#c9bfa8" stroke-width="3"/>
+      <circle cx="300" cy="430" r="150" fill="url(#sop)"/>
+      <circle cx="300" cy="430" r="150" fill="none" stroke="#7a2f10" stroke-opacity=".45" stroke-width="6"/>
+      <g fill="#f0b45a" opacity=".85"><circle cx="248" cy="392" r="22"/><circle cx="342" cy="372" r="18"/><circle cx="360" cy="462" r="24"/><circle cx="262" cy="474" r="16"/></g>
+      <g fill="#e8d9a8"><ellipse cx="300" cy="420" rx="54" ry="26" transform="rotate(-24 300 420)"/><ellipse cx="318" cy="486" rx="34" ry="18" transform="rotate(18 318 486)"/></g>
+      <g fill="#3f7a35"><ellipse cx="236" cy="430" rx="22" ry="9" transform="rotate(-30 236 430)"/><ellipse cx="338" cy="420" rx="20" ry="8" transform="rotate(40 338 420)"/><ellipse cx="290" cy="368" rx="18" ry="8" transform="rotate(10 290 368)"/><ellipse cx="372" cy="418" rx="16" ry="7" transform="rotate(-50 372 418)"/></g>
+      <g transform="translate(486 640) rotate(-20)"><ellipse cx="0" cy="0" rx="64" ry="50" fill="#a9bf3c"/><ellipse cx="0" cy="0" rx="54" ry="40" fill="#d7e56a"/><path d="M0 0V-40M0 0L-38 -12M0 0L38 -12M0 0L-30 30M0 0L30 30" stroke="#a9bf3c" stroke-width="2.5"/></g>
+      <g transform="translate(112 640) rotate(28)"><ellipse cx="0" cy="0" rx="42" ry="30" fill="#2a1a0e" opacity=".3" filter="url(#s)"/><ellipse cx="0" cy="0" rx="34" ry="24" fill="#d8d2c4"/><rect x="-6" y="20" width="12" height="150" rx="6" fill="#d8d2c4"/></g>
+      <ellipse cx="116" cy="236" rx="96" ry="72" fill="#2a1a0e" opacity=".3" filter="url(#s)"/>
+      <ellipse cx="108" cy="224" rx="84" ry="64" fill="#d9a35c"/><ellipse cx="102" cy="216" rx="70" ry="50" fill="#e8bb78"/>
+      <path d="M62 214Q106 190 150 216M68 238Q108 218 144 240" stroke="#b8803a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect width="600" height="800" filter="url(#g)" opacity=".18"/>
+    </svg>
+    <span class="tag">Hoy en la olla</span>
+    <figcaption>Sancocho del día, limón y pan de la casa. Ilustración: mesa vista desde arriba.</figcaption>
+  </figure>
+</main>
+<aside class="mw-rotulo"><b>Editorial de revista</b>Cuando quieres contar una historia con calma: restaurantes, hoteles de autor, marcas con voz propia.<small>Estilo · /mw-estilo editorial</small></aside>
+<script src="../_comun/revela.js"></script>
+</body>
+</html>

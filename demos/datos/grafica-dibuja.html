@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gráfica que se dibuja · Taller La Cadena (demo)</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--bg:#0c0c0e;--panel:#151518;--ink:#f3f1ec;--mute:#a4a29b;--acc:#ff6a2b;--line:rgba(255,255,255,.1);--bar:#34343b;--serif:ui-serif,Georgia,"Iowan Old Style","Palatino Linotype",serif}
+body{background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:clamp(20px,4vw,44px) clamp(16px,3vw,28px) 130px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(26px,4.2vw,44px);line-height:1.02;letter-spacing:-.035em;margin:0;font-weight:800;max-width:18ch}
+h1 em{font-family:var(--serif);font-weight:400;font-style:italic}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ej{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffd2bb;border:1px dashed rgba(255,106,43,.7);border-radius:999px;padding:8px 12px}
+.ej::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.4vw,24px)}
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.leyenda{display:flex;gap:16px;font-size:13px;color:var(--mute);list-style:none;margin:0;padding:0}
+.leyenda li{display:flex;align-items:center;gap:8px}
+.leyenda i{width:12px;height:12px;border-radius:3px;background:var(--bar);display:block}
+.leyenda li+li i{height:3px;width:18px;border-radius:2px;background:var(--acc)}
+.lectura .t{display:none}
+@media(hover:none){.lectura .m{display:none}.lectura .t{display:inline}}
+.lectura{font-size:14px;min-height:20px;color:var(--ink)}
+.lectura b{color:var(--acc);font-weight:700}
+svg.g{display:block;width:100%;height:auto;overflow:visible}
+.grid line{stroke:rgba(255,255,255,.08);stroke-width:1}
+.eje{fill:#a4a29b;font:500 16px system-ui,sans-serif}
+.bar{fill:var(--bar);transform-box:fill-box;transform-origin:50% 100%;transition:transform var(--mw-panel) var(--mw-arrive-soft);transition-delay:calc(var(--k) * 70ms)}
+.linea{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:butt;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset 1400ms var(--mw-move) 350ms}
+.area,.linea{pointer-events:none}
+.area{fill:url(#fade);opacity:1;transition:opacity 800ms var(--mw-arrive-gentle) 1100ms}
+.pt{fill:var(--bg);stroke:var(--acc);stroke-width:3.5;transform-box:fill-box;transform-origin:center;transition:transform 420ms var(--mw-overshoot),opacity 300ms linear;transition-delay:calc(900ms + var(--k) * 110ms)}
+.col:hover .pt,.col:focus .pt,.col.on .pt{fill:var(--acc)}
+.col{outline:none;cursor:default}
+.col .hl{fill:#fff;opacity:0;rx:10;transition:opacity var(--mw-micro) linear}
+.col:hover .hl,.col.on .hl{opacity:.07}
+.col .foco{fill:none;stroke:var(--acc);stroke-width:2;opacity:0;rx:10}
+.col:focus-visible .foco{opacity:1}
+.hit{fill:transparent}
+/* Estado previo (solo con JS): todo oculto hasta entrar en pantalla */
+.pre .bar{transform:scaleY(0)}
+.pre .linea{stroke-dashoffset:1}
+.pre .area{opacity:0}
+.pre .pt{transform:scale(0);opacity:0}
+.rep{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font:600 14px/1 system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:10px 15px;cursor:pointer;transition:transform var(--mw-micro) var(--mw-arrive-gentle)}
+.rep:hover{border-color:var(--acc)}.rep:active{transform:scale(.96)}.rep:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.rep svg{width:16px;height:16px}.rep[hidden]{display:none}
+.nota{color:var(--mute);font-size:13px;margin:12px 0 0}
+svg.g{max-height:calc(100vh - 300px);min-height:150px;margin:0 auto}
+@media (max-width:520px){.eje{font-size:20px}}
+@media (max-height:700px){
+  .wrap{padding-top:14px;padding-bottom:70px}
+  .eyebrow{margin-bottom:6px}
+  h1{font-size:clamp(22px,3.4vw,30px);max-width:none}
+  .top{margin-bottom:10px}
+  .panel{padding:12px 16px}
+  .head{margin-bottom:2px}
+  .rep{margin-top:6px;padding:7px 12px}
+  .nota{margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){.bar,.linea,.area,.pt{transition:none!important}.pre .bar{transform:none}.pre .linea{stroke-dashoffset:0}.pre .area{opacity:1}.pre .pt{transform:none;opacity:1}.rep{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><p class="eyebrow">Taller La Cadena · demo</p><h1>Recibidas y entregadas, <em>mes a mes</em></h1></div>
+    <span class="ej">Datos de ejemplo, no son reales</span>
+  </header>
+  <section class="panel" aria-labelledby="gt">
+    <div class="head">
+      <h2 id="gt" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Bicicletas recibidas y entregadas por mes (datos de ejemplo)</h2>
+      <ul class="leyenda"><li><i></i>Recibidas</li><li><i></i>Entregadas</li></ul>
+      <p class="lectura" id="lec" aria-live="polite"><span class="m">Pasa el cursor o enfoca un mes para ver el detalle.</span><span class="t">Toca un mes para ver el detalle.</span></p>
+    </div>
+    <svg class="g" id="g" viewBox="0 0 600 300" role="img" aria-label="Gráfica de barras y línea con bicicletas recibidas y entregadas de enero a junio. Datos de ejemplo.">
+      <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".28"/><stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/></linearGradient></defs>
+      <g class="grid" id="grid"></g>
+      <g id="cols"></g>
+      <path class="area" id="area"/>
+      <path class="linea" id="linea" pathLength="1"/>
+      <g id="pts"></g>
+    </svg>
+    <button type="button" class="rep" id="rep" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>Repetir</button>
+  </section>
+  <noscript><table style="margin-top:14px;color:#f3f1ec;border-collapse:collapse;font-size:14px"><caption style="text-align:left;color:#a4a29b">Datos de ejemplo</caption><tr><th>Mes</th><th>Recibidas</th><th>Entregadas</th></tr><tr><td>Ene</td><td>18</td><td>15</td></tr><tr><td>Feb</td><td>24</td><td>21</td></tr><tr><td>Mar</td><td>22</td><td>23</td></tr><tr><td>Abr</td><td>31</td><td>27</td></tr><tr><td>May</td><td>28</td><td>29</td></tr><tr><td>Jun</td><td>36</td><td>33</td></tr></table></noscript>
+  <p class="nota">Las cifras son inventadas para mostrar el efecto. Cámbialas por las tuyas.</p>
+</div>
+<aside class="mw-rotulo"><b>Gráfica que se dibuja</b>Cuándo quieres que una tendencia se cuente sola al llegar a ella. Datos de ejemplo.<small>Datos · /mw-grafica-dibuja</small></aside>
+<script>
+(function(){
+  var M=['Ene','Feb','Mar','Abr','May','Jun'],R=[18,24,22,31,28,36],E=[15,21,23,27,29,33];
+  var NS='http://www.w3.org/2000/svg',W=600,H=300,L=34,T=20,B=40,max=40,ch=H-T-B,cw=W-L-8,sl=cw/M.length;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function y(v){return T+ch-(v/max)*ch}
+  var grid=document.getElementById('grid'),cols=document.getElementById('cols'),pts=document.getElementById('pts');
+  [0,10,20,30,40].forEach(function(v){
+    el('line',{x1:L,x2:W-8,y1:y(v),y2:y(v)},grid);
+    var t=el('text',{x:L-8,y:y(v)+5,'text-anchor':'end','class':'eje'},grid);t.textContent=v;
+  });
+  var d='',xs=[];
+  var lec=document.getElementById('lec');
+  M.forEach(function(m,i){
+    var cx=L+sl*i+sl/2,bw=sl*0.52;xs.push(cx);
+    var g=el('g',{'class':'col',tabindex:'0',role:'img','aria-label':m+': '+R[i]+' recibidas, '+E[i]+' entregadas (dato de ejemplo)',style:'--k:'+i},cols);
+    el('rect',{'class':'hit',x:L+sl*i,y:0,width:sl,height:H},g);
+    el('rect',{'class':'hl',x:L+sl*i+4,y:T-6,width:sl-8,height:ch+B},g);
+    el('rect',{'class':'foco',x:L+sl*i+4,y:T-6,width:sl-8,height:ch+B},g);
+    el('rect',{'class':'bar',x:cx-bw/2,y:y(R[i]),width:bw,height:y(0)-y(R[i]),rx:6},g);
+    var t=el('text',{x:cx,y:H-12,'text-anchor':'middle','class':'eje'},g);t.textContent=m;
+    d+=(i?'L':'M')+cx+' '+y(E[i])+' ';
+    var show=function(){[].forEach.call(cols.children,function(c){c.classList.remove('on')});g.classList.add('on');lec.innerHTML='<b>'+m+'</b> · '+R[i]+' recibidas, '+E[i]+' entregadas <small style="opacity:.6">(ejemplo)</small>'};
+    g.addEventListener('mouseenter',show);g.addEventListener('focus',show);g.addEventListener('click',show);
+  });
+  var line=document.getElementById('linea'),area=document.getElementById('area');
+  line.setAttribute('d',d.trim());
+  area.setAttribute('d',d.trim()+'L'+xs[xs.length-1]+' '+y(0)+' L'+xs[0]+' '+y(0)+' Z');
+  E.forEach(function(v,i){
+    var c=el('circle',{'class':'pt',cx:xs[i],cy:y(v),r:6,style:'--k:'+i},pts);c.style.pointerEvents='none';
+  });
+  /* Animación de entrada: solo con JS, movimiento permitido y IntersectionObserver */
+  var svg=document.getElementById('g'),rep=document.getElementById('rep');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window))return;
+  svg.classList.add('pre');rep.hidden=false;
+  function dibuja(){
+    svg.classList.add('pre');void svg.getBoundingClientRect();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){svg.classList.remove('pre')})});
+  }
+  rep.addEventListener('click',dibuja);
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();dibuja()}},{threshold:.35});
+  io.observe(svg);
+})();
+</script>
+</body>
+</html>

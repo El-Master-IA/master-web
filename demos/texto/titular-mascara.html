@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Titular con máscara · Taller Aldea</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<script>document.documentElement.classList.add('mw-js')</script>
+<style>
+:root{--papel:#f4ede1;--tinta:#1f1a15;--suave:#5a4f44;--acento:#b4431f;--linea:rgba(31,26,21,.14)}
+body{background:var(--papel);color:var(--tinta);font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;min-height:100vh;overflow-x:hidden}
+.escena{min-height:100vh;max-width:1200px;margin:0 auto;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 130px;display:grid;grid-template-columns:1fr;gap:32px;align-content:center}
+@media(min-width:860px){.escena{padding-bottom:64px}}
+@media(min-width:1000px){.escena{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:center}}
+.sobre{font:600 12px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin:0 0 clamp(14px,3vh,28px);display:flex;gap:12px;align-items:center}
+.sobre::before{content:"";width:36px;height:1px;background:var(--acento)}
+.titular{margin:0;font-weight:400;font-size:clamp(1.9rem,min(8.2vw,10.5vh),4.4rem);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.titular .mw-mascara{padding-bottom:.22em;margin-bottom:-.14em}
+.mw-marca{color:var(--acento);font-style:italic}
+.texto{max-width:44ch;color:var(--suave);font:400 clamp(15px,1.5vw,18px)/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;margin:clamp(14px,3vh,28px) 0 0}
+.acciones{display:flex;align-items:center;gap:18px;margin-top:clamp(16px,3vh,28px);flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--tinta);color:var(--papel);text-decoration:none;font:600 15px system-ui,sans-serif}
+.cta:hover{background:var(--acento)}
+.cta:focus-visible,.rep:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+.rep{appearance:none;border:0;background:none;color:var(--suave);font:500 13px system-ui,sans-serif;cursor:pointer;padding:12px 8px;min-height:44px;border-radius:8px;display:inline-flex;gap:6px;align-items:center}
+.rep:hover{color:var(--tinta)}
+.rep svg{width:14px;height:14px;transition:transform var(--mw-chip) var(--mw-arrive)}
+.rep:hover svg{transform:rotate(-180deg)}
+.sin-trans .mw-mascara>span,.sin-trans .mw-marca{transition:none!important}
+.arcos{width:100%;max-width:380px;justify-self:center;display:none}
+@media(min-width:1000px){.arcos{display:block}}
+.arcos path{fill:none;stroke:var(--tinta);stroke-width:1.2}
+.arcos .rel{fill:var(--acento);stroke:none}
+.arcos .rel2{fill:#e5d3b8;stroke:none}
+</style>
+</head>
+<body>
+<main class="escena">
+  <div>
+    <p class="sobre">Taller Aldea · arquitectura residencial</p>
+    <h1 class="titular" id="tit">
+      <span class="mw-mascara"><span>Diseñamos casas</span></span>
+      <span class="mw-mascara"><span>que se dejan <span class="mw-marca">habitar</span>,</span></span>
+      <span class="mw-mascara"><span>no solo fotografiar.</span></span>
+    </h1>
+    <p class="texto" data-revela>Planos, licencias y obra con un mismo equipo. Cuéntanos qué lote tienes y cómo vive tu familia.</p>
+    <div class="acciones" data-revela>
+      <a class="cta mw-press" href="#visita">Agendar visita al lote</a>
+      <button class="rep" id="rep" type="button" aria-label="Repetir la animación del titular"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1M2.5 2.5v3h3"/></svg>repetir</button>
+    </div>
+  </div>
+  <svg class="arcos" viewBox="0 0 380 300" aria-hidden="true" focusable="false">
+    <rect class="rel2" x="20" y="120" width="100" height="160" rx="50"/>
+    <rect class="rel" x="140" y="50" width="110" height="230" rx="55"/>
+    <rect class="rel2" x="270" y="150" width="90" height="130" rx="45"/>
+    <path d="M10 280H370"/><path d="M20 280V170a50 50 0 0 1 100 0v110"/><path d="M140 280V105a55 55 0 0 1 110 0v175"/><path d="M270 280V195a45 45 0 0 1 90 0v85"/>
+    <path d="M195 280V215M175 280V250M215 280V250" stroke-dasharray="3 5"/>
+  </svg>
+</main>
+<aside class="mw-rotulo"><b>Titular con máscara</b>Para el titular de portada: cada línea sube detrás de su máscara y la palabra clave se subraya sola.<small>Texto · /mw-titular-mascara</small></aside>
+<script src="../_comun/revela.js"></script>
+<script>
+(function(){
+  var t=document.getElementById('tit'),ms=[].slice.call(t.querySelectorAll('.mw-mascara'));
+  document.getElementById('rep').addEventListener('click',function(){
+    t.classList.add('sin-trans');
+    ms.forEach(function(m){m.classList.remove('mw-visible')});
+    void t.offsetWidth;
+    t.classList.remove('sin-trans');
+    ms.forEach(function(m,i){m.style.setProperty('--mw-i',i);m.classList.add('mw-visible')});
+  });
+  document.querySelector('.cta').addEventListener('click',function(e){e.preventDefault()});
+})();
+</script>
+</body>
+</html>

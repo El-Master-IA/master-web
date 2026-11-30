@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letras por partes · Café Tierra Alta</title>
+<script src="../_comun/demo.js"></script>
+<link rel="stylesheet" href="../_comun/demo.css">
+<link rel="stylesheet" href="../_comun/motion.css">
+<style>
+:root{--fondo:#12251d;--crema:#f3ead7;--hoja:#9fd3a6;--tierra:#e0a45c;--suave:#b9c9bb}
+body{background:radial-gradient(120% 90% at 85% 0%,#1d3a2d 0%,var(--fondo) 60%);color:var(--crema);min-height:100vh;overflow-x:hidden;font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
+.escena{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:1100px;margin:0 auto;padding:clamp(20px,5vw,64px) clamp(20px,5vw,64px) 130px}
+@media(min-width:860px){.escena{padding-bottom:64px}}
+.marca{font:700 12px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--tierra);margin:0 0 clamp(14px,3vh,26px)}
+h1{margin:0;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:400;font-size:clamp(2.2rem,min(8vw,13vh),5.6rem);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+h1 em{font-style:italic;color:var(--hoja)}
+.p{display:inline-block;white-space:pre}
+.palabra{display:inline-block;white-space:nowrap}
+.js .l,.js .w{display:inline-block;opacity:0;transform:translateY(.5em);will-change:transform,opacity}
+.js .animando .l,.js .animando .w{animation:sube var(--dur,360ms) var(--mw-arrive) both;animation-delay:var(--d,0ms)}
+.js .listo .l,.js .listo .w{opacity:1;transform:none}
+@keyframes sube{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+.sub{max-width:46ch;color:var(--suave);font-size:clamp(15px,1.5vw,18px);line-height:1.6;margin:clamp(14px,3vh,26px) 0 0}
+.ctl{display:flex;align-items:center;gap:10px;margin-top:clamp(18px,3.5vh,32px);flex-wrap:wrap}
+.ctl span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin-right:4px}
+.chip{appearance:none;border:1px solid rgba(243,234,215,.28);background:transparent;color:var(--crema);font:600 14px system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;transition:background var(--mw-micro) var(--mw-arrive-gentle),color var(--mw-micro) var(--mw-arrive-gentle),transform var(--mw-micro) var(--mw-arrive-gentle)}
+.chip:hover{border-color:var(--crema)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--crema);color:var(--fondo);border-color:var(--crema)}
+.chip:focus-visible{outline:3px solid var(--tierra);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.js .l,.js .w{opacity:1!important;transform:none!important;animation:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main class="escena">
+  <p class="marca">Café Tierra Alta · tostión de la semana</p>
+  <h1 id="tit" aria-label="Del cafetal a tu taza, sin afán.">Del cafetal a tu <em>taza</em>, sin afán.</h1>
+  <p class="sub">Tostamos en lotes pequeños cada lunes y madrugamos a empacar. Pide en grano o molido y lo despachamos esa misma semana.</p>
+  <div class="ctl" role="group" aria-label="Modo de entrada del titular">
+    <span>Entrada por</span>
+    <button class="chip" type="button" data-modo="letras" aria-pressed="true">Letras</button>
+    <button class="chip" type="button" data-modo="palabras" aria-pressed="false">Palabras</button>
+  </div>
+</main>
+<aside class="mw-rotulo"><b>Letras por partes</b>Para titulares que entran con carácter: letra a letra o palabra a palabra, todo en menos de 600 ms.<small>Texto · /mw-letras-por-partes</small></aside>
+<script>
+(function(){
+  var h=document.getElementById('tit'),original=h.innerHTML,modo='letras',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var TOTAL=600,DUR=360,REPARTO=TOTAL-DUR; // retraso máximo = 240 ms, así delay+duración ≤ 600 ms
+  function trocear(nodo,porLetra,out){
+    nodo.childNodes.forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(tr){
+          if(!tr)return;
+          if(/^\s+$/.test(tr)){out.appendChild(document.createTextNode(' '));return}
+          var pal=document.createElement('span');pal.className='palabra';pal.setAttribute('aria-hidden','true');
+          if(porLetra){Array.from(tr).forEach(function(c){var s=document.createElement('span');s.className='l';s.textContent=c;pal.appendChild(s)})}
+          else{pal.classList.add('w');pal.textContent=tr}
+          out.appendChild(pal);
+        });
+      }else if(n.nodeType===1){var c=n.cloneNode(false);out.appendChild(c);trocear(n,porLetra,c)}
+    });
+  }
+  function armar(){
+    var tmp=document.createElement('div');tmp.innerHTML=original;
+    h.textContent='';trocear(tmp,modo==='letras',h);
+    var u=h.querySelectorAll(modo==='letras'?'.l':'.w'),n=u.length;
+    u.forEach(function(el,i){el.style.setProperty('--d',(n>1?REPARTO*i/(n-1):0).toFixed(0)+'ms')});
+    h.style.setProperty('--dur',DUR+'ms');
+  }
+  function jugar(){
+    armar();h.classList.remove('animando','listo');
+    if(reduce){h.classList.add('listo');return}
+    void h.offsetWidth;h.classList.add('animando');
+    setTimeout(function(){h.classList.remove('animando');h.classList.add('listo')},TOTAL+40);
+  }
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+    modo=b.dataset.modo;document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});jugar();
+  })});
+  h.addEventListener('click',jugar);
+  jugar();
+})();
+</script>
+</body>
+</html>
