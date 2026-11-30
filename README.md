@@ -47,6 +47,10 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 | 7. Auditoría y crítica | 30 comprobaciones + rúbrica con umbral; bucle de máximo 3 vueltas | `audita_web.py`, `mw-critico` |
 | 8. Publicación | Preview en Vercel verificado; producción con **tu sí** | `despliega.py`, `mw-desplegador` |
 
+## Ejemplo completo
+
+[`ejemplos/taller-la-cadena/`](ejemplos/taller-la-cadena/): web hecha con 2 referentes y una bici generada como video de 360° que se gira con el mouse, con su `DESIGN.md`, textos y fichas de referentes. Demo en vivo: [elmasteria.com/demos/taller-la-cadena](https://www.elmasteria.com/demos/taller-la-cadena/).
+
 ## Probado de verdad
 
 - `tests/`: 13 pruebas de los scripts (`python -m unittest discover tests`) y 5 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).

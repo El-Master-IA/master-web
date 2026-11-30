@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller La Cadena · Taller de bicicletas en Medellín</title>
+<meta name="description" content="Taller de bicicletas en Medellín. Gire la bici, toque lo que le falla y envíe la orden por WhatsApp. Le contamos cada paso hasta que quede lista.">
+<meta name="theme-color" content="#111214">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Taller La Cadena">
+<meta property="og:title" content="Taller La Cadena · Su bici, pieza por pieza">
+<meta property="og:description" content="Gire la bici, toque lo que le falla y envíe la orden por WhatsApp al taller. Usted sabe en qué paso va hasta que queda lista.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Taller La Cadena: bicicleta negra con horquilla naranja sobre fondo oscuro de estudio.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+<link rel="preload" as="image" href="img/giro/000.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="giro360.css">
+<link rel="stylesheet" href="estilos.css">
+
+<script>document.documentElement.classList.add('js');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BicycleStore","name":"Taller La Cadena","description":"Taller de bicicletas en Medellín.","address":{"@type":"PostalAddress","addressLocality":"Medellín","addressCountry":"CO"}}
+</script>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="cab">
+  <a class="cab__marca" href="#inicio" aria-label="Taller La Cadena, ir al inicio">Taller La Cadena</a>
+  <a class="cab__orden solo-js" href="#orden">Su orden <span class="cab__n" data-orden-cuenta>0</span></a>
+</header>
+
+<main id="contenido">
+
+<!-- 1 · Hero: la bici en el banco -->
+<section class="hero" id="inicio" aria-labelledby="t-hero">
+  <div class="mw-giro hero__visor" data-cuadros="img/giro/" data-total="72" data-intro="true" data-reposo="true" data-seguir="false" data-zoom="1.25" data-x="0.165" data-y="0" tabindex="0" role="img" aria-label="Bicicleta de carretera negra en un banco de taller. Arrástrela o use las flechas del teclado para girarla; toque un punto para agregar esa pieza a su orden.">
+    <img class="mw-giro__poster" src="img/giro/000.webp" alt="" role="presentation" width="1600" height="900" fetchpriority="high" decoding="async">
+    <canvas class="mw-giro__lienzo"></canvas>
+    <div class="hero__velo" aria-hidden="true"></div>
+
+    <button type="button" class="mw-giro__punto punto" style="--i:0" data-orden-id="cambios" data-en="0-4,67-71" data-ix="0.345" data-iy="0.650" aria-pressed="false">
+      <span class="punto__anillo" aria-hidden="true"></span>
+      <span class="punto__etiqueta"><span class="punto__pieza" data-n="pieza">Cambios</span><span class="punto__serv" data-n="sintoma">Los cambios saltan</span></span>
+    </button>
+    <button type="button" class="mw-giro__punto punto" style="--i:1" data-lado="izq" data-orden-id="transmision" data-en="0-4,67-71" data-ix="0.460" data-iy="0.670" aria-pressed="false">
+      <span class="punto__anillo" aria-hidden="true"></span>
+      <span class="punto__etiqueta"><span class="punto__pieza" data-n="pieza">Transmisión</span><span class="punto__serv" data-n="sintoma">La cadena suena o se sale</span></span>
+    </button>
+    <button type="button" class="mw-giro__punto punto" style="--i:2" data-orden-id="frenos" data-en="0-4,67-71" data-ix="0.640" data-iy="0.655" aria-pressed="false">
+      <span class="punto__anillo" aria-hidden="true"></span>
+      <span class="punto__etiqueta"><span class="punto__pieza" data-n="pieza">Frenos</span><span class="punto__serv" data-n="sintoma">Los frenos no frenan</span></span>
+    </button>
+    <button type="button" class="mw-giro__punto punto" style="--i:3" data-orden-id="rueda" data-en="0-4,67-71" data-ix="0.700" data-iy="0.735" aria-pressed="false">
+      <span class="punto__anillo" aria-hidden="true"></span>
+      <span class="punto__etiqueta"><span class="punto__pieza" data-n="pieza">Rueda</span><span class="punto__serv" data-n="sintoma">Rin torcido o pinchazo</span></span>
+    </button>
+    <button type="button" class="mw-giro__punto punto" style="--i:4" data-orden-id="direccion" data-en="0-4,67-71" data-ix="0.630" data-iy="0.370" aria-pressed="false">
+      <span class="punto__anillo" aria-hidden="true"></span>
+      <span class="punto__etiqueta"><span class="punto__pieza" data-n="pieza">Dirección</span><span class="punto__serv" data-n="sintoma">Manubrio o dirección flojos</span></span>
+    </button>
+
+    <p class="hero__aviso solo-js" role="status" aria-live="polite" data-orden-aviso></p>
+    <p class="hero__pista" aria-hidden="true">Arrastre para girar <span class="hero__flechas">←→</span></p>
+  </div>
+
+  <div class="hero__texto">
+    <p class="etiqueta etiqueta--filete" data-revela>Taller de bicicletas · Medellín</p>
+    <h1 id="t-hero" class="tit tit--hero" data-revela>
+      <span class="tit__l1">Su <em>bici</em>,</span>
+      <span class="tit__fino">pieza por pieza.</span>
+    </h1>
+    <p class="bajada" data-revela>Gírela, toque lo que le falla y nos llega la orden por WhatsApp.</p>
+    <div class="hero__accion" data-revela>
+      <a class="btn mw-press" data-orden-wa href="https://wa.me/570000000000?text=Hola%2C%20vi%20la%20web%20de%20Taller%20La%20Cadena%20y%20quiero%20abrir%20una%20orden%20para%20mi%20bici.%20%C2%BFMe%20cuenta%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Abrir orden por WhatsApp</a>
+      <p class="hero__resumen solo-js" data-orden-resumen>En la orden: nada todavía. Toque una pieza de la bici.</p>
+      <a class="enlace solo-js hero__ver" href="#orden" data-orden-ver>Ver la orden</a>
+    </div>
+  </div>
+
+  <div class="hero__borde">
+    <a class="scroll" href="#arreglamos" aria-label="Seguir a lo que arreglamos"><span class="scroll__riel"><span class="scroll__rayo"></span></span></a>
+  </div>
+</section>
+
+<!-- 2 · Lo que arreglamos -->
+<section class="sec sec--superficie" id="arreglamos" aria-labelledby="t-arreglamos">
+  <div class="contenedor">
+    <header class="sec__cab" data-revela>
+      <p class="etiqueta etiqueta--filete">Servicios</p>
+      <h2 id="t-arreglamos" class="tit tit--h2">Lo que arreglamos</h2>
+      <p class="bajada">Marque lo que sienta o escuche. Si no sabe qué es, marque lo más parecido y nosotros la miramos.</p>
+    </header>
+
+    <div class="cards">
+      <article class="card card--ancha" data-revela>
+        <img class="card__img" src="img/detalle-transmision.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Plato, biela y cadena de una bicicleta sobre fondo oscuro. Imagen de ambientación, no es el taller.">
+        <div class="card__txt">
+          <p class="etiqueta">Cadena, plato y piñones</p>
+          <h3 class="tit tit--h3" data-n="pieza">Transmisión</h3>
+          <p data-n="sintoma">La cadena suena o se sale</p>
+          <button type="button" class="add" data-orden-id="transmision" aria-pressed="false"><span class="add__ico" aria-hidden="true"></span><span class="add__txt" data-orden-txt>Agregar a la orden</span></button>
+        </div>
+      </article>
+      <article class="card card--vert" data-revela>
+        <img class="card__img" src="img/detalle-freno.webp" width="864" height="1152" loading="lazy" decoding="async" alt="Pinza y disco de freno de una bicicleta, con la manguera trenzada, sobre fondo oscuro. Imagen de ambientación, no es el taller.">
+        <div class="card__txt">
+          <p class="etiqueta">Pastillas, cables y disco</p>
+          <h3 class="tit tit--h3" data-n="pieza">Frenos</h3>
+          <p><span data-n="sintoma">Los frenos no frenan</span>. Miramos pastillas, cables y la superficie del rin o el disco.</p>
+          <button type="button" class="add" data-orden-id="frenos" aria-pressed="false"><span class="add__ico" aria-hidden="true"></span><span class="add__txt" data-orden-txt>Agregar a la orden</span></button>
+        </div>
+      </article>
+      <article class="card card--rueda" data-revela>
+        <img class="card__img" src="img/detalle-rueda.webp" width="1152" height="864" loading="lazy" decoding="async" alt="Rueda de bicicleta con rayos finos y cubierta, inclinada sobre fondo oscuro. Imagen de ambientación, no es el taller.">
+        <div class="card__txt">
+          <p class="etiqueta">Llanta y rin</p>
+          <h3 class="tit tit--h3" data-n="pieza">Rueda</h3>
+          <p><span data-n="sintoma">Rin torcido o pinchazo</span>. Sacamos la llanta, buscamos qué la pinchó y la dejamos lista; si el rin está torcido, lo centramos en el soporte si se puede.</p>
+          <button type="button" class="add" data-orden-id="rueda" aria-pressed="false"><span class="add__ico" aria-hidden="true"></span><span class="add__txt" data-orden-txt>Agregar a la orden</span></button>
+        </div>
+      </article>
+      <article class="card card--fina" data-revela>
+        <p class="etiqueta">Cable, desviador y ajuste</p>
+        <h3 class="tit tit--h3" data-n="pieza">Cambios</h3>
+        <p><span data-n="sintoma">Los cambios saltan</span>. Revisamos cable, desviador y cadena.</p>
+        <button type="button" class="add" data-orden-id="cambios" aria-pressed="false"><span class="add__ico" aria-hidden="true"></span><span class="add__txt" data-orden-txt>Agregar a la orden</span></button>
+      </article>
+      <article class="card card--fina" data-revela>
+        <p class="etiqueta">Juego, caja y manubrio</p>
+        <h3 class="tit tit--h3" data-n="pieza">Dirección</h3>
+        <p><span data-n="sintoma">Manubrio o dirección flojos</span>. Revisamos la caja de dirección, el juego y el apriete del manubrio.</p>
+        <button type="button" class="add" data-orden-id="direccion" aria-pressed="false"><span class="add__ico" aria-hidden="true"></span><span class="add__txt" data-orden-txt>Agregar a la orden</span></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Su orden -->
+<section class="sec" id="orden" aria-labelledby="t-orden">
+  <div class="contenedor orden">
+    <header class="sec__cab orden__cab" data-revela>
+      <p class="etiqueta etiqueta--filete">Su orden</p>
+      <h2 id="t-orden" class="tit tit--h2">Su orden <span class="tit__fino">lista para WhatsApp</span></h2>
+      <p class="bajada">Lo que marque en la bici o en las tarjetas se va escribiendo aquí y viaja en su mensaje. Puede marcar varias.</p>
+    </header>
+
+    <div class="orden__izq" data-revela>
+      <h3 class="etiqueta">Lo que lleva marcado</h3>
+      <p class="orden__vacio" data-orden-vacio>Su orden está en blanco: <a href="#inicio">toque una pieza de la bici</a> o marque aquí <span aria-hidden="true">↓</span></p>
+      <p class="orden__vacio sin-js-nota">Sin JavaScript no se arma la lista: escríbanos por WhatsApp y cuéntenos con sus palabras qué le pasa a la bici.</p>
+      <ol class="orden__lista" data-orden-lista hidden></ol>
+
+      <fieldset class="extras solo-js">
+        <legend class="etiqueta">Además, si aplica</legend>
+        <label class="check"><input type="checkbox" data-orden-id="pinchazo"><span class="check__caja" aria-hidden="true"></span><span>Se me pinchó la llanta</span></label>
+        <label class="check"><input type="checkbox" data-orden-id="ruido"><span class="check__caja" aria-hidden="true"></span><span>Suena al pedalear</span></label>
+        <label class="check"><input type="checkbox" data-orden-id="general"><span class="check__caja" aria-hidden="true"></span><span>Quiero un mantenimiento general</span></label>
+      </fieldset>
+      <button type="button" class="enlace enlace--boton solo-js" data-orden-vaciar hidden>Vaciar la orden</button>
+    </div>
+
+    <div class="orden__der" data-revela>
+      <h3 class="etiqueta">Así llega el mensaje</h3>
+      <pre class="mensaje" data-orden-mensaje tabindex="0" aria-label="Vista previa del mensaje de WhatsApp">Hola, vi la web de Taller La Cadena y quiero abrir una orden para mi bici. ¿Me cuenta cómo funciona?</pre>
+      <a class="btn mw-press" data-orden-wa href="https://wa.me/570000000000?text=Hola%2C%20vi%20la%20web%20de%20Taller%20La%20Cadena%20y%20quiero%20abrir%20una%20orden%20para%20mi%20bici.%20%C2%BFMe%20cuenta%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Mandar lo que marqué por WhatsApp</a>
+      <p class="nota">El valor se lo decimos después del diagnóstico, antes de tocar nada. [POR CONFIRMAR: política de cotización]</p>
+    </div>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" data-orden-anuncio></p>
+</section>
+
+<!-- 4 · Así avanza -->
+<section class="sec sec--superficie" id="avanza" aria-labelledby="t-avanza">
+  <div class="contenedor">
+    <header class="sec__cab" data-revela>
+      <p class="etiqueta etiqueta--filete">Estado de la orden</p>
+      <h2 id="t-avanza" class="tit tit--h2">Así avanza <span class="tit__fino">su orden</span></h2>
+      <p class="bajada">Cada bici que entra pasa por los mismos cuatro pasos. Usted siempre sabe en cuál va y qué sigue.</p>
+    </header>
+  </div>
+
+  <figure class="banda">
+    <img src="img/giro/000.webp" alt="Bicicleta de carretera vista de perfil sobre fondo oscuro." width="1600" height="900" loading="lazy" decoding="async">
+  </figure>
+
+  <div class="contenedor">
+    <ol class="pasos">
+      <li class="paso" data-revela>
+        <p class="paso__n">01</p>
+        <h3 class="tit tit--h3">Recibida</h3>
+        <p>Anotamos su nombre, el de la bici y lo que usted marcó. Le damos el número de la orden.</p>
+        <p class="paso__t">Tiempo: [POR CONFIRMAR: tiempo]</p>
+      </li>
+      <li class="paso" data-revela>
+        <p class="paso__n">02</p>
+        <h3 class="tit tit--h3">Diagnóstico</h3>
+        <p>Revisamos la bici completa, no solo lo que usted marcó. Le contamos qué encontramos y cuánto cuesta arreglarlo.</p>
+        <p class="paso__t">Tiempo: [POR CONFIRMAR: tiempo]</p>
+      </li>
+      <li class="paso" data-revela>
+        <p class="paso__n">03</p>
+        <h3 class="tit tit--h3">En banco</h3>
+        <p>Con su visto bueno, la bici sube al soporte y empezamos a trabajar: ajustar, cambiar, engrasar, centrar.</p>
+        <p class="paso__t">Tiempo: [POR CONFIRMAR: tiempo]</p>
+      </li>
+      <li class="paso paso--lista" data-revela>
+        <p class="paso__n">04</p>
+        <h3 class="tit tit--h3">Lista</h3>
+        <p>La probamos, la dejamos limpia y le avisamos para que venga por ella.</p>
+        <p class="paso__t">Tiempo: [POR CONFIRMAR: tiempo]</p>
+      </li>
+    </ol>
+    <p class="nota nota--ancha">Los tiempos de cada paso dependen del daño y de si hace falta un repuesto. [POR CONFIRMAR: forma de avisarle al cliente (WhatsApp, llamada)]</p>
+  </div>
+</section>
+
+<!-- 5 · Dónde, cuándo y quién -->
+<section class="sec" id="donde" aria-labelledby="t-donde">
+  <div class="contenedor donde">
+    <header class="sec__cab" data-revela>
+      <p class="etiqueta etiqueta--filete">Dirección y horario</p>
+      <h2 id="t-donde" class="tit tit--h2">Dónde y cuándo</h2>
+      <p class="bajada">Estamos en Medellín. Antes de venir, escríbanos y le confirmamos que haya quién la reciba.</p>
+      <a class="enlace" href="https://wa.me/570000000000?text=Hola%2C%20vi%20la%20web%20de%20Taller%20La%20Cadena%20y%20quiero%20saber%20c%C3%B3mo%20llegar%20y%20a%20qu%C3%A9%20hora%20atienden." target="_blank" rel="noopener">Preguntar cómo llegar</a>
+    </header>
+
+    <dl class="datos" data-revela>
+      <div><dt>Dirección</dt><dd>[POR CONFIRMAR: dirección del taller]</dd></div>
+      <div><dt>Referencia</dt><dd>[POR CONFIRMAR: barrio y punto de referencia]</dd></div>
+      <div><dt>Horario</dt><dd>[POR CONFIRMAR: horario de atención]</dd></div>
+      <div><dt>Parqueadero</dt><dd>[POR CONFIRMAR: si hay parqueadero]</dd></div>
+      <div><dt>Recogida</dt><dd>[POR CONFIRMAR: si se ofrece domicilio o recogida de bicis]</dd></div>
+      <div><dt>Pagos</dt><dd>[POR CONFIRMAR: medios de pago]</dd></div>
+    </dl>
+
+    <figure class="quien__foto" data-revela>
+      <img src="img/quien-transmision.webp" width="460" height="550" loading="lazy" decoding="async" alt="Plato, cadena y cambio trasero de una bicicleta de carretera sobre fondo oscuro. Imagen de ambientación, no es el mecánico.">
+      <figcaption>[POR CONFIRMAR: foto del mecánico]</figcaption>
+    </figure>
+
+    <div class="quien" data-revela>
+      <p class="etiqueta etiqueta--filete">Mecánico a cargo</p>
+      <h3 class="tit tit--h3">Quién la arregla</h3>
+      <p>Su bici no pasa por una fila de turnos anónima. La recibe una persona con nombre, y esa misma la entrega.</p>
+      <p class="apoyo">[POR CONFIRMAR: nombre del mecánico] es quien la recibe, la revisa y la deja rodando. [POR CONFIRMAR: años de oficio, especialidad o historia del mecánico]</p>
+      <a class="enlace" href="https://wa.me/570000000000?text=Hola%2C%20vi%20la%20web%20de%20Taller%20La%20Cadena%20y%20quiero%20hablar%20con%20el%20mec%C3%A1nico%20antes%20de%20dejar%20la%20bici." target="_blank" rel="noopener">Escribirle al taller</a>
+    </div>
+  </div>
+</section>
+
+<!-- Cierre -->
+<section class="cierre" id="cierre" aria-labelledby="t-cierre">
+  <div class="contenedor cierre__grid">
+    <div data-revela>
+      <p class="etiqueta etiqueta--filete">Envío de la orden</p>
+      <h2 id="t-cierre" class="tit tit--h2">Deje la bici <span class="tit__fino">en el banco</span></h2>
+      <p class="bajada">Al enviar se abre WhatsApp con todo lo que marcó, listo para mandar. Usted solo toca enviar.</p>
+    </div>
+    <div class="cierre__accion" data-revela>
+      <a class="btn mw-press" data-orden-wa href="https://wa.me/570000000000?text=Hola%2C%20vi%20la%20web%20de%20Taller%20La%20Cadena%20y%20quiero%20abrir%20una%20orden%20para%20mi%20bici.%20%C2%BFMe%20cuenta%20c%C3%B3mo%20funciona%3F" target="_blank" rel="noopener">Enviar la orden por WhatsApp</a>
+      <p class="apoyo">Nosotros le respondemos, le damos el número de la orden y le decimos cuándo traer la bici.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__fila">
+    <p>Taller La Cadena · Medellín · [POR CONFIRMAR: dirección y horario]</p>
+    <p>WhatsApp +57 300 123 4567 [POR CONFIRMAR: número real del taller, el de la prueba es ficticio]</p>
+  </div>
+</footer>
+
+<script src="revela.js"></script>
+<script src="hero.js"></script>
+<script src="giro360.js"></script>
+<script src="orden.js"></script>
+</body>
+</html>

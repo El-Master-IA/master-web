@@ -1,0 +1,53 @@
+{
+  "fuente": "referentes/ref-recycle.webp (landing oscura de e-bikes ReCycle, captura de escritorio dentro de mockup; medidas estimadas sobre el marco útil de ~775 px de ancho)",
+  "paleta": [
+    {"hex": "#1E1E1E", "rol": "fondo base y barra de navegación"},
+    {"hex": "#2A2A2A", "rol": "fondo del hero (apenas más claro que la barra, separa por tono y no por línea)"},
+    {"hex": "#2F2F2F", "rol": "fondo de la sección de cards (tercer escalón de gris)"},
+    {"hex": "#FF5A0A", "rol": "acento único: CTA, eyebrow, cifras (naranja saturado, 1 solo acento)"},
+    {"hex": "#FFFFFF", "rol": "titulares"},
+    {"hex": "#8C8C8C", "rol": "cuerpo y texto secundario"},
+    {"hex": "#0B0B0B", "rol": "bici (producto negro mate sobre gris: el sujeto casi se funde con el fondo)"}
+  ],
+  "tipo": {
+    "titular": "Sans geométrica neutra tipo Inter/Roboto, peso 600-700, minúsculas y mayúsculas normales (sin versalitas), tracking 0 a -1%, interlineado ~1.15. Titular del hero ~30 px sobre 775 px de marco = ~3.9% del ancho; titulares de sección ~24 px (~3.1%); título de card ~24 px.",
+    "cuerpo": "Misma sans, peso 400, ~9-10 px sobre 775 (~1.2% del ancho, muy pequeño), color #8C8C8C, interlineado ~1.5, ancho de línea ~300 px (~38% del marco).",
+    "escala": "3 niveles claros: titular ~30 / subtítulo ~24 / cuerpo ~10; relación titular:cuerpo ~3:1. Eyebrow naranja ~8 px. Cifras grandes ~24 px peso 600 en naranja. Sin mayúsculas forzadas ni tracking abierto."
+  },
+  "reticula": "Marco útil ~775 px; margen lateral ~37 px (~4.8%). Bloque de contenido ~700 px (90% del marco). Hero: texto en columna izquierda (~50%) y bici que sangra por el borde derecho y el inferior (cortada ~35% fuera de cuadro). Sección 2: dos columnas, titular a la izquierda y párrafo+cifras en la columna derecha desde ~x=390 (50%). Sección 3: card ancha a sangre dentro del contenido (700x345) y debajo fila de 2 cards (~225 y ~460 de ancho, proporción ~1:2) con gutter ~15 px. Ritmo vertical entre secciones ~395 px (hero 395, impacto 395, cards ~850). Cards con 0 de radio y 0 de sombra.",
+  "secciones": [
+    "Navegación: logo izquierda, 3 enlaces al centro, CTA naranja a la derecha (altura barra ~55 px)",
+    "Hero: promesa en 2 líneas + 1 línea de apoyo + 2 botones (negro y naranja) y la bici enorme a la derecha, recortada por el borde (vende: el producto es el protagonista)",
+    "Impacto: eyebrow naranja + titular a la izquierda, párrafo + 2 cifras con etiqueta + botón a la derecha; marca de agua gráfica enorme en gris apenas más claro que el fondo (vende: prueba y razón para creer)",
+    "Materiales: titular centrado + card grande con foto de detalle (cadena y plato) a sangre, texto superpuesto abajo-izquierda",
+    "Fila de 2 cards con foto de detalle a sangre (manubrio, rueda), título arriba, texto corto debajo (vende: oficio y cuidado en el detalle)"
+  ],
+  "movimiento": [
+    {"que": "Entrada del hero: texto sube y aparece, bici entra desde la derecha (inferido; la captura es estática)", "ms": 700, "curva": "--mw-arrive"},
+    {"que": "Cards de detalle aparecen al entrar al viewport con leve parallax de la foto (inferido)", "ms": 600, "curva": "--mw-move"}
+  ],
+  "tells_ia": [
+    "Tres cards de feature con foto + título + texto (patrón plantilla de la fila final)",
+    "Cifras de impacto en naranja con etiqueta pequeña debajo (patrón stat-row genérico)",
+    "Marca de agua de logo repetida en gris sobre el fondo como relleno decorativo",
+    "Texto del cuerpo muy pequeño y de bajo contraste (#8C8C8C sobre #2A2A2A, ~4:1) que falla legibilidad"
+  ],
+  "tomar": [
+    "Producto como protagonista del hero: la bici ocupa ~55% del ancho, sangra por la derecha y el borde inferior (cortada ~35%), y el texto queda en el 45% izquierdo",
+    "Fondo oscuro en 3 escalones de gris casi negro (#1E, #2A, #2F) para separar secciones por tono, sin líneas ni sombras",
+    "Un solo acento cálido saturado contra grises neutros; reservarlo para CTA y 1-2 datos",
+    "Cards de materiales con foto de detalle a sangre y texto superpuesto abajo-izquierda: 1 card ancha + fila de 2 en proporción ~1:2 con gutter ~15 px, radio 0",
+    "Jerarquía de 3 niveles con ratio titular:cuerpo ~3:1 y titulares en 2 líneas",
+    "Margen lateral ~5% y contenido al 90% del marco; ritmo vertical amplio entre secciones (~13% del alto de pantalla)",
+    "Detalle de oficio (cadena, plato, rueda) como foto de cierre: encaja con un taller que repara estas piezas"
+  ],
+  "no_tomar": [
+    "Logo, nombre ReCycle, ícono de la marca y su marca de agua gráfica",
+    "Cifras 25% y 30% y cualquier estadística; no se inventan datos para La Cadena",
+    "Todos los textos (titular, párrafos, etiquetas, nombres de cards)",
+    "Fotos de la bici y de los detalles; deben ser fotos reales del taller o ilustración propia",
+    "El patrón de 3 cards de feature y la fila de stats como están; se rehacen con contenido del taller",
+    "Cuerpo de ~10 px gris sobre gris: en La Cadena el cuerpo va a 16 px mínimo y contraste AA",
+    "El naranja exacto #FF5A0A como identidad; el acento de La Cadena se elige aparte"
+  ]
+}

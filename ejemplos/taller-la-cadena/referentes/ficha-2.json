@@ -1,0 +1,54 @@
+{
+  "fuente": "referentes/ref-cannondale.png (hero de producto Cannondale SystemSix, concepto web oscuro en 4:3; medidas estimadas sobre el marco de ~1020x642 px)",
+  "paleta": [
+    {"hex": "#050505", "rol": "fondo (negro casi puro, con viñeta y charco de luz bajo la bici)"},
+    {"hex": "#FFFFFF", "rol": "titular y nav"},
+    {"hex": "#8A8A8A", "rol": "cuerpo, subtítulo en peso fino y etiquetas secundarias"},
+    {"hex": "#B5C400", "rol": "acento lima: punto de hotspot, talla activa, contador, subrayado de nav activo"},
+    {"hex": "#7F8F2A", "rol": "precio (el lima apagado, un paso por debajo del acento)"},
+    {"hex": "#3A3A3A", "rol": "líneas finas, anillos de hotspot, tallas no disponibles"}
+  ],
+  "tipo": {
+    "titular": "Grotesca extendida (ancha) tipo Druk Wide/Monument Extended/Syncopate, peso 800-900, TODO MAYÚSCULAS, tracking ~0 a +1%, interlineado ~1.0. SYSTEMSIX ~275 px de ancho sobre 1020 de marco (~27% del ancho), alto de mayúscula ~28 px (~4.4% del alto). Segunda línea HI-MOD en el mismo cuerpo pero peso fino y gris #8A8A8A (contraste de peso en vez de color).",
+    "cuerpo": "Sans neutra tipo Founders/Inter, peso 400, ~8.5 px sobre 1020 (~0.85%), #8A8A8A, interlineado ~1.7, párrafo de ~230 px (~22% del marco). Eyebrow en mayúsculas con tracking abierto ~+12%, ~6 px, con filete vertical a la izquierda. Etiquetas de talla y botón en mayúsculas ~6 px, tracking +8%.",
+    "escala": "Salto enorme: titular ~40 px vs cuerpo ~8.5 px (ratio ~4.7:1). Escala de 4 niveles: titular extendido / precio ~11 px en lima / cuerpo ~8.5 / microetiquetas ~6. Texto vertical rotado -90° como etiqueta lateral (SYSTEMSIX HI-MOD)."
+  },
+  "reticula": "Marco 1020x642. Margen lateral izquierdo ~50 px (~5%); logo y nav en una barra superior (~50 px desde el borde) con nav centrado y íconos a la derecha. Columna de texto a la izquierda desde x~140 hasta ~370 (~22% del ancho), alineada al borde izquierdo del titular, anclada en el tercio medio vertical (titular a ~35% del alto). La bici ocupa ~42% del ancho (x~440-830) y ~60% del alto, centrada a ~63% del ancho y a ~58% del alto, con aire amplio alrededor. Elementos de borde: paginación abajo-izquierda (02 — 03), línea de scroll vertical abajo-centro (~60 px de largo), botón de compartir abajo-derecha, selector de color arriba-derecha, escala de 5 ticks verticales en el borde derecho.",
+  "secciones": [
+    "Barra superior: logo izquierda, 4 enlaces al centro (el activo subrayado en lima), búsqueda y carrito a la derecha",
+    "Hero de producto único (una sola pantalla): eyebrow, nombre en grotesca extendida, precio en lima apagado, párrafo corto, selector de talla (4 casillas, una tachada), botón de compra con anillo",
+    "Bici protagonista a la derecha, fotografiada en estudio con luz lateral baja, piso reflectante, centrada en el campo oscuro",
+    "Hotspots: 5 puntos lima con anillo fino de ~14 px sobre las piezas clave (manubrio, horquilla, cuadro, grupo, rueda); el activo crece a ~38 px con anillo grueso y una etiqueta con filete diagonal (vende: el recurso tecnológico de cada pieza)",
+    "Paginación 02 / 03 + línea de scroll + selector de color arriba-derecha (vende: hay más para explorar, el producto se personaliza)"
+  ],
+  "movimiento": [
+    {"que": "Giro de la bici con el mouse (arrastre horizontal entre fotogramas o modelo 3D); los hotspots siguen a su pieza y se reubican según el ángulo", "ms": 0, "curva": "--mw-move"},
+    {"que": "Hotspot activo: anillo crece de ~14 a ~38 px y aparece la etiqueta con filete (hover o paso automático)", "ms": 400, "curva": "--mw-arrive"},
+    {"que": "Cambio de producto 02 a 03: texto sale por la izquierda y entra el siguiente, la bici hace un giro de transición (inferido de la paginación)", "ms": 800, "curva": "--mw-move"},
+    {"que": "Línea de scroll abajo pulsa de arriba a abajo en bucle lento (inferido; indica que se puede avanzar)", "ms": 1800, "curva": "--mw-move"}
+  ],
+  "tells_ia": [
+    "Paleta oscura con acento lima neón sobre negro (patrón de plantilla gamer/tech)",
+    "Íconos de búsqueda y carrito y botón de compartir circular como relleno",
+    "Etiquetas microscópicas (~6 px) ilegibles en pantalla real; falla accesibilidad"
+  ],
+  "tomar": [
+    "Bici como protagonista y 'se gira con el mouse': arrastre horizontal que cambia el ángulo, con inercia, sobre fondo negro y piso con luz lateral baja",
+    "Hotspots: 4-5 puntos de ~14 px con anillo fino sobre las piezas que el taller trabaja (cadena, frenos, cambios, ruedas); el activo crece a ~38 px y abre una etiqueta de 2 líneas con filete; los puntos siguen a la pieza al girar",
+    "Titular en grotesca extendida, mayúsculas, peso 800+, ocupando ~27% del ancho, con segunda línea en peso fino y gris (contraste de peso, no de color)",
+    "Jerarquía hero: texto en columna izquierda ~22% del ancho, producto en el ~42% derecho, margen lateral ~5% y mucho aire",
+    "Paginación mínima numérica (02 — 03) abajo-izquierda con filete corto entre números, para mostrar que hay más bicis o servicios",
+    "Línea vertical de scroll de ~60 px abajo-centro como indicador de continuación, en gris fino",
+    "Un solo acento de color usado en 4 sitios (punto de hotspot, activo, precio apagado, subrayado del nav activo) y el resto en blanco y 2 grises",
+    "Texto vertical rotado -90° como etiqueta lateral (nombre del servicio o de la bici activa)"
+  ],
+  "no_tomar": [
+    "Logo y nombre Cannondale, el modelo SystemSix, el precio en libras (£11,500) y los nombres de las piezas",
+    "Todos los textos, el párrafo del premio y la etiqueta 'Speed release thru-axles'",
+    "La foto de la bici y sus gráficos; la bici de La Cadena sale de fotos reales del taller, un modelo 3D propio o ilustración propia",
+    "El lima neón #B5C400 como color de marca; el acento de La Cadena se decide aparte",
+    "Microetiquetas de ~6 px: en La Cadena etiquetas y cuerpo mínimo 14-16 px y contraste AA",
+    "Botón de compra, selector de talla, carrito y selector de color: La Cadena no vende bicis, el único llamado es WhatsApp",
+    "Íconos decorativos de búsqueda y compartir sin función"
+  ]
+}
