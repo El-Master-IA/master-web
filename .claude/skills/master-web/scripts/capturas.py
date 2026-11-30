@@ -4,7 +4,7 @@
 Uso: python capturas.py <carpeta_o_url> [--salida .master-web/capturas] [--alto 2400]
 Usa Chrome/Edge sin ventana (headless). Si no hay navegador, intenta `npx playwright screenshot`.
 Sirve la carpeta con un servidor local temporal para que las rutas relativas funcionen."""
-import argparse, functools, http.server, os, shutil, socketserver, subprocess, sys, threading
+import argparse, functools, http.server, os, re, shutil, socketserver, subprocess, sys, threading
 from pathlib import Path
 
 ANCHOS = [375, 768, 1280]
@@ -65,8 +65,11 @@ def capturar(objetivo, salida, alto):
                    "--force-device-scale-factor=1", f"--window-size={ventana},{alto_ventana}", "--virtual-time-budget=4000",
                    f"--screenshot={archivo}", destino]
         else:
-            cmd = ["npx", "--yes", "playwright", "screenshot", f"--viewport-size={ancho},{alto_ventana}", url, str(archivo)]
-        subprocess.run(cmd, capture_output=True, timeout=90, shell=(os.name == "nt" and not nav))
+            npx = shutil.which("npx") or shutil.which("npx.cmd")
+            if not npx or not re.match(r"^https?://[\w.:/%?=&#~+-]+$", url):
+                return
+            cmd = [npx, "--yes", "playwright", "screenshot", f"--viewport-size={ancho},{alto_ventana}", url, str(archivo)]
+        subprocess.run(cmd, capture_output=True, timeout=90)
         if archivo.exists() and nav and ancho < 520:
             try:
                 from PIL import Image
