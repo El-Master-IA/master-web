@@ -1,56 +1,75 @@
-# Prompt de instalación · Master Web
+# Prompts de Master Web
 
-Copia todo el bloque y pégalo en una conversación nueva de **Claude Code** (app de escritorio o terminal). No tienes que cambiar nada: Claude te va a preguntar lo que necesita.
+Copia el bloque que necesites y pégalo en **Claude Code** (app de escritorio o terminal). No tienes que cambiar
+nada del primero: Claude te pregunta lo que falta.
+
+## 1 · Instalar (una sola vez)
 
 ```
-Quiero usar "Master Web" para crear una página web profesional, con o sin referente, con piezas gráficas hechas con IA, movimiento con oficio, auditoría, crítica y publicación en Vercel:
+Quiero instalar "Master Web" para crear páginas web profesionales con Claude Code, con o sin referente, con piezas gráficas hechas con IA, movimiento con oficio, auditoría, crítica y publicación en Vercel:
 https://github.com/El-Master-IA/master-web
 
-Hazlo todo tú, paso a paso, y pregúntame solo lo necesario. Háblame en español y en palabras simples.
+Hazlo todo tú, paso a paso, en español y en palabras simples. Pídeme permiso antes de instalar cualquier cosa.
 
-1. INSTALA
-   - Si la carpeta actual no es el proyecto, clónalo en una carpeta "master-web" (dentro de Documentos si estás en mi carpeta de inicio) y trabaja desde ahí. Si ya existe, actualízalo con git pull.
-   - Si puedes cambiar tu carpeta de trabajo a esa carpeta, hazlo. Si no, sigue igual: lee la skill desde la carpeta clonada (.claude/skills/master-web/SKILL.md) y síguela al pie de la letra.
+1. DESCARGA
+   - Clona el repo en una carpeta "master-web" dentro de Documentos (si ya existe, actualízala con git pull).
+   - Si no tengo git, dime cómo instalarlo para mi sistema y espera.
 
-2. REVISA MI COMPUTADOR (pídeme permiso antes de instalar algo)
-   - git y Python 3.9 o más reciente; Pillow (pip install pillow) para optimizar imágenes. Si falta algo, dime el comando y espera mi OK.
-   - Chrome o Edge para las capturas de revisión. Si no hay, dímelo en la entrega: "no revisé visualmente".
-   - Conectores de Claude (opcionales): Magnific o Higgsfield para las piezas gráficas. Si no tengo ninguno, sigue sin ellos y marca las imágenes como [POR CONFIRMAR].
-   - Vercel (opcional, para publicar): si no tengo la CLI o la sesión, dime el comando (npm i -g vercel, vercel login) y lo corro yo.
-   - Mod opcional (banda de progreso y freno de producción): dime cómo cargar la carpeta mods/master-web.
+2. INSTALA LA SKILL PARA TODAS MIS SESIONES
+   - Copia la carpeta .claude/skills/master-web del repo a mi carpeta de skills de Claude Code (~/.claude/skills/master-web).
+   - Así /master-web queda disponible en cualquier proyecto.
 
-3. PREGÚNTAME EN UN SOLO MENSAJE
-   - ¿Cómo se llama el negocio, en qué ciudad está y a qué se dedica?
-   - ¿Cuál es el número de WhatsApp? (con código de país, sin signos)
-   - ¿Tienes un referente (una web, captura o video que te guste)? Si no, investiga tú.
-   - ¿Qué datos reales tengo (servicios, precios, horarios, dirección)? ¿Traigo textos y fotos, o los creas tú?
-   - ¿Quieres que la publique en Vercel?
-   Lo que no sepa, no lo inventes: márcalo [POR CONFIRMAR] y sale en la lista final.
-   Sugiéreme fijar un /goal para que no te detengas hasta que la web pase la auditoría y la crítica.
+3. INSTALA EL MOD (banda de progreso y freno de producción)
+   - Corre: claude plugin marketplace add El-Master-IA/master-web
+   - Corre: claude plugin install master-web@master-web
+   - Si no puedes correrlos, dime que escriba yo en Claude Code: /plugin marketplace add El-Master-IA/master-web y luego /plugin install master-web@master-web
 
-4. CONSTRUYE LA WEB
-   - Corre la skill master-web en sus 8 fases: brief, referente o mercado, concepto, dirección de arte, piezas y textos, construcción, auditoría y crítica, y publicación.
-   - Arma solo los agentes que esta web necesita (scripts/arma_equipo.py) y lanza en paralelo los que no dependen entre sí.
-   - Pregúntame solo dos veces más: para aprobar el concepto y antes de publicar en producción.
-   - No me entregues nada con fallos graves en la auditoría ni con la crítica sin pasar.
-   - Nunca inventes reseñas, cifras, premios, precios ni fotos de clientes, equipo o local.
+4. REVISA MI COMPUTADOR
+   - Python 3.9 o más reciente y la librería Pillow (paquete pillow) para optimizar imágenes.
+   - Chrome o Edge para las capturas de revisión.
+   - ffmpeg (opcional): solo para convertir un video en una pieza que se gira con el mouse.
+   - Vercel (opcional, para publicar): la CLI (npm i -g vercel). El "vercel login" lo hago yo.
+   - Conectores de Claude (opcionales): Magnific o Higgsfield para las piezas gráficas. Si no tengo ninguno, sigue sin ellos.
+   Dime en una tabla qué tengo, qué falta y el comando para cada cosa. No instales nada sin mi OK.
 
 5. CIERRA
-   - Resume en 8 líneas máximo: concepto y momento firma, URL y verificación, puntaje del crítico, auditoría, agentes que se armaron, piezas generadas y la lista de [POR CONFIRMAR]. No prometas premios, posición en Google ni ventas.
+   - Dime que reinicie Claude Code para que cargue la skill y el mod, y dame el prompt para crear mi primera web.
 ```
 
-## Para la siguiente vez
+## 2 · Crear una web (cada vez)
 
-Prompt corto, sin la instalación:
+Abre Claude Code en una carpeta vacía para el proyecto y pega:
 
 ```
 /master-web
-Hazme la web de <negocio> en <ciudad>. Mi WhatsApp es <número>.
-Referente: <url o "ninguno">. Datos reales: <...>. Publicar: <sí/no>.
+Hazme la web de <negocio> en <ciudad>. Mi WhatsApp es <número con código de país>.
+Referente: <url, captura o "ninguno">.
+Datos reales: <servicios, precios, horarios, dirección; lo que no sepas, márcalo [POR CONFIRMAR]>.
+¿Traigo textos y fotos?: <sí / no, créalos tú>.
+Publicar en Vercel: <sí / no>.
 ```
 
-Con meta y bucle (más rápido, sin estar encima):
+## 3 · Que no se detenga hasta terminar (opcional, justo después del anterior)
 
 ```
-/goal la web de <negocio> pasa audita_web.py con 0 graves, el crítico da promedio ≥ 4 y hay URL de preview verificada
+/goal la web pasa audita_web.py con 0 graves, el crítico independiente da promedio ≥ 4 sin criterios < 3 y hay una URL de preview de Vercel verificada
+```
+
+## 4 · Pulir sin estar encima (opcional)
+
+```
+/loop corre mw-critico sobre la web; si no pasa, pásale sus 5 peores momentos a mw-constructor (o a mw-motion si es movimiento) y repite. Para al pasar o a la 3.ª vuelta.
+```
+
+## 5 · Producto que se gira con el mouse (opcional)
+
+```
+Quiero que <producto> sea el protagonista del hero y se pueda girar con el mouse como si fuera 3D.
+Genera una foto de perfil sobre fondo de estudio, conviértela en un video de órbita de 360° en Higgsfield (primer y último cuadro iguales, dime el costo antes) y úsala con el visor giro360 de Master Web, con puntos sobre las partes importantes.
+```
+
+## 6 · Publicar en producción (solo cuando el dueño aprueba)
+
+```
+El dueño aprobó publicar en producción. Corre la auditoría otra vez y, si está en 0 graves, publica con despliega.py --prod. Si el proyecto de Vercel es nuevo, avísame antes: su primer despliegue sale en producción.
 ```

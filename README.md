@@ -21,8 +21,8 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 ## Empieza aquí · 1 prompt
 
 1. Abre **Claude Code** (app de escritorio o terminal) y empieza una conversación nueva.
-2. Copia y pega el prompt de [`PROMPT.md`](PROMPT.md).
-3. Responde las preguntas de Claude en un solo mensaje. Te vuelve a preguntar solo para aprobar el concepto y antes de publicar en producción.
+2. Pega el prompt **1 · Instalar** de [`PROMPT.md`](PROMPT.md): deja la skill y el mod listos para todas tus sesiones.
+3. Reinicia Claude Code y, en una carpeta vacía, pega el prompt **2 · Crear una web**. Te vuelve a preguntar solo para aprobar el concepto y antes de publicar en producción.
 
 ## Qué necesitas
 
@@ -49,7 +49,7 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 ## Ejemplo completo
 
-[`ejemplos/taller-la-cadena/`](ejemplos/taller-la-cadena/): web hecha con 2 referentes y una bici generada como video de 360° que se gira con el mouse, con su `DESIGN.md`, textos y fichas de referentes. Demo en vivo: [elmasteria.com/demos/taller-la-cadena](https://www.elmasteria.com/demos/taller-la-cadena/).
+[`ejemplos/taller-la-cadena/`](ejemplos/taller-la-cadena/): web hecha con 2 referentes y una bici generada como video de 360° que se gira con el mouse, con su `DESIGN.md`, textos y fichas de referentes. Demo en vivo: [elmasteria.com/demos/taller-la-cadena](https://www.elmasteria.com/demos/taller-la-cadena/index.html).
 
 ## Probado de verdad
 
