@@ -19,6 +19,8 @@ TIPOS = {
 LEEME = """Pon aquí todo lo que sirva para conocer el negocio: logo, fotos propias, menú o catálogo, PDFs,
 presentaciones, capturas de webs que te gustan, notas de voz o un documento con la historia del negocio.
 Los enlaces (web, Instagram, Google Maps, referentes) van uno por línea en enlaces.txt.
+Fotos de tus productos, tu local o tus trabajos: en la carpeta fotos/ (del celular sirven; Master Web las mejora).
+Si vendes en línea, tu lista de productos y precios (Excel, PDF o productos.csv) también va aquí.
 Claude lee todo esto antes de diseñar. Nada de esta carpeta se publica en la web salvo lo que tú apruebes.
 """
 
@@ -27,6 +29,7 @@ def iniciar(raiz):
     raiz = Path(raiz)
     ins = raiz / "insumos"
     ins.mkdir(parents=True, exist_ok=True)
+    (ins / "fotos").mkdir(exist_ok=True)  # fotos reales del negocio: fotos.py las adecúa
     (ins / "LEEME.txt").write_text(LEEME, encoding="utf-8")
     enl = ins / "enlaces.txt"
     if not enl.exists():

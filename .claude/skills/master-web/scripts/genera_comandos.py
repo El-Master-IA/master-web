@@ -23,7 +23,8 @@ SALIDA_MD = SKILL / "references" / "estilos.md"
 SALIDA_JS = REPO / "demos" / "catalogo.js"
 DEMOS = REPO / "demos"
 
-COMANDOS_FIJOS = {"mw-catalogo", "mw-estilo", "mw-efecto", "mw-goal", "mw-loop"}
+COMANDOS_FIJOS = {"mw-catalogo", "mw-estilo", "mw-efecto", "mw-goal", "mw-loop",
+                  "mw-tienda", "mw-pagos", "mw-seo", "mw-aeo", "mw-cro", "mw-fotos"}  # módulos de negocio (hooks/modulos.ts)
 
 
 def cargar(ruta: Path = CATALOGO) -> dict:

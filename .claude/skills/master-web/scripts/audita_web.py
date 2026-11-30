@@ -24,6 +24,10 @@ MORADO = re.compile(r"linear-gradient\([^)]*(purple|violet|#7c3aed|#8b5cf6|#a855
 EASE_LITERAL = re.compile(r"(transition|animation)(-timing-function)?\s*:[^;}]*\b(ease-in-out|ease-in|ease)\b(?!-)", re.I)
 KEYFRAMES = re.compile(r"@keyframes\s+[\w-]+\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}", re.I)
 PROP_LAYOUT = re.compile(r"(?<![\w-])(width|height|top|left|right|bottom|margin(-\w+)?)\s*:", re.I)
+CTA = re.compile(r'<(a|button)\b[^>]*?(href="[^"]*(wa\.me/|api\.whatsapp|tel:|mailto:|#(pedido|reserv|contact|cotiz|compr|agend)|tienda|carrito|reserv|agenda|calendly)|type="submit")', re.I)
+BOTONES_GENERICOS = {"enviar", "click aquí", "clic aquí", "haz clic aquí", "aquí", "más información", "mas informacion",
+                     "leer más", "ver más", "submit", "click here", "learn more", "saber más"}
+SALTAR_DIR = {"node_modules", "_next", "api", ".vercel", ".git", "insumos", "demos"}
 DURACION = re.compile(r"(transition|animation)(-duration)?\s*:[^;}]*?(\d+(?:\.\d+)?)(ms|s)\b", re.I)
 
 
@@ -32,8 +36,13 @@ class P(HTMLParser):
         super().__init__(); s.h1 = 0; s.imgs = []; s.meta = {}; s.title = ""; s._t = False
         s.lang = None; s.links = []; s.text = []; s.skip = 0; s.h_levels = []; s.ids = set()
         s.rels = []; s.scripts = []; s.ldjson = 0; s._ld = False; s.estilos = []; s.fuentes_src = []
+        s.acciones = []; s._acc = None; s.forms = []; s.ld_textos = []
     def handle_starttag(s, tag, a):
         a = dict(a)
+        if tag in ("a", "button"): s._acc = [tag, a.get("href", "") or "", ""]
+        if tag == "form": s.forms.append(0)
+        if tag in ("input", "select", "textarea") and s.forms and (a.get("type") or "").lower() not in ("hidden", "submit", "button"): s.forms[-1] += 1
+        if tag == "script" and (a.get("type") or "").lower() == "application/ld+json": s._ld = True
         if a.get("id"): s.ids.add(a["id"])
         if tag == "html": s.lang = a.get("lang")
         if tag == "h1": s.h1 += 1
@@ -49,9 +58,13 @@ class P(HTMLParser):
             if a.get("src"): s.scripts.append(a["src"])
         if tag in ("script", "style"): s.skip += 1
     def handle_endtag(s, tag):
+        if tag in ("a", "button") and s._acc: s.acciones.append(tuple(s._acc)); s._acc = None
+        if tag == "script": s._ld = False
         if tag == "title": s._t = False
         if tag in ("script", "style"): s.skip -= 1
     def handle_data(s, d):
+        if s._acc is not None: s._acc[2] += d
+        if s._ld: s.ld_textos.append(d)
         if s._t: s.title += d
         elif not s.skip: s.text.append(d)
 
@@ -108,6 +121,8 @@ def auditar(carpeta):
     if ogi and not ogi.startswith("http"):
         add("AVISO", f"og:image relativa ({ogi}): WhatsApp y redes necesitan URL absoluta; ponla con el dominio al publicar")
     add("OK" if p.ldjson else "AVISO", "JSON-LD (LocalBusiness u Organization) " + ("presente" if p.ldjson else "ausente"))
+    canon = [h for r, h in p.rels if r == "canonical"]
+    add("OK" if canon else "AVISO", "canonical " + ("presente" if canon else "ausente (seo.py --dominio la pone en todas las páginas)"))
     rels = {r for r, _ in p.rels}
     add("OK" if any("icon" in r for r in rels) else "AVISO", "favicon " + ("presente" if any("icon" in r for r in rels) else "ausente"))
     add("OK" if "theme-color" in p.meta else "AVISO", "meta theme-color " + ("presente" if "theme-color" in p.meta else "ausente"))
@@ -182,6 +197,48 @@ def auditar(carpeta):
     add("OK" if infinitas <= 1 else "AVISO", f"animaciones infinitas: {infinitas} (más de una = 'todo levita', AI-12)")
     if re.search(r"scale\(\s*0(\.0+)?\s*\)", css):
         add("AVISO", "scale(0) en una animación (AI-07): parte de 0.9-0.96")
+
+    # --- Conversión (CRO): references/cro.md ---
+    cuerpo = html.split("<body", 1)[-1]
+    m = CTA.search(cuerpo)
+    if not m:
+        add("AVISO", "acción principal: no encontré ninguna (WhatsApp, llamar, comprar, reservar, formulario)")
+    else:
+        pos = m.start() / max(1, len(cuerpo))
+        add("OK" if pos <= 0.35 else "AVISO", f"acción principal arriba en la página: {'sí' if pos <= 0.35 else 'no'} (primera al {pos:.0%} del contenido)")
+    sin_texto = [l for l in wa if "text=" not in l]
+    if wa:
+        add("OK" if not sin_texto else "AVISO", f"WhatsApp con mensaje prellenado: {len(wa) - len(sin_texto)}/{len(wa)} (?text= dice de dónde viene el cliente)")
+    genericos = sorted({t.strip().lower() for _, _, t in p.acciones if t.strip().lower() in BOTONES_GENERICOS})
+    add("OK" if not genericos else "AVISO", "botones con texto genérico: " + (", ".join(genericos) if genericos else "ninguno"))
+    largos = [n for n in p.forms if n > 5]
+    if p.forms:
+        add("OK" if not largos else "AVISO", f"formularios: {len(p.forms)}, con más de 5 campos: {len(largos)} (cada campo extra resta envíos)")
+
+    # --- Tienda: references/tienda.md ---
+    es_tienda = (base / "tienda" / "productos.json").exists() or '"Product"' in "".join(p.ld_textos)
+    if es_tienda:
+        faltan_pol = [s for s in ("envios", "cambios", "privacidad") if not (base / "tienda" / "politicas" / s / "index.html").exists()]
+        add("OK" if not faltan_pol else "GRAVE", "tienda: políticas de envíos, cambios y privacidad " + ("presentes" if not faltan_pol else f"faltan {faltan_pol}"))
+
+    # --- Las demás páginas (tienda, servicios, blog…) ---
+    otras = [f for f in base.rglob("*.html") if f != idx and not set(f.relative_to(base).parts) & SALTAR_DIR]
+    problemas, titulos = [], {}
+    for f in otras:
+        q = P(); q.feed(f.read_text(encoding="utf-8", errors="ignore")); rel = f.relative_to(base).as_posix()
+        if not (q.lang or "").startswith("es"): problemas.append(f"{rel}: lang")
+        if "viewport" not in q.meta: problemas.append(f"{rel}: viewport")
+        if q.h1 != 1 and f.name != "404.html": problemas.append(f"{rel}: h1={q.h1}")
+        if any(i.get("alt") is None for i in q.imgs): problemas.append(f"{rel}: imagen sin alt")
+        for r in [i.get("src", "") for i in q.imgs] + q.scripts + [h for rr, h in q.rels if rr in ("stylesheet", "icon")]:
+            if es_local(r):
+                g = resolver(f.parent, r) if not r.startswith("/") else resolver(base, r)
+                if g is not None and not g.exists(): problemas.append(f"{rel}: no existe {r}")
+        titulos.setdefault(q.title.strip(), []).append(rel)
+    if otras:
+        add("OK" if not problemas else "GRAVE", f"otras páginas: {len(otras)} revisadas" + (f", problemas: {problemas[:6]}" if problemas else ", sin problemas básicos"))
+        rep = [t for t, fs in titulos.items() if len(fs) > 1 or t == p.title.strip()]
+        add("OK" if not rep else "AVISO", "títulos repetidos entre páginas: " + (str(rep[:3]) if rep else "ninguno"))
     return res
 
 

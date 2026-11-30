@@ -107,6 +107,21 @@ Haz el hero con 3 capas (fondo, medio, frente) generadas por separado con fondo 
 El titular del hero entra con la máscara (.mw-mascara) y la palabra "<palabra>" se subraya sola (.mw-marca). Nada más se mueve en el hero.
 ```
 
+**Tienda con pagos**
+```
+Agrega una tienda a la web de <negocio>: los productos están en insumos/productos.csv (o en el PDF de insumos/). Cobro por <WhatsApp | links de pago | Wompi | Mercado Pago>. Usa /mw-tienda y luego /mw-pagos. No inventes precios: lo que falte, [POR CONFIRMAR].
+```
+
+**SEO, AEO y conversión en todas las páginas**
+```
+Deja todas las páginas de la web optimizadas: /mw-seo con el dominio https://<dominio>, /mw-aeo con estas preguntas que me hacen los clientes: <pregunta 1>, <pregunta 2>, <pregunta 3>, y /mw-cro con la acción principal "<escribir por WhatsApp | reservar | comprar>".
+```
+
+**Mis fotos reales, mejoradas**
+```
+Puse mis fotos en insumos/fotos/. Con /mw-fotos déjalas listas para la web: las de producto en formato ficha con fondo <color>, la del local como hero. Remasteriza con Magnific solo las que tengan mala luz y dime el costo antes.
+```
+
 **Más efectos:** son 43 piezas en total. Con el mod instalado escribe `/mw-catalogo` para verlas en un panel, o
 `/mw-efecto <nombre>` y `/mw-<nombre>` para usarlas directo. Todas tienen su demo viva en `demos/index.html`.
 

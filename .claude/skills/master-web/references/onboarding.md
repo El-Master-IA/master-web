@@ -10,7 +10,7 @@ Una web sin contexto sale genérica. Antes del brief, Master Web junta todo lo q
    - `ficha-negocio.md` si la persona ya la llenó.
    - Lo que dijo en el pedido.
    - Si hay URL del negocio o sus redes, léelas para sacar datos públicos (horario, dirección, servicios) con fuente.
-3. **Pregunta solo lo que falta**, en UN mensaje, máximo 8 preguntas, con opciones cuando se pueda y la frase
+3. **Pregunta solo lo que falta**, en UN mensaje, máximo 10 preguntas, con opciones cuando se pueda y la frase
    "si no sabes, escribe *no sé* y sigo". Prioridad:
    1. ¿Qué vende y a quién? (si no está claro)
    2. ¿Qué debe hacer el visitante y con qué dato (WhatsApp, link)?
@@ -20,6 +20,11 @@ Una web sin contexto sale genérica. Antes del brief, Master Web junta todo lo q
    6. ¿Estilo del catálogo (`references/estilos.md`): muestra 4 opciones en una línea cada una, o "elige tú"?
    7. ¿Efecto especial: ninguno, producto que se gira, video al hacer scroll, antes/después u otro?
    8. ¿Trae fotos, logo y textos, o los crea Master Web? ¿Publicar en Vercel?
+   9. ¿Vende en línea? Cuántos productos, cómo cobra hoy (WhatsApp, links de pago, Wompi, Mercado Pago) y si tiene
+      lista de precios. Si sí: `tienda.py plantilla insumos/productos.csv` (`references/tienda.md`, `pagos.md`).
+   10. Fotos reales: que las ponga en `insumos/fotos/` aunque sean de celular; Master Web las adecúa (`references/fotos.md`).
+   11. Las 5 preguntas que más le hacen sus clientes por WhatsApp (salen las respuestas de la web y el AEO, `references/aeo.md`).
+   Si son más de 8 preguntas en total, junta 9-11 en una sola línea.
 4. **Escribe la ficha** con todo (lo dicho + lo leído + las respuestas) y marca `[POR CONFIRMAR]` lo que falte.
 5. `python <skill>/scripts/onboarding.py resumen` comprueba la ficha: dice qué secciones están vacías y
    cuántos insumos hay. Con eso arranca el brief (`nuevo_brief.py --ficha ficha-negocio.md`).

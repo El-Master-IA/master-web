@@ -3,6 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { Estado } from '../types'
 import { CATALOGO, type Pieza } from './catalogo'
+import { MODULOS, promptModulo, type Modulo } from './modulos'
 
 // master-web · mod compañero de la skill.
 // 1) Cuando hay una web en curso (.master-web/estado.json), recuerda las reglas duras en el prompt.
@@ -67,6 +68,11 @@ async function correrPieza($: EngineInterface, p: Pieza, detalle: string) {
   return { text: `Master Web · ${p.nombre}: enviado a Claude${detalle ? ` (${detalle})` : ''}.` }
 }
 
+async function correrModulo($: EngineInterface, m: Modulo, detalle: string) {
+  $.clock.after(30, () => void $.prompt.submit({ text: promptModulo(m, detalle), asUser: true }).catch(() => undefined))
+  return { text: `Master Web · ${m.nombre}: enviado a Claude${detalle ? ` (${detalle})` : ''}.` }
+}
+
 const FASES = ['Brief', 'Referente', 'Concepto', 'Dirección de arte', 'Piezas gráficas', 'Construcción', 'Auditoría y crítica', 'Publicación']
 
 const REGLAS = `# Master Web (mod): hay una web en curso en este proyecto
@@ -117,6 +123,7 @@ export const register: Register = on => {
       { name: 'mw-loop', description: 'Master Web: /loop crítico → constructor, máximo 3 vueltas', argumentHint: '[instrucción extra]' },
     ]
     for (const c of fijos) await $.command.register(c).catch(() => undefined)
+    for (const m of MODULOS) await $.command.register({ name: m.comando, description: m.descripcion.slice(0, 120), argumentHint: m.argumentHint }).catch(() => undefined)
     for (const p of CATALOGO.piezas) {
       const tipo = p.familia === 'estilos' ? 'Estilo' : 'Efecto'
       await $.command.register({ name: p.comando, description: `${tipo} · ${p.nombre}: ${p.cuando}`.slice(0, 120), argumentHint: '[detalle]' }).catch(() => undefined)
@@ -139,7 +146,8 @@ export const register: Register = on => {
     if (!cmd.startsWith('mw-')) return next(e)
     if (cmd === 'mw-catalogo') {
       await $.ui.open({ id: PANEL, title: TITULO }).catch(() => undefined)
-      return { text: `${TITULO} · ${CATALOGO.piezas.length} piezas (panel abierto)\n\n${listado()}\n\nDemos vivas en demos/index.html del repo.`, isTextDisplayOnly: true as const }
+      const negocio = MODULOS.map(m => `  /${m.comando.padEnd(24)} ${m.nombre}`).join('\n')
+      return { text: `${TITULO} · ${CATALOGO.piezas.length} piezas (panel abierto)\n\nPara tu negocio\n${negocio}\n\n${listado()}\n\nDemos vivas en demos/index.html del repo.`, isTextDisplayOnly: true as const }
     }
     if (cmd === 'mw-estilo' || cmd === 'mw-efecto') {
       const lista = cmd === 'mw-estilo' ? ESTILOS : EFECTOS
@@ -160,6 +168,8 @@ export const register: Register = on => {
       $.clock.after(30, () => void $.command.run({ command: 'loop', args }).catch(() => undefined))
       return { text: `Master Web · /loop ${args}` }
     }
+    const modulo = MODULOS.find(m => m.comando === cmd)
+    if (modulo) return correrModulo($, modulo, e.args.trim())
     const pieza = CATALOGO.piezas.find(p => p.comando === cmd)
     if (!pieza) return next(e)
     return correrPieza($, pieza, e.args.trim())
@@ -171,6 +181,11 @@ export const register: Register = on => {
     return (
       <Box flexDirection="column">
         <Text dimColor>{CATALOGO.piezas.length} piezas · toca una familia y luego la pieza para enviarla a Claude</Text>
+        <Text>Para tu negocio</Text>
+        {MODULOS.map(m => (
+          <Button key={`m-${m.comando}`} label={`/${m.comando} · ${m.nombre}`} onPress={() => void correrModulo($, m, '')} />
+        ))}
+        <Text>Estilos y efectos</Text>
         {CATALOGO.familias.map(f => {
           const ps = CATALOGO.piezas.filter(p => p.familia === f.id)
           const va = fam === f.id

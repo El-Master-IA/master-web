@@ -195,3 +195,38 @@ test('el panel muestra las familias y despliega una', async ($, on) => {
   expect(await ui.find({ key: 'p-giro360' })).toBeTruthy()
   await ui.unmount()
 })
+
+// ── Módulos de negocio: tienda, pagos, SEO, AEO, CRO, fotos ──
+test('registra los módulos de negocio', async ($, on) => {
+  const m = motor(on)
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+  for (const n of ['mw-tienda', 'mw-pagos', 'mw-seo', 'mw-aeo', 'mw-cro', 'mw-fotos']) expect(m.registrados).toContain(n)
+})
+
+test('/mw-tienda envía el prompt del módulo con el detalle', async ($, on) => {
+  const m = motor(on)
+  const r = await correr($, 'mw-tienda', '40 productos y cobro por Nequi')
+  expect(String(r.text)).toContain('Tienda virtual')
+  await m.reloj.advance(100)
+  expect(m.enviados.length).toBe(1)
+  expect(m.enviados[0]).toContain('tienda.py')
+  expect(m.enviados[0]).toContain('40 productos y cobro por Nequi')
+  expect(m.enviados[0]).toContain('POR CONFIRMAR')
+})
+
+test('/mw-aeo y /mw-fotos usan sus guías', async ($, on) => {
+  const m = motor(on)
+  await correr($, 'mw-aeo')
+  await correr($, 'mw-fotos', 'fotos del local')
+  await m.reloj.advance(100)
+  expect(m.enviados[0]).toContain('references/aeo.md')
+  expect(m.enviados[1]).toContain('fotos.py')
+  expect(m.enviados[1]).toContain('Nunca cambies el producto')
+})
+
+test('/mw-catalogo lista también los módulos de negocio', async ($, on) => {
+  motor(on)
+  const r = await correr($, 'mw-catalogo')
+  expect(String(r.text)).toContain('Para tu negocio')
+  expect(String(r.text)).toContain('/mw-pagos')
+})

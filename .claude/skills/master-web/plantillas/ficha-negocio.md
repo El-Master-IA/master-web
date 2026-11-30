@@ -42,13 +42,24 @@
 - **Efecto especial que quiere (producto que se gira, video al hacer scroll, antes/después…):**
 
 ## 7. Contenido real disponible
-- **Fotos propias (local, equipo, producto, trabajos):**
+- **Fotos propias (local, equipo, producto, trabajos) en `insumos/fotos/`; Master Web las mejora sin cambiar lo que muestran:**
 - **Testimonios reales con nombre y permiso:**
 - **Cifras reales con fuente (años, clientes, premios):**
 - **Horario y dirección:**
 - **Redes sociales:**
 
-## 8. Proyecto
+## 8. Venta en línea (si aplica)
+- **¿Quiere tienda en la web? ¿Cuántos productos?:**
+- **Lista de productos y precios (o `insumos/productos.csv`):**
+- **Cómo cobra hoy (WhatsApp y transferencia, contraentrega, links de pago, Wompi, Mercado Pago, Bold):**
+- **Envíos: a dónde, con quién, costo y tiempo:**
+- **Cambios y devoluciones:**
+- **Datos del vendedor para las políticas (razón social o nombre, NIT o cédula, correo):**
+
+## 9. Preguntas de los clientes
+- **Las 5 preguntas que más le hacen por WhatsApp o Instagram, con su respuesta real:**
+
+## 10. Proyecto
 - **¿Es para tu negocio o para un cliente? Si es cliente, ¿quién aprueba?:**
 - **Páginas que necesita (una landing, o varias: inicio, servicios, catálogo, blog, contacto):**
 - **Idioma(s):**

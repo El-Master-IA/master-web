@@ -1,13 +1,13 @@
 {
   "name": "master-web",
   "owner": { "name": "El Máster IA" },
-  "metadata": { "description": "Master Web: skill para webs profesionales con agentes bajo demanda, piezas con IA, motion, crítico y deploy a Vercel, y su mod compañero." },
+  "metadata": { "description": "Master Web: skill para webs y tiendas profesionales con agentes bajo demanda, fotos reales mejoradas, SEO, AEO y CRO, motion, crítico y deploy a Vercel, y su mod compañero." },
   "plugins": [
     {
       "name": "master-web",
       "source": "./mods/master-web",
-      "description": "Banda con la fase de la web, reglas de Master Web en el prompt y freno del deploy a producción si la auditoría no está en 0 graves.",
-      "version": "2.1.0",
+      "description": "Comandos /mw- (catálogo, tienda, pagos, SEO, AEO, CRO, fotos), banda con la fase de la web, reglas en el prompt y freno del deploy a producción si la auditoría no está en 0 graves.",
+      "version": "2.2.0",
       "license": "MIT"
     }
   ]

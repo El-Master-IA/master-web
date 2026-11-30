@@ -1,6 +1,6 @@
 # Master Web
 
-**Pide la web de tu negocio en una línea, con o sin referente, y recibe una página con concepto propio, piezas gráficas hechas a medida con IA, movimiento con oficio, auditoría y crítica aprobadas, y una URL de Vercel verificada.**
+**Pide la web o la tienda de tu negocio en una línea, con o sin referente, y recibe un sitio con concepto propio, tus fotos reales mejoradas, catálogo con carrito y pagos, cada página optimizada para Google, para los asistentes de IA y para vender, movimiento con oficio, auditoría y crítica aprobadas, y una URL de Vercel verificada.**
 
 Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas y respondes unas preguntas.
 
@@ -13,10 +13,16 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 - **Catálogo de 43 estilos y efectos con demo viva:** 12 estilos y 31 efectos en 8 familias (producto, scroll, texto, cursor, fondos, layouts, navegación, datos), cada uno con su prompt listo y su ejemplo funcionando en [`demos/`](demos/index.html). Se llaman con `/` desde el mod.
 - **Concepto propio:** 3 ideas de territorios distintos, puntuadas, y una elegida con su momento firma. Nada de "plantilla de IA".
 - **Con o sin referente:** con referente, un agente lo mide (paleta, tipografía, retícula, ritmo, curvas) y toma parámetros, no piezas. Sin referente, otro investiga a tu competencia y encuentra el espacio libre.
-- **Solo los agentes que hacen falta:** el script `arma_equipo.py` elige entre 8 agentes y crea únicamente los que tu web necesita, en olas que corren en paralelo.
+- **Solo los agentes que hacen falta:** el script `arma_equipo.py` elige entre 11 agentes y crea únicamente los que tu web necesita, en olas que corren en paralelo.
 - **Piezas gráficas con IA:** hero, imágenes de sección, og:image y favicon con **Magnific** o **Higgsfield** (conectores de Claude), revisadas y optimizadas a WebP.
+- **Tienda virtual:** `tienda.py` convierte tu hoja de productos en catálogo con filtros, ficha por producto (con datos para Google), carrito, políticas (envíos, retracto, privacidad) y pedido por WhatsApp. Hasta ~150 productos.
+- **Pagos:** links de pago o checkout real con Wompi, Mercado Pago o Stripe en funciones de Vercel; el precio se recalcula en el servidor y el webhook verifica la firma. `pagos.py` te da el paso a paso de tu pasarela y prueba la integración sin cobrar. Las cuentas y las llaves las pones tú.
+- **SEO en todas las páginas:** `seo.py` revisa title, description, h1, schema, canonical, enlaces rotos y páginas huérfanas, y con tu dominio escribe `sitemap.xml` y `robots.txt`.
+- **AEO:** preguntas reales de tus clientes con respuesta directa, `FAQPage`, `LocalBusiness`, `llms.txt` y un `robots.txt` que deja leer a ChatGPT, Gemini, Perplexity y Claude.
+- **CRO:** la auditoría revisa que haya una acción principal arriba, botones que dicen qué pasa, WhatsApp con mensaje prellenado y formularios cortos.
+- **Tus fotos reales, mejoradas:** `fotos.py` las endereza, les borra el GPS, corrige luz y color, recorta por formato, quita el fondo y exporta WebP; con Magnific o Higgsfield se remasterizan sin cambiar el producto.
 - **Movimiento con oficio:** el sistema de Master Motion traducido a CSS: curvas con nombre, duraciones por tamaño, stagger, un solo momento firma y `prefers-reduced-motion` bien hecho.
-- **Auditoría de 30+ comprobaciones:** SEO, Open Graph, JSON-LD, imágenes, archivos rotos, frases de plantilla, tells de IA y reglas de movimiento. No entrega con fallos graves.
+- **Auditoría de 30+ comprobaciones:** SEO, Open Graph, JSON-LD, imágenes, archivos rotos en todas las páginas, frases de plantilla, tells de IA, conversión, políticas de la tienda y reglas de movimiento. No entrega con fallos graves.
 - **Crítico independiente:** otro agente mira capturas a 375, 768 y 1280 px y puntúa una rúbrica con umbral fijo. Si no pasa, el constructor corrige (máximo 3 vueltas).
 - **Publicación en Vercel:** preview automático y verificado; producción solo con tu "sí". Estática o Next.js exportado.
 - **Loops, goal y mod:** `/goal` para no parar hasta que pase, `/loop` para el bucle de crítica y un mod con banda de progreso y freno de producción.
@@ -47,7 +53,7 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 | 4. Dirección de arte | Tokens (color con contraste calculado, fuentes, espacios), secciones, plan de piezas | Hilo principal → **tu OK** |
 | 5. Piezas y textos | Imágenes con Magnific/Higgsfield y textos sin frases de plantilla, en paralelo | `mw-piezas`, `mw-copy` |
 | 6. Construcción | Estática (por defecto) o Next.js exportado, con el sistema de motion | `mw-constructor`, `mw-motion` |
-| 7. Auditoría y crítica | 30 comprobaciones + rúbrica con umbral; bucle de máximo 3 vueltas | `audita_web.py`, `mw-critico` |
+| 7. SEO, AEO, CRO, auditoría y crítica | `seo.py` + comprobaciones de todas las páginas + rúbrica con umbral; bucle de máximo 3 vueltas | `mw-seo-cro`, `audita_web.py`, `mw-critico` |
 | 8. Publicación | Preview en Vercel verificado; producción con **tu sí** | `despliega.py`, `mw-desplegador` |
 
 ## Ejemplo completo
@@ -56,7 +62,7 @@ Gratis y de código abierto. Un solo prompt lo instala todo: lo copias, lo pegas
 
 ## Probado de verdad
 
-- `tests/`: pruebas de los scripts y del catálogo (`python -m unittest discover tests`) y 14 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
+- `tests/`: 26 pruebas de los scripts, el catálogo, la tienda, SEO y AEO, CRO y fotos (`python -m unittest discover tests`) y 18 del mod con el motor de Claude Code (`claude plugin test mods/master-web`).
 - `ejemplo/malo`: 7 graves; `ejemplo/bueno`: 0 graves.
 - Recorrido completo con un negocio ficticio (taller de bicicletas en Medellín), con preview real en Vercel verificado: ver [`docs/prueba-taller-la-cadena.md`](docs/prueba-taller-la-cadena.md).
 - Comparación medida con claude-webkit: [`docs/comparativa.md`](docs/comparativa.md).
@@ -71,6 +77,12 @@ Con el mod instalado, escribe `/mw-` y aparece todo el catálogo:
 | `/mw-estilo <estilo> [detalle]` | Aplica un estilo: `/mw-estilo editorial restaurante de mariscos` |
 | `/mw-efecto <efecto> [dónde]` | Agrega un efecto: `/mw-efecto giro360 la cafetera del hero` |
 | `/mw-<pieza> [detalle]` | Atajo directo a cada una de las 43 piezas: `/mw-giro360`, `/mw-bento`, `/mw-texto-descifra`… |
+| `/mw-tienda [detalle]` | Arma la tienda desde tu hoja de productos (`tienda.py`) |
+| `/mw-pagos [pasarela]` | Conecta Wompi, Mercado Pago, Stripe o links de pago, paso a paso |
+| `/mw-seo [dominio]` | SEO en todas las páginas, sitemap y robots |
+| `/mw-aeo [preguntas]` | Respuestas para asistentes de IA: preguntas, FAQPage, llms.txt |
+| `/mw-cro [acción]` | Conversión: acción principal, botones, WhatsApp, formularios |
+| `/mw-fotos [carpeta]` | Mejora tus fotos reales (`fotos.py`) y, si quieres, las remasteriza con IA |
 | `/mw-goal [meta extra]` | Lanza `/goal` con la meta de calidad: 0 graves, crítico ≥ 4 y preview verificado |
 | `/mw-loop [instrucción]` | Lanza `/loop` con el bucle crítico → constructor, máximo 3 vueltas |
 
@@ -102,10 +114,13 @@ No. Sube el piso de calidad y lo mide; no promete resultados.
 No. Mide sus parámetros (proporciones, ritmo, curvas) y los aplica a un concepto propio. Textos, fotos, logos y código del referente no se usan.
 
 **¿Las fotos generadas se hacen pasar por mi local?**
-No. Las piezas con IA muestran el oficio (manos, herramientas, material), nunca a tus clientes, tu equipo o tu local. Para eso pide tus fotos reales.
+No. Las piezas con IA muestran el oficio (manos, herramientas, material), nunca a tus clientes, tu equipo o tu local. Para eso pon tus fotos reales en `insumos/fotos/`: Master Web las mejora (luz, fondo, recorte) sin cambiar lo que muestran.
 
-**¿Y si necesito tienda o login?**
-Usa el modo Next.js (`--stack next`). Para pagos y cuentas hace falta otro proyecto; la skill te lo dice.
+**¿Me hace una tienda?**
+Sí, hasta ~150 productos con inventario simple: catálogo, fichas, carrito, políticas y pago por WhatsApp, links de pago o checkout con Wompi, Mercado Pago o Stripe. Para inventario por talla, facturación electrónica o marketplace conviene Shopify o WooCommerce, y Master Web hace la web de marca que enlaza a esa tienda. Login de clientes sigue siendo otro proyecto.
+
+**¿Me pone primero en ChatGPT o en Google?**
+Nadie puede prometer eso. Master Web deja cada página legible para buscadores y asistentes de IA (SEO y AEO) y con tus respuestas reales; la posición depende también de tu reputación, tus reseñas y tu competencia.
 
 ## Si algo sale mal
 
@@ -122,14 +137,15 @@ Usa el modo Next.js (`--stack next`). Para pagos y cuentas hace falta otro proye
 PROMPT.md                          el prompt de instalación y los prompts cortos
 .claude/skills/master-web/
   SKILL.md                         las 8 fases, las 3 pausas y las reglas
-  agentes/                         8 agentes; arma_equipo.py copia solo los necesarios
+  agentes/                         11 agentes; arma_equipo.py copia solo los necesarios
   catalogo/catalogo.json           la fuente única del catálogo (43 piezas)
-  references/                      onboarding, estilos (generado), conceptos, anti-genérico, motion, referentes, loops-goal-mods
+  references/                      onboarding, estilos (generado), conceptos, anti-genérico, motion, referentes, tienda, pagos, seo, aeo, cro, fotos, loops-goal-mods
   plantillas/base/                 motion.css, revela.js, giro360 (giro y secuencia al scroll), antes-despues
+  plantillas/tienda/               tienda.css, carrito.js y pagos/ (checkout Wompi, Mercado Pago, Stripe y webhook)
   plantillas/ficha-negocio.md      la ficha de negocio del onboarding
-  scripts/                         preparar, onboarding, nuevo_brief, arma_equipo, estado, piezas, audita_web, capturas, despliega
+  scripts/                         preparar, onboarding, nuevo_brief, arma_equipo, estado, piezas, fotos, tienda, pagos, seo, audita_web, capturas, despliega
   ejemplo/bueno y ejemplo/malo     para ver la auditoría en acción
-mods/master-web/                   mod: comandos /mw-, panel del catálogo, banda de progreso, reglas y freno de producción
+mods/master-web/                   mod: comandos /mw- (catálogo y módulos de negocio), panel, banda de progreso, reglas y freno de producción
 demos/                             43 demos vivas y la galería (demos/index.html)
 tests/                             pruebas de los scripts
 ```

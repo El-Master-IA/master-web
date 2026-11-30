@@ -1,6 +1,6 @@
 ---
 name: master-web
-description: Úsala cuando alguien pida una página web profesional para un negocio o marca (landing, portafolio, catálogo, servicios, sitio de varias páginas), con o sin referente. Arma solo los agentes que esa web necesita, genera las piezas gráficas con Higgsfield o Magnific, aplica motion con criterio (sistema Master Motion), audita, pasa un crítico independiente y publica en Vercel con verificación.
+description: Úsala cuando alguien pida una página web profesional o una tienda virtual para un negocio o marca (landing, portafolio, catálogo, tienda con carrito y pagos, servicios, sitio de varias páginas), con o sin referente. Arma solo los agentes que esa web necesita, adecúa las fotos reales del negocio o genera piezas con Higgsfield o Magnific, aplica motion con criterio (sistema Master Motion), deja cada página optimizada para SEO, AEO y conversión, audita, pasa un crítico independiente y publica en Vercel con verificación.
 ---
 
 # Master Web · El Máster IA
@@ -20,6 +20,16 @@ genérica. Descártala y vuelve a la fase 3.
 ## Rutas
 `<skill>` = la carpeta de esta skill. Scripts: `python <skill>/scripts/<script>.py` (en macOS/Linux, `python3`).
 El proyecto (donde corre Claude) guarda `DESIGN.md`, `.master-web/estado.json` y la carpeta de la web.
+
+## Módulos de negocio (se activan según el onboarding)
+| Módulo | Cuándo | Herramienta | Guía |
+|---|---|---|---|
+| Tienda | Vende productos o servicios con precio | `scripts/tienda.py` + agente `mw-tienda` | `references/tienda.md` |
+| Pagos | Quiere cobrar en la web | `tienda.py --pago links\|wompi\|mercadopago\|stripe` + `scripts/pagos.py` (guía, revisar, probar) | `references/pagos.md` |
+| SEO | Siempre | `scripts/seo.py` + agente `mw-seo-cro` | `references/seo.md` |
+| AEO | Siempre: que los asistentes de IA citen la web | `scripts/seo.py` (preguntas, FAQPage, llms.txt) | `references/aeo.md` |
+| CRO | Siempre | `audita_web.py` (sección Conversión) + `mw-seo-cro` | `references/cro.md` |
+| Fotos reales | Hay fotos del negocio en `insumos/fotos/` | `scripts/fotos.py` + agente `mw-fotos` | `references/fotos.md` |
 
 ## Autopiloto: solo 3 pausas
 Decide tú con supuestos escritos (si estás 80 % seguro, decide y avisa). Pregunta solo en:
@@ -45,7 +55,9 @@ Antes de arrancar, sugiere en una línea fijar `/goal` (ver `references/loops-go
 ### 1 · Brief
 `python <skill>/scripts/nuevo_brief.py --negocio "..." --ciudad "..." --oficio "..." --whatsapp 57... --ficha ficha-negocio.md [--referente URL]`
 Luego arma el equipo, **solo con lo que esta web necesita**:
-`python <skill>/scripts/arma_equipo.py --web <carpeta> [--referente URL ...] [--sin-textos] [--piezas] [--stack next] [--publicar]`
+`python <skill>/scripts/arma_equipo.py --web <carpeta> [--referente URL ...] [--sin-textos] [--piezas] [--stack next] [--publicar] [--tienda --pago <modo>] [--fotos-reales]`
+- `--tienda` si vende en línea (modo de pago según `references/pagos.md`; sin pasarela, `whatsapp`). `--fotos-reales` si hay
+  fotos del negocio en `insumos/fotos/`. `mw-seo-cro` se arma siempre.
 - `--stack next` solo si hay varias páginas, blog, catálogo grande o lógica; si no, estática (más rápida y liviana).
 - Lanza cada agente con la herramienta Agent usando el `prompt` de `.master-web/equipo.json`
   (subagent_type `general-purpose`, o el nombre `mw-*` si la sesión ya lo cargó). **Los de una misma ola,
@@ -67,7 +79,10 @@ Plan de piezas: `python <skill>/scripts/piezas.py plan <web> --negocio "..." [--
 ### 5 · Piezas y textos (ola en paralelo)
 `mw-piezas` (Higgsfield o Magnific por MCP) y `mw-copy` si no hay textos. Después:
 `python <skill>/scripts/piezas.py optimiza <web>` y `python <skill>/scripts/piezas.py verifica <web>`.
-Nunca imágenes que se hagan pasar por clientes, el equipo o el local real.
+Nunca imágenes generadas que se hagan pasar por clientes, el equipo o el local real.
+Fotos reales del negocio (`mw-fotos`): `python <skill>/scripts/fotos.py insumos/fotos <web>/img --formato <ficha|hero|vertical>`
+endereza, borra metadatos, mejora y exporta WebP; remasterizar con Magnific o Higgsfield mejora luz, fondo y resolución sin
+cambiar el producto (`references/fotos.md`).
 Producto protagonista girable: foto → video de órbita (Higgsfield) → `piezas.py giro` → `plantillas/base/giro360.js`.
 Secuencia al hacer scroll: el mismo flujo con `data-scroll="true"`. Antes/después: `plantillas/base/antes-despues.js`.
 Otros efectos (galería horizontal, parallax, video de fondo, contador, vista explotada…): recetas en `references/estilos.md`.
@@ -75,9 +90,13 @@ Otros efectos (galería horizontal, parallax, video de fondo, contador, vista ex
 ### 6 · Construcción
 `mw-constructor` y, si hay momento firma, `mw-motion` después. Base de movimiento:
 `<skill>/plantillas/base/motion.css` y `revela.js` (copiarlas a la web).
+Con `--tienda`, `mw-tienda` en paralelo con `mw-motion`: `tienda.py construir` desde `insumos/productos.csv`
+(catálogo, fichas con JSON-LD Product, carrito, políticas y, si hay pasarela, `api/checkout.js` y `api/webhook.js`).
+Cada página de servicio o producto responde arriba las preguntas reales del cliente (`references/aeo.md`).
 
 ### 7 · Auditoría y crítica (bucle, máximo 3 vueltas)
-1. `python <skill>/scripts/audita_web.py <web>` → 0 graves (guarda el resultado en el estado).
+0. `mw-seo-cro`: `python <skill>/scripts/seo.py <web>` en 0 graves y las correcciones de SEO, AEO y CRO en todas las páginas.
+1. `python <skill>/scripts/audita_web.py <web>` → 0 graves (revisa todas las páginas, conversión y políticas de la tienda).
 2. `mw-critico` (agente distinto del constructor, con capturas de `scripts/capturas.py` a 375/768/1280).
 3. No pasa (promedio < 4 o un criterio < 3) → sus 5 peores momentos van a `mw-constructor` o `mw-motion`.
    Para repetir sin estar encima: `/loop` (ver `references/loops-goal-mods.md`).
@@ -91,7 +110,10 @@ Otros efectos (galería horizontal, parallax, video de fondo, contador, vista ex
 - Producción, solo con "sí" explícito: `python <skill>/scripts/despliega.py <web> --prod`.
   El script y el mod master-web se niegan si la auditoría tiene graves.
 - El script verifica la URL (200 y el título correcto) y la guarda en el estado.
-- Con el dominio definitivo, pon `og:image` (y `canonical`) con URL absoluta y vuelve a publicar: WhatsApp no lee rutas relativas.
+- Con el dominio definitivo: `python <skill>/scripts/seo.py <web> --dominio https://... --aplicar` (canonical, og:image
+  absoluta, sitemap.xml, robots.txt y llms.txt), vuelve a auditar y publica. El dueño envía el sitemap en Search Console.
+- Tienda con pasarela: producción solo después de un pago aprobado y uno rechazado en el preview con llaves de prueba
+  (`references/pagos.md`). Las llaves las pone el dueño en Vercel.
 
 ### Entrega (8 líneas máximo)
 Concepto y momento firma · URL (preview o producción) y verificación · puntaje del crítico · auditoría
@@ -114,7 +136,10 @@ Concepto y momento firma · URL (preview o producción) y verificación · punta
 
 ## Límites honestos
 La calidad depende del modelo, de los datos reales y del material (fotos) que haya. La skill sube el piso
-y mide; no garantiza premios, posición en Google ni ventas. El despliegue `--sin-cuenta` usa un endpoint
+y mide; no garantiza premios, posición en Google, citas de los asistentes de IA ni ventas. La tienda sirve hasta
+~150 productos con inventario simple; para inventario por talla, facturación electrónica o marketplace, Shopify o
+WooCommerce. Crear cuentas de pasarela, verificar la empresa y poner llaves lo hace el dueño; las políticas de la
+tienda son texto base que confirma su abogado o contador. El despliegue `--sin-cuenta` usa un endpoint
 de Vercel para agentes que no es API pública y puede cambiar.
 
 *El Máster IA*
